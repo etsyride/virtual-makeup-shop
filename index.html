@@ -1,0 +1,1335 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"></head><body>
+<title>Virtual Makeup &amp; Shop</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&display=swap">
+<style>
+/* Layout: one phone-width app column centered on a plum ground; each storyboard frame is a screen inside it. Single dark look by design. */
+:root{
+  --ground:#14070f; --bg:#1d0a17; --surface:#2a1022; --surface2:#3a1630; --line:#4d2141;
+  --ink:#fbeef5; --muted:#c79bb6; --pink:#ff3d8b; --pink2:#ff7ab3; --pinkdeep:#c2185b;
+  --ok:#4cd98a; --warn:#ffb347; --bad:#ff5a6e;
+  --display:"Outfit",ui-rounded,"Segoe UI",system-ui,sans-serif;
+  --body:"Outfit",system-ui,-apple-system,"Segoe UI",sans-serif;
+  color-scheme:dark;
+}
+html,body{height:100%}
+[hidden]{display:none!important}
+body{background:var(--ground);color:var(--ink);font-family:var(--body);font-size:15px;
+  background-image:radial-gradient(900px 600px at 50% -10%,#4a0f33 0%,transparent 60%);}
+*{box-sizing:border-box}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:2px solid var(--pink2);outline-offset:2px}
+.app{max-width:440px;margin:0 auto;min-height:100%;background:var(--bg);position:relative;display:flex;flex-direction:column;
+  box-shadow:0 0 0 1px var(--line),0 30px 80px -20px #000;}
+@media (min-width:520px){.app{margin-block:24px;border-radius:28px;min-height:calc(100% - 48px);overflow:hidden}}
+.screen{display:flex;flex-direction:column;flex:1;min-height:0}
+.top{display:flex;align-items:center;gap:8px;padding-block:14px 10px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.top h1{flex:1;margin:0;font-size:20px;font-weight:700;text-align:center;text-wrap:balance}
+.iconbtn{width:38px;height:38px;border-radius:12px;border:1px solid var(--line);background:var(--surface);display:grid;place-items:center;flex:none}
+.iconbtn svg{width:20px;height:20px}
+.spacer{width:38px;flex:none}
+.body{flex:1;display:flex;flex-direction:column;gap:14px;padding-block:4px 20px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));overflow-y:auto}
+.sub{color:var(--muted);text-align:center;margin:0;font-size:14px;line-height:1.45}
+.btn{display:flex;align-items:center;justify-content:center;gap:8px;border-radius:999px;padding:13px 18px;font-weight:700;font-size:16px;border:0;
+  background:linear-gradient(180deg,var(--pink2),var(--pink) 55%,var(--pinkdeep));color:#fff;box-shadow:0 8px 24px -8px var(--pink),inset 0 1px 0 #ffffff55}
+.btn:disabled{opacity:.45;cursor:not-allowed;box-shadow:none}
+.btn.ghost{background:var(--surface);border:1px solid var(--line);box-shadow:none;font-weight:600}
+.btn.small{padding:9px 14px;font-size:14px}
+.btn svg{width:18px;height:18px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:14px}
+.card h3{margin:0 0 8px;font-size:15px;display:flex;align-items:center;gap:8px}
+.row{display:flex;gap:10px;align-items:center}
+.wrap{flex-wrap:wrap}
+.grow{flex:1;min-width:0}
+.muted{color:var(--muted)}
+.tiny{font-size:12px}
+.checks{list-style:none;padding:0;margin:0;display:grid;gap:6px;font-size:14px}
+.checks li{display:flex;gap:8px;align-items:center}
+.checks li::before{content:"";width:16px;height:16px;flex:none;border-radius:50%;background:var(--ok) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M4 8.5l2.5 2.5L12 5.5' stroke='%231d0a17' stroke-width='2.2' fill='none' stroke-linecap='round'/%3E%3C/svg%3E") center/contain no-repeat}
+/* welcome */
+.hero{position:relative;flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:16px;padding-block:28px 22px;padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px));
+  background:radial-gradient(420px 380px at 50% 34%,#ff3d8b55,transparent 70%),linear-gradient(180deg,#3c0d2b,#1d0a17 75%)}
+.logo{display:flex;align-items:center;gap:10px;align-self:flex-start}
+.logo svg{width:52px;height:52px}
+.logo b{display:block;font-size:30px;line-height:1;font-weight:800;letter-spacing:-.01em}
+.logo span{display:block;font-size:20px;font-weight:600;color:var(--ink)}
+.mirror{width:min(78%,300px);aspect-ratio:3/4;border-radius:50% 50% 46% 46%/40% 40% 30% 30%;border:2px solid #ff7ab380;position:relative;
+  background:radial-gradient(circle at 50% 38%,#ffd1e4 0%,#ff7ab3 30%,#a0174f 70%,#3c0d2b 100%);box-shadow:0 0 60px -6px #ff3d8b99,inset 0 0 40px #0006;max-width:100%}
+.mirror svg{position:absolute;inset:8% 10%;width:80%;height:84%}
+.tagline{text-align:center;color:var(--ink);opacity:.9;font-size:15px;margin:0}
+.feat3{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;width:100%}
+.feat3 button{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:10px 4px;display:grid;justify-items:center;gap:4px;font-size:12px}
+.feat3 svg{width:22px;height:22px;color:var(--pink2)}
+.stack{display:grid;gap:10px;width:100%}
+/* method cards */
+.method{display:flex;align-items:center;gap:14px;text-align:left;width:100%;border-radius:18px;padding:14px;border:1px solid #ff7ab355;
+  background:linear-gradient(120deg,#5a1240,#2a1022 70%)}
+.method .ic{width:50px;height:50px;border-radius:14px;background:linear-gradient(180deg,var(--pink2),var(--pinkdeep));display:grid;place-items:center;flex:none}
+.method .ic svg{width:26px;height:26px;color:#fff}
+.method b{display:block;font-size:16px}
+.method span{display:block;color:var(--muted);font-size:13px;margin-top:2px}
+.looks4{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.lookchip{border:1px solid var(--line);background:var(--surface);border-radius:14px;padding:8px 4px;display:grid;justify-items:center;gap:6px;font-size:12px}
+.lookchip i{display:block;width:44px;height:44px;border-radius:50%}
+.lookchip.on{border-color:var(--pink);box-shadow:0 0 0 1px var(--pink)}
+/* upload */
+.frame{position:relative;border-radius:20px;overflow:hidden;background:#cfd3d8;aspect-ratio:4/5;max-width:100%;display:grid;place-items:center}
+.frame img,.frame canvas{width:100%;height:100%;object-fit:cover;display:block}
+.corners::before,.corners::after{content:"";position:absolute;inset:14px;border:3px solid #fff;border-radius:14px;pointer-events:none;
+  -webkit-mask:linear-gradient(#000 0 0) top left/34px 34px no-repeat,linear-gradient(#000 0 0) top right/34px 34px no-repeat,linear-gradient(#000 0 0) bottom left/34px 34px no-repeat,linear-gradient(#000 0 0) bottom right/34px 34px no-repeat;
+  mask:linear-gradient(#000 0 0) top left/34px 34px no-repeat,linear-gradient(#000 0 0) top right/34px 34px no-repeat,linear-gradient(#000 0 0) bottom left/34px 34px no-repeat,linear-gradient(#000 0 0) bottom right/34px 34px no-repeat}
+.frame .ph{color:#58606b;display:grid;justify-items:center;gap:8px;font-size:14px;text-align:center;padding:20px}
+.frame .ph svg{width:84px;height:84px;opacity:.6}
+.status{display:flex;gap:10px;align-items:center;border-radius:14px;padding:10px 12px;font-size:14px;background:var(--surface);border:1px solid var(--line)}
+.status .dot{width:10px;height:10px;border-radius:50%;background:var(--muted);flex:none}
+.status.ok .dot{background:var(--ok)} .status.bad .dot{background:var(--bad)} .status.busy .dot{background:var(--warn);animation:pulse 1s infinite}
+@keyframes pulse{50%{opacity:.3}}
+.tips4{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;text-align:center;font-size:11px}
+.tips4 div{display:grid;gap:4px;justify-items:center}
+.tips4 i{width:46px;height:46px;border-radius:12px;display:grid;place-items:center;background:var(--surface2);position:relative;font-style:normal;font-size:22px}
+.tips4 i b{position:absolute;right:-4px;top:-4px;width:16px;height:16px;border-radius:50%;font-size:10px;line-height:16px;color:#fff}
+/* stage */
+.stage{position:relative;border-radius:20px;overflow:hidden;background:linear-gradient(180deg,#f7b7d0,#e58ab0);display:grid;place-items:center;max-width:100%;touch-action:none}
+.stage canvas{display:block;width:100%;height:auto;max-height:52vh;object-fit:contain}
+.stage.mirror-x canvas{transform:scaleX(-1)}
+.stage .float{position:absolute;display:grid;gap:8px}
+.stage .tl{left:10px;top:10px} .stage .tr{right:10px;top:10px} .stage .br{right:10px;bottom:10px} .stage .bl{left:10px;bottom:10px}
+.fab{width:38px;height:38px;border-radius:50%;border:0;background:#1d0a17cc;color:#fff;display:grid;place-items:center;backdrop-filter:blur(6px)}
+.fab svg{width:20px;height:20px}
+.fab.on{background:var(--pink)}
+.badge{position:absolute;padding:4px 10px;border-radius:999px;font-size:12px;font-weight:700;background:#1d0a17cc;color:#fff}
+.split{position:absolute;top:0;bottom:0;width:2px;background:#fff;box-shadow:0 0 8px #000a;pointer-events:none}
+.tools{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}
+.tool{border:1px solid var(--line);background:var(--surface);border-radius:14px;padding:8px 2px;display:grid;justify-items:center;gap:4px;font-size:11.5px;position:relative}
+.tool svg{width:24px;height:24px}
+.tool.used::after{content:"";position:absolute;top:6px;right:6px;width:8px;height:8px;border-radius:50%;background:var(--pink)}
+.tool.hl{background:linear-gradient(180deg,var(--pink2),var(--pinkdeep));border-color:transparent}
+.tabs{display:flex;gap:6px;overflow-x:auto;padding-bottom:2px;scrollbar-width:none}
+.tabs button{flex:none;border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:7px 14px;font-size:13px;font-weight:600}
+.tabs button.on{background:var(--pink);border-color:var(--pink);color:#fff}
+.tabs.big button{flex:1}
+.label{font-size:13px;font-weight:600;color:var(--ink);margin:0}
+.swatches{display:grid;grid-template-columns:repeat(auto-fill,minmax(56px,1fr));gap:8px}
+.sw{position:relative;border:2px solid transparent;border-radius:14px;padding:0;background:var(--surface2);aspect-ratio:1;overflow:hidden}
+.sw.round{border-radius:50%}
+.sw.on{border-color:var(--pink);box-shadow:0 0 0 2px #ff3d8b55}
+.sw.on::after{content:"";position:absolute;right:3px;top:3px;width:16px;height:16px;border-radius:50%;background:var(--pink) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M4 8.5l2.5 2.5L12 5.5' stroke='white' stroke-width='2.2' fill='none' stroke-linecap='round'/%3E%3C/svg%3E") center/contain no-repeat}
+.sw svg,.sw canvas{width:100%;height:100%;display:block}
+.swl{display:grid;gap:4px;justify-items:center;font-size:11px;text-align:center;color:var(--muted)}
+.swl.on{color:var(--ink)}
+.slider{display:flex;align-items:center;gap:12px}
+.slider label{font-size:13px;font-weight:600;min-width:72px}
+.slider output{font-variant-numeric:tabular-nums;min-width:40px;text-align:right;font-size:13px}
+input[type=range]{flex:1;accent-color:var(--pink);height:24px}
+.opt4{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.opt{border:1px solid var(--line);background:var(--surface);border-radius:14px;padding:8px 4px;display:grid;justify-items:center;gap:4px;font-size:11.5px}
+.opt svg{width:34px;height:34px}
+.opt.on{border-color:var(--pink);box-shadow:0 0 0 1px var(--pink);background:var(--surface2)}
+.prodnote{font-size:13px;display:flex;justify-content:space-between;gap:8px;color:var(--muted)}
+.prodnote b{color:var(--ink);font-weight:600}
+.sticky{position:sticky;bottom:0;padding-block:10px calc(10px + env(safe-area-inset-bottom,0px));background:linear-gradient(180deg,transparent,var(--bg) 30%);margin-top:auto}
+/* final */
+.ba{display:grid;grid-template-columns:1fr 2fr;gap:8px;align-items:end}
+.ba .thumb{position:relative;border-radius:14px;overflow:hidden;border:2px solid var(--line)}
+.ba canvas{display:block;width:100%;height:auto}
+.ba .tag{position:absolute;bottom:6px;left:6px}
+.ba .tag.r{left:auto;right:6px;background:var(--pink)}
+.acts{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.acts button{border:1px solid var(--line);background:var(--surface);border-radius:14px;padding:10px 2px;display:grid;justify-items:center;gap:4px;font-size:12px}
+.acts svg{width:22px;height:22px}
+/* list */
+.plist{display:grid;gap:8px}
+.pitem{display:flex;gap:12px;align-items:center;background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:8px 10px}
+.pthumb{width:52px;height:52px;border-radius:12px;background:#fff;flex:none;display:grid;place-items:center;overflow:hidden}
+.pthumb svg{width:44px;height:44px}
+.pitem .nm{font-size:14px;font-weight:600;line-height:1.25}
+.pitem .pr{font-weight:700;margin-top:2px;font-variant-numeric:tabular-nums}
+.pitem .sh{font-size:12px;color:var(--muted)}
+.chk{appearance:none;width:24px;height:24px;border-radius:7px;border:2px solid var(--pink);flex:none;margin:0;display:grid;place-items:center}
+.chk:checked{background:var(--pink) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M4 8.5l2.5 2.5L12 5.5' stroke='white' stroke-width='2.2' fill='none' stroke-linecap='round'/%3E%3C/svg%3E") center/80% no-repeat}
+.qty{display:flex;align-items:center;border:1px solid var(--line);border-radius:999px;overflow:hidden}
+.qty button{width:30px;height:30px;border:0;background:var(--surface2);font-size:16px}
+.qty span{min-width:26px;text-align:center;font-variant-numeric:tabular-nums}
+.del{border:0;background:none;color:var(--pink2);width:30px;height:30px;display:grid;place-items:center}
+.del svg{width:18px;height:18px}
+.totals{display:grid;gap:6px;font-variant-numeric:tabular-nums}
+.totals div{display:flex;justify-content:space-between}
+.totals .t{font-size:18px;font-weight:800;padding-top:6px;border-top:1px solid var(--line)}
+.field{display:grid;gap:4px;font-size:13px}
+.field input,.field select{border:1px solid var(--line);background:var(--surface2);border-radius:12px;padding:11px 12px;width:100%}
+.radio{display:flex;align-items:center;gap:10px;padding:10px 4px;border-bottom:1px solid var(--line);font-size:14px}
+.radio:last-child{border-bottom:0}
+.radio input{accent-color:var(--pink);width:18px;height:18px;margin:0}
+.radio .r{margin-left:auto;font-size:12px;color:var(--muted)}
+.steps3{display:flex;justify-content:space-between;align-items:center;font-size:12px;color:var(--muted)}
+.steps3 span{display:grid;justify-items:center;gap:4px}
+.steps3 i{width:24px;height:24px;border-radius:50%;border:1.5px solid var(--muted);display:grid;place-items:center;font-style:normal;font-size:12px}
+.steps3 .on{color:var(--ink)} .steps3 .on i{background:var(--pink);border-color:var(--pink);color:#fff}
+.steps3 hr{flex:1;border:0;border-top:1px dashed var(--line);margin:0 6px 16px}
+.confirm{display:grid;justify-items:center;text-align:center;gap:10px;padding-top:10px}
+.bigcheck{width:110px;height:110px;border-radius:50%;display:grid;place-items:center;border:3px solid var(--pink);box-shadow:0 0 40px var(--pink),inset 0 0 30px #ff3d8b55}
+.bigcheck svg{width:56px;height:56px;color:var(--pink)}
+.confirm h2{margin:0;font-size:28px;font-weight:800}
+.kv{display:flex;gap:12px;align-items:center;text-align:left;width:100%}
+.kv svg{width:28px;height:28px;color:var(--pink2);flex:none}
+.timeline{display:grid;gap:10px;text-align:left;width:100%}
+.timeline div{display:flex;gap:10px;align-items:center;font-size:14px}
+.timeline i{width:14px;height:14px;border-radius:50%;border:2px solid var(--muted)}
+.timeline .done i{background:var(--ok);border-color:var(--ok)}
+/* sheets & toast */
+.sheet{position:fixed;inset:0;background:#0009;display:flex;align-items:flex-end;justify-content:center;z-index:30}
+.sheet>div{width:100%;max-width:440px;background:var(--bg);border:1px solid var(--line);border-radius:24px 24px 0 0;display:grid;gap:12px;
+  padding-block:18px calc(18px + env(safe-area-inset-bottom,0px));padding-left:max(18px,env(safe-area-inset-left,0px));padding-right:max(18px,env(safe-area-inset-right,0px));max-height:90vh;overflow:auto}
+.sheet h2{margin:0;font-size:20px}
+.toast{position:fixed;left:50%;bottom:calc(96px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:#fff;color:#1d0a17;padding:10px 16px;border-radius:999px;font-weight:600;font-size:14px;z-index:40;box-shadow:0 10px 30px #0008;max-width:calc(100% - 32px);text-align:center}
+.airec{background:linear-gradient(120deg,#5a1240,#2a1022);border:1px solid #ff7ab366}
+.savedgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.savedgrid button{border:1px solid var(--line);border-radius:12px;overflow:hidden;padding:0;background:var(--surface)}
+.savedgrid img{display:block;width:100%;aspect-ratio:3/4;object-fit:cover}
+.savedgrid span{display:block;font-size:11px;padding:4px}
+.demo{font-size:12px;color:var(--muted);text-align:center}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+
+<div class="app" id="app">
+
+<!-- 1 Welcome -->
+<section class="screen" id="s-welcome">
+  <div class="hero">
+    <div class="logo">
+      <svg viewBox="0 0 64 64" aria-hidden="true"><defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff9cc5"/><stop offset="1" stop-color="#ff3d8b"/></linearGradient></defs>
+        <path d="M38 6c-12 0-20 9-20 20 0 5 1 8-2 12l5 2-1 6c3 1 7 1 9-1l2 9c9 0 17-7 19-16 2-9-1-17-7-22" fill="none" stroke="url(#lg)" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M30 14c8-6 22-2 24 10 1 8-3 13-3 18" fill="none" stroke="url(#lg)" stroke-width="3.2" stroke-linecap="round"/><path d="M27 30q3 1 5-1" stroke="#ff3d8b" stroke-width="2.4" fill="none" stroke-linecap="round"/></svg>
+      <div><b>Virtual</b><span>Makeup &amp; Shop</span></div>
+    </div>
+    <div class="mirror" aria-hidden="true">
+      <svg viewBox="0 0 200 240"><g fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".92">
+        <path d="M60 70c0-34 80-34 80 0v46c0 34-20 58-40 58s-40-24-40-58z"/>
+        <path d="M74 98q10-6 20 0M106 98q10-6 20 0"/><path d="M78 108q6 4 12 0M110 108q6 4 12 0"/>
+        <path d="M100 112v22q-4 4 2 4"/></g>
+        <path d="M86 150q14-8 28 0q-14 12-28 0z" fill="#c2185b"/>
+        <circle cx="74" cy="128" r="11" fill="#ff7ab3" opacity=".55"/><circle cx="126" cy="128" r="11" fill="#ff7ab3" opacity=".55"/>
+        <path d="M56 70c-6 30-4 90-24 120M144 70c6 30 4 90 24 120M60 66c10-40 70-44 84 0" stroke="#5a1a1a" stroke-width="10" fill="none" stroke-linecap="round" opacity=".7"/>
+        <circle cx="58" cy="140" r="5" fill="#ffe08a"/><circle cx="58" cy="154" r="7" fill="#fff"/><circle cx="142" cy="140" r="5" fill="#ffe08a"/><circle cx="142" cy="154" r="7" fill="#fff"/>
+      </svg>
+    </div>
+    <p class="tagline">Try Makeup · Create Your Look · Shop the Products</p>
+    <div class="feat3">
+      <button data-go="method"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/></svg>Virtual Makeup</button>
+      <button id="w-cart"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 8h14l-1 12H6z"/><path d="M9 8a3 3 0 016 0"/></svg>Shop Products</button>
+      <button id="w-looks"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 20s-7-4.4-7-10a4 4 0 017-2.6A4 4 0 0119 10c0 5.6-7 10-7 10z"/></svg>My Looks</button>
+    </div>
+    <div class="stack">
+      <button class="btn" data-go="method">Start Your Makeover <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+      <div class="row"><button class="btn ghost small grow" id="w-create">Create Account</button><button class="btn ghost small grow" id="w-login">Log In</button></div>
+      <p class="demo" id="w-hello"></p>
+    </div>
+  </div>
+</section>
+
+<!-- 2 Choose method -->
+<section class="screen" id="s-method" hidden>
+  <div class="top"><button class="iconbtn back" aria-label="Back"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M15 5l-7 7 7 7"/></svg></button><h1>Choose Your Method</h1><span class="spacer"></span></div>
+  <div class="body">
+    <p class="sub">How would you like to try on makeup?</p>
+    <button class="method" id="m-live"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="7" width="18" height="13" rx="3"/><circle cx="12" cy="13.5" r="3.5"/><path d="M8 7l2-3h4l2 3"/></svg></span><span class="grow"><b>Live Try-On (AR)</b><span>Use your camera and try makeup in real time</span></span>›</button>
+    <button class="method" data-go="upload"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="9" cy="10" r="2"/><path d="M4 18l5-5 4 4 3-3 4 4"/></svg></span><span class="grow"><b>Upload Photo</b><span>Use a photo from your gallery</span></span>›</button>
+    <button class="method" id="m-ai"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3l1.8 4.7L18.5 9.5l-4.7 1.8L12 16l-1.8-4.7L5.5 9.5l4.7-1.8zM18 15l.9 2.1L21 18l-2.1.9L18 21l-.9-2.1L15 18l2.1-.9z"/></svg></span><span class="grow"><b>AI Makeup Recommendation</b><span>Get a personalized look for your face</span></span>›</button>
+    <p class="label">Start from a look</p>
+    <div class="looks4" id="m-looks"></div>
+    <div class="card"><h3>💡 Tips for Best Results</h3><ul class="checks"><li>Use a clear, front-facing photo</li><li>Good natural lighting</li><li>Avoid sunglasses</li><li>Avoid heavy filters</li></ul></div>
+  </div>
+</section>
+
+<!-- 3 Upload -->
+<section class="screen" id="s-upload" hidden>
+  <div class="top"><button class="iconbtn back" aria-label="Back"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M15 5l-7 7 7 7"/></svg></button><h1>Upload Your Photo</h1><span class="spacer"></span></div>
+  <div class="body">
+    <p class="sub">Use a clear, front-facing photo for the best virtual makeup experience.</p>
+    <div class="frame corners" id="u-frame"><div class="ph"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><circle cx="12" cy="9" r="4"/><path d="M4 21c1-5 4-7 8-7s7 2 8 7"/></svg>Your portrait appears here</div></div>
+    <div class="row">
+      <label class="btn grow small" for="u-cam"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="7" width="18" height="13" rx="3"/><circle cx="12" cy="13.5" r="3.5"/><path d="M8 7l2-3h4l2 3"/></svg>Take a Photo</label>
+      <label class="btn ghost grow small" for="u-file"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="9" cy="10" r="2"/><path d="M4 18l5-5 4 4 3-3 4 4"/></svg>Choose from Gallery</label>
+    </div>
+    <input type="file" id="u-cam" accept="image/*" capture="user" hidden>
+    <input type="file" id="u-file" accept="image/*" hidden>
+    <div class="status" id="u-status"><span class="dot"></span><span>Choose a photo with one face, looking at the camera.</span></div>
+    <p class="label">Photo Tips for Best Results</p>
+    <div class="tips4">
+      <div><i>🙂<b style="background:var(--ok)">✓</b></i>Front-facing</div>
+      <div><i>☀️<b style="background:var(--ok)">✓</b></i>Good lighting</div>
+      <div><i>🕶️<b style="background:var(--bad)">✕</b></i>No sunglasses</div>
+      <div><i>✨<b style="background:var(--bad)">✕</b></i>No heavy filters</div>
+    </div>
+    <div class="sticky"><button class="btn" id="u-continue" style="width:100%" disabled>Continue <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></div>
+  </div>
+</section>
+
+<!-- 4 Studio -->
+<section class="screen" id="s-studio" hidden>
+  <div class="top"><button class="iconbtn back" aria-label="Back"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M15 5l-7 7 7 7"/></svg></button><h1>Virtual Makeup Studio</h1><button class="iconbtn" id="st-done" aria-label="Finish look"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></button></div>
+  <div class="body">
+    <div class="slot" data-stage="studio"></div>
+    <div class="card airec" id="st-ai" hidden></div>
+    <div class="tools" id="st-tools"></div>
+    <button class="btn" id="st-finish">See Your Final Look <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+  </div>
+</section>
+
+<!-- 5-10 Tool editor (shared shell) -->
+<section class="screen" id="s-tool" hidden>
+  <div class="top"><button class="iconbtn back" aria-label="Back"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M15 5l-7 7 7 7"/></svg></button><h1 id="t-title">Lipstick</h1><button class="iconbtn" id="t-clear" aria-label="Remove this makeup" title="Remove"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 7h14M10 7V5h4v2M7 7l1 13h8l1-13"/></svg></button></div>
+  <div class="body">
+    <div class="slot" data-stage="tool"></div>
+    <div id="t-panel" style="display:grid;gap:14px"></div>
+    <div class="sticky"><button class="btn" id="t-apply" style="width:100%">Apply <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></button></div>
+  </div>
+</section>
+
+<!-- 11 Final look -->
+<section class="screen" id="s-final" hidden>
+  <div class="top"><button class="iconbtn back" aria-label="Back"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M15 5l-7 7 7 7"/></svg></button><h1>Your Makeover</h1><span class="spacer"></span></div>
+  <div class="body">
+    <div class="ba">
+      <div class="thumb"><canvas id="f-before"></canvas><span class="badge tag">Before</span></div>
+      <div class="thumb" style="border-color:var(--pink)"><div class="slot" data-stage="final"></div><span class="badge tag r">After</span></div>
+    </div>
+    <div class="acts">
+      <button id="f-compare"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="8"/><path d="M12 4v16"/><path d="M12 4a8 8 0 010 16z" fill="currentColor"/></svg>Compare</button>
+      <button id="f-save"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 20s-7-4.4-7-10a4 4 0 017-2.6A4 4 0 0119 10c0 5.6-7 10-7 10z"/></svg>Save Look</button>
+      <button id="f-download"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>Download</button>
+      <button id="f-share"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="18" cy="5" r="2.5"/><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="19" r="2.5"/><path d="M8.2 10.8l7.6-4.4M8.2 13.2l7.6 4.4"/></svg>Share</button>
+    </div>
+    <div class="card"><h3>In this look</h3><div id="f-summary" class="muted" style="font-size:14px;line-height:1.5"></div></div>
+    <button class="btn ghost small" id="f-adjust">Make final adjustments</button>
+    <div class="sticky"><button class="btn" id="f-buy" style="width:100%">Buy All Used Products <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 4h2l2 11h11l2-8H6"/><circle cx="9" cy="19" r="1.5"/><circle cx="17" cy="19" r="1.5"/></svg></button></div>
+  </div>
+</section>
+
+<!-- 12 Products used -->
+<section class="screen" id="s-products" hidden>
+  <div class="top"><button class="iconbtn back" aria-label="Back"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M15 5l-7 7 7 7"/></svg></button><h1>Products Used in Your Look</h1><span class="spacer"></span></div>
+  <div class="body">
+    <p class="sub">Here are the makeup products you used. Pick what you want and add them to your cart.</p>
+    <div class="plist" id="p-list"></div>
+    <div class="row" style="justify-content:space-between"><label class="row" style="gap:8px;font-size:14px"><input type="checkbox" class="chk" id="p-all" checked> Select all</label><b id="p-total" style="font-variant-numeric:tabular-nums"></b></div>
+    <div class="sticky"><button class="btn" id="p-add" style="width:100%">Add All to Cart</button></div>
+  </div>
+</section>
+
+<!-- 13 Cart -->
+<section class="screen" id="s-cart" hidden>
+  <div class="top"><button class="iconbtn back" aria-label="Back"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M15 5l-7 7 7 7"/></svg></button><h1 id="c-title">Your Cart</h1><span class="spacer"></span></div>
+  <div class="body">
+    <div class="plist" id="c-list"></div>
+    <div class="card totals" id="c-totals"></div>
+    <div class="sticky"><button class="btn" id="c-checkout" style="width:100%">Proceed to Checkout <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></div>
+  </div>
+</section>
+
+<!-- 14 Checkout -->
+<section class="screen" id="s-checkout" hidden>
+  <div class="top"><button class="iconbtn back" aria-label="Back"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M15 5l-7 7 7 7"/></svg></button><h1>Checkout</h1><span class="spacer"></span></div>
+  <form class="body" id="co-form" novalidate>
+    <div class="steps3"><span class="on"><i>1</i>Shipping</span><hr><span class="on"><i>2</i>Payment</span><hr><span><i>3</i>Review</span></div>
+    <div class="card" style="display:grid;gap:10px">
+      <h3>📍 Shipping Information</h3>
+      <label class="field">Full name<input id="co-name" autocomplete="name" required></label>
+      <label class="field">Phone number<input id="co-phone" type="tel" autocomplete="tel" required></label>
+      <label class="field">Street address<input id="co-addr" autocomplete="street-address" required></label>
+      <label class="field">City / State / Zip code<input id="co-city" autocomplete="address-level2" required></label>
+    </div>
+    <div class="card"><h3>🚚 Shipping Method</h3>
+      <label class="radio"><input type="radio" name="ship" value="std" checked>Standard Shipping (5–7 days)<span class="r">Free</span></label>
+      <label class="radio"><input type="radio" name="ship" value="exp">Express Shipping (2–3 days)<span class="r">$7.99</span></label>
+    </div>
+    <div class="card"><h3>💳 Payment Method</h3>
+      <label class="radio"><input type="radio" name="pay" value="Credit / Debit Card" checked>Credit / Debit Card</label>
+      <label class="radio"><input type="radio" name="pay" value="PayPal">PayPal</label>
+      <label class="radio"><input type="radio" name="pay" value="Apple Pay">Apple Pay</label>
+      <label class="radio"><input type="radio" name="pay" value="Google Pay">Google Pay</label>
+      <p class="demo" style="margin:8px 0 0">Demo store: no payment details are collected and nothing is charged.</p>
+    </div>
+    <div class="card totals" id="co-totals"></div>
+    <p id="co-err" class="tiny" style="color:var(--bad);margin:0" hidden></p>
+    <div class="sticky"><button class="btn" type="submit" id="co-place" style="width:100%">Place Order</button></div>
+  </form>
+</section>
+
+<!-- 15 Confirmed -->
+<section class="screen" id="s-done" hidden>
+  <div class="top"><button class="iconbtn" id="d-home-x" aria-label="Home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M15 5l-7 7 7 7"/></svg></button><h1></h1><span class="spacer"></span></div>
+  <div class="body">
+    <div class="confirm">
+      <div class="bigcheck"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>
+      <h2>Order Confirmed!</h2>
+      <p class="sub">Thank you for your purchase!<br>Your order has been placed successfully.</p>
+      <div class="card" style="width:100%;display:grid;gap:12px">
+        <div class="kv"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="4" y="4" width="16" height="17" rx="2"/><path d="M8 2v4M16 2v4M4 10h16"/></svg><div><div class="muted tiny">Order Number</div><b id="d-num"></b></div></div>
+        <div class="kv"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M2 7h11v9H2zM13 10h4l3 3v3h-7z"/><circle cx="6" cy="18" r="2"/><circle cx="17" cy="18" r="2"/></svg><div><div class="muted tiny">Estimated Delivery</div><b id="d-eta"></b></div></div>
+        <div class="kv"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 8h14l-1 12H6z"/><path d="M9 8a3 3 0 016 0"/></svg><div><div class="muted tiny">Total paid with <span id="d-pay"></span></div><b id="d-total"></b></div></div>
+      </div>
+      <div class="card timeline" id="d-track" hidden></div>
+      <div class="stack">
+        <button class="btn" id="d-track-btn">Track My Order</button>
+        <button class="btn ghost" id="d-continue">Continue Shopping</button>
+        <button class="btn ghost small" id="d-home">⌂ Back to Home</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="stage" id="stage" hidden>
+  <canvas id="cv" width="600" height="750" aria-label="Your photo with virtual makeup"></canvas>
+  <div class="split" id="split" hidden></div>
+  <div class="float tl" id="stage-undo"><button class="fab" id="undo" aria-label="Undo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M9 14L4 9l5-5"/><path d="M4 9h10a6 6 0 010 12h-3"/></svg></button><button class="fab" id="redo" aria-label="Redo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M15 14l5-5-5-5"/><path d="M20 9H10a6 6 0 000 12h3"/></svg></button></div>
+  <div class="float tr"><button class="fab" id="snap" aria-label="Capture photo from camera" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="4" fill="currentColor"/></svg></button></div>
+  <div class="float br"><button class="fab" id="cmp" aria-label="Hold to compare before and after"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="8"/><path d="M12 4a8 8 0 010 16z" fill="currentColor"/></svg></button></div>
+  <span class="badge" id="stage-msg" style="left:50%;transform:translateX(-50%);bottom:12px" hidden></span>
+</div>
+
+<video id="video" playsinline muted autoplay style="position:fixed;left:0;top:0;width:2px;height:2px;opacity:0;pointer-events:none"></video>
+</div>
+
+<div class="sheet" id="sheet" hidden><div id="sheet-body"></div></div>
+<div class="toast" id="toast" hidden></div>
+
+<script src="https://cdn.jsdelivr.net/npm/@vladmandic/face-api@1.7.13/dist/face-api.js"></script>
+<script>
+"use strict";
+/* ---------- utilities ---------- */
+const $ = s => document.querySelector(s);
+const el = (tag, props = {}, ...kids) => { const e = document.createElement(tag); for (const [k, v] of Object.entries(props)) { if (k === 'class') e.className = v; else if (k === 'html') e.innerHTML = v; else if (k.startsWith('on')) e.addEventListener(k.slice(2), v); else if (v !== false && v != null) e.setAttribute(k, v); } for (const k of kids) if (k != null) e.append(k); return e; };
+const money = n => '$' + n.toFixed(2);
+const store = { get(k, d) { try { const v = localStorage.getItem('vms_' + k); return v ? JSON.parse(v) : d; } catch { return d; } }, set(k, v) { try { localStorage.setItem('vms_' + k, JSON.stringify(v)); } catch {} } };
+let toastT; function toast(msg) { const t = $('#toast'); t.textContent = msg; t.hidden = false; clearTimeout(toastT); toastT = setTimeout(() => t.hidden = true, 2600); }
+const clone = o => JSON.parse(JSON.stringify(o));
+const V = { add: (a, b) => ({ x: a.x + b.x, y: a.y + b.y }), sub: (a, b) => ({ x: a.x - b.x, y: a.y - b.y }), mul: (a, s) => ({ x: a.x * s, y: a.y * s }), len: a => Math.hypot(a.x, a.y), lerp: (a, b, t) => ({ x: a.x + (b.x - a.x) * t, y: a.y + (b.y - a.y) * t }), avg: (...p) => ({ x: p.reduce((s, q) => s + q.x, 0) / p.length, y: p.reduce((s, q) => s + q.y, 0) / p.length }) };
+V.norm = a => { const l = V.len(a) || 1; return { x: a.x / l, y: a.y / l }; };
+V.dist = (a, b) => V.len(V.sub(a, b));
+const smooth = (a, b, x) => { const t = Math.min(1, Math.max(0, (x - a) / (b - a))); return t * t * (3 - 2 * t); };
+const hexRgb = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16));
+
+/* ---------- catalog ---------- */
+const LIP_SHADES = [['Rose Pink', '#d75f7c'], ['Coral Kiss', '#e8604f'], ['Classic Red', '#c3112c'], ['Berry Crush', '#951c48'], ['Nude Petal', '#c4887b'], ['Mauve', '#a4627a'], ['Plum Noir', '#5c1938'], ['Hot Pink', '#e0307a']];
+const LIP_FINISH = { Matte: { name: 'Matte Lipstick', price: 12.99 }, Satin: { name: 'Satin Lipstick', price: 13.99 }, Glossy: { name: 'Lip Gloss', price: 11.99 }, Tint: { name: 'Lip Tint', price: 9.99 } };
+const BLUSH = { Natural: [['Soft Nude', '#d79d88'], ['Warm Beige', '#c98a72'], ['Barely There', '#e2a394'], ['Toasted', '#b97a66']], Peach: [['Peach Glow', '#f39a74'], ['Apricot', '#ee8a62'], ['Peach Fizz', '#f6ad8c'], ['Melon', '#f2876f']], Rosy: [['Rose Petal', '#df7686'], ['Dusty Rose', '#c57282'], ['Rosewood', '#ad5c69'], ['Blushing', '#e5838f']], Pink: [['Pink Petal', '#f088ad'], ['Baby Pink', '#f5a3bf'], ['Fuchsia Flush', '#dd5495'], ['Candy', '#f27aa8']], Coral: [['Coral Pop', '#f37868'], ['Sunset Coral', '#ec6b53'], ['Tropical', '#f48a72'], ['Papaya', '#f59a6a']] };
+const PLACEMENTS = ['Cheeks', 'Apple', 'Lifted', 'Sun Kissed'];
+const SHADOW = { Natural: { price: 17.99, h: .42, shades: [['Champagne', '#d8b593'], ['Taupe', '#9c8072'], ['Latte', '#b48a6c'], ['Cocoa', '#7b5643'], ['Sand', '#c9a582']] }, Soft: { price: 18.99, h: .5, shades: [['Blush Pink', '#e6a0a8'], ['Peony', '#d98599'], ['Lilac', '#b495c0'], ['Peach', '#eba487'], ['Rosé', '#c98a8f']] }, Glam: { price: 19.99, h: .6, shades: [['Rose Gold', '#d18f84'], ['Pink Shimmer', '#ef7fa6'], ['Bronze', '#a0663f'], ['Gold Dust', '#c9a04c'], ['Berry', '#9b3a62']] }, Smokey: { price: 21.99, h: .62, shades: [['Charcoal', '#3b3539'], ['Smoky Plum', '#583248'], ['Espresso', '#4a3128'], ['Midnight', '#2a3350'], ['Emerald', '#2b5a48']] } };
+const LINER_STYLES = [['Tightline', 0, 0], ['Classic', .025, .7], ['Wing', .055, 1], ['Cat Eye', .085, 1.25]];
+const LINER_COLORS = [['Black', '#111014'], ['Brown', '#4a2a1c'], ['Burgundy', '#5e1427'], ['Navy', '#1b2e6b'], ['Purple', '#4c1f78']];
+const LASHES = [['Natural', 12.99, { n: 18, v: .85, w: 1, cat: 0 }], ['Volume', 13.99, { n: 28, v: 1.05, w: 1.5, cat: 0 }], ['Cat Eye', 13.99, { n: 24, v: 1, w: 1.2, cat: 1 }], ['Dramatic', 14.99, { n: 34, v: 1.4, w: 1.7, cat: .4 }]];
+const HAIR = [['Natural Black', '#141011'], ['Dark Brown', '#3a2318'], ['Chocolate Brown', '#5b311e'], ['Ash Brown', '#766455'], ['Honey Blonde', '#c49151'], ['Burgundy', '#6d1d36'], ['Copper Red', '#b4512a'], ['Rose Gold', '#d38f80'], ['Silver Ash', '#b8b5bd'], ['Pastel Pink', '#e698bb'], ['Lavender', '#9f89c6'], ['Ocean Blue', '#3a6ea5']];
+const ACC = {
+  Earrings: [['Pearl Drop', 16.99], ['Crystal Drop', 16.99], ['Gold Hoop', 14.99], ['Flower Stud', 12.99], ['Gold Chandelier', 19.99], ['Heart Drop', 15.99], ['Silver Hoop', 13.99], ['Diamond Stud', 18.99]],
+  Necklace: [['Pearl Strand', 24.99], ['Gold Chain', 19.99], ['Heart Pendant', 21.99], ['Velvet Choker', 11.99]],
+  Hairpin: [['Pearl Clip', 9.99], ['Crystal Barrette', 11.99], ['Gold Bow', 10.99]],
+  Headband: [['Velvet Pink', 12.99], ['Pearl Band', 15.99], ['Black Satin', 11.99]],
+  Glasses: [['Cat-Eye Frame', 29.99], ['Round Gold', 27.99], ['Rose Tint Aviator', 31.99]]
+};
+const LOOKS = {
+  Natural: { lips: { finish: 'Tint', shade: 'Nude Petal', i: 60 }, blush: { tone: 'Natural', shade: 'Soft Nude', place: 'Cheeks', i: 50 }, shadow: { style: 'Natural', shade: 'Champagne', i: 55 }, lashes: { style: 'Natural' } },
+  Glam: { lips: { finish: 'Satin', shade: 'Berry Crush', i: 80 }, blush: { tone: 'Rosy', shade: 'Rose Petal', place: 'Lifted', i: 65 }, shadow: { style: 'Glam', shade: 'Rose Gold', i: 80 }, liner: { style: 'Wing', color: 'Black', t: 65 }, lashes: { style: 'Volume' }, acc: { Earrings: 'Crystal Drop' } },
+  Korean: { lips: { finish: 'Glossy', shade: 'Coral Kiss', i: 70 }, blush: { tone: 'Pink', shade: 'Baby Pink', place: 'Apple', i: 60 }, shadow: { style: 'Soft', shade: 'Peach', i: 60 }, liner: { style: 'Tightline', color: 'Brown', t: 40 }, lashes: { style: 'Natural' }, acc: { Earrings: 'Pearl Drop' } },
+  Party: { lips: { finish: 'Matte', shade: 'Classic Red', i: 90 }, blush: { tone: 'Coral', shade: 'Coral Pop', place: 'Sun Kissed', i: 55 }, shadow: { style: 'Smokey', shade: 'Smoky Plum', i: 80 }, liner: { style: 'Cat Eye', color: 'Black', t: 80 }, lashes: { style: 'Dramatic' }, acc: { Earrings: 'Gold Hoop' } }
+};
+const LOOK_SWATCH = { Natural: 'linear-gradient(135deg,#e8b9a5,#c4887b)', Glam: 'linear-gradient(135deg,#d18f84,#951c48)', Korean: 'linear-gradient(135deg,#f5a3bf,#e8604f)', Party: 'linear-gradient(135deg,#c3112c,#583248)' };
+
+/* product list derived from a look */
+function productsOf(lk) {
+  const out = [];
+  if (lk.lips) { const f = LIP_FINISH[lk.lips.finish]; out.push({ id: `lip|${lk.lips.finish}|${lk.lips.shade}`, kind: 'lips', name: `${f.name} – ${lk.lips.shade}`, price: f.price, color: shadeHex(LIP_SHADES, lk.lips.shade) }); }
+  if (lk.blush) out.push({ id: `blush|${lk.blush.shade}`, kind: 'blush', name: `Blush On – ${lk.blush.shade}`, price: 14.99, color: shadeHex(BLUSH[lk.blush.tone], lk.blush.shade) });
+  if (lk.shadow) { const s = SHADOW[lk.shadow.style]; out.push({ id: `shadow|${lk.shadow.style}`, kind: 'shadow', name: `Eyeshadow Palette – ${lk.shadow.style}`, price: s.price, color: shadeHex(s.shades, lk.shadow.shade), colors: s.shades.map(x => x[1]) }); }
+  if (lk.liner) out.push({ id: `liner|${lk.liner.color}`, kind: 'liner', name: `Eyeliner – ${lk.liner.color}`, price: 9.99, color: shadeHex(LINER_COLORS, lk.liner.color) });
+  if (lk.lashes) { const l = LASHES.find(x => x[0] === lk.lashes.style); out.push({ id: `lash|${l[0]}`, kind: 'lashes', name: `Eyelash Extender – ${l[0]}`, price: l[1], color: '#111' }); }
+  if (lk.hair) out.push({ id: `hair|${lk.hair.shade}`, kind: 'hair', name: `Hair Color – ${lk.hair.shade}`, price: 19.99, color: shadeHex(HAIR, lk.hair.shade) });
+  if (lk.acc) for (const [cat, nm] of Object.entries(lk.acc)) if (nm) { const p = ACC[cat].find(x => x[0] === nm); out.push({ id: `acc|${cat}|${nm}`, kind: 'acc', cat, name: `${cat === 'Glasses' ? 'Glasses' : cat.replace(/s$/, '') === 'Earring' ? 'Earrings' : cat} – ${nm}`, price: p[1], color: '#d4a64a', style: nm }); }
+  return out;
+}
+function shadeHex(list, name) { const f = list.find(x => x[0] === name); return f ? f[1] : list[0][1]; }
+
+/* product thumbnails (SVG) */
+function thumbSVG(p) {
+  const c = p.color;
+  switch (p.kind) {
+    case 'lips': return `<svg viewBox="0 0 48 48"><rect x="16" y="26" width="16" height="18" rx="2" fill="#2b2b2b"/><rect x="17" y="22" width="14" height="6" fill="#d4a64a"/><path d="M19 22V10l10-5v17z" fill="${c}"/></svg>`;
+    case 'blush': return `<svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="20" fill="#2b2b2b"/><circle cx="24" cy="24" r="15" fill="${c}"/><ellipse cx="19" cy="19" rx="5" ry="3" fill="#fff" opacity=".25"/></svg>`;
+    case 'shadow': return `<svg viewBox="0 0 48 48"><rect x="4" y="8" width="40" height="32" rx="4" fill="#2b2b2b"/>${p.colors.map((col, i) => `<rect x="${7 + (i % 3) * 12}" y="${11 + Math.floor(i / 3) * 14}" width="10" height="12" rx="2" fill="${col}"/>`).join('')}<rect x="31" y="25" width="10" height="12" rx="2" fill="#f3d2c4"/></svg>`;
+    case 'liner': return `<svg viewBox="0 0 48 48"><path d="M10 38L34 8l6 5-26 28z" fill="#2b2b2b"/><path d="M10 38l4 3-6 3z" fill="${c}"/><rect x="31" y="6" width="9" height="5" transform="rotate(40 35 9)" fill="#d4a64a"/></svg>`;
+    case 'lashes': return `<svg viewBox="0 0 48 48"><path d="M6 30q18-14 36 0" fill="none" stroke="#111" stroke-width="2.5"/>${Array.from({ length: 11 }, (_, i) => { const x = 8 + i * 3.2, y = 30 - Math.sin(i / 10 * Math.PI) * 7; return `<path d="M${x} ${y}q${(i - 5) * .6} -8 ${(i - 5) * 1.2} -12" stroke="#111" stroke-width="1.2" fill="none"/>`; }).join('')}</svg>`;
+    case 'hair': return `<svg viewBox="0 0 48 48"><rect x="15" y="12" width="18" height="30" rx="4" fill="${c}"/><rect x="18" y="5" width="12" height="8" rx="2" fill="#2b2b2b"/><rect x="17" y="22" width="14" height="10" rx="2" fill="#fff" opacity=".85"/></svg>`;
+    default: return accIcon(p.cat, p.style);
+  }
+}
+function accIcon(cat, nm) {
+  const gold = '#d9a93f', g = `<defs><radialGradient id="pg"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#d9cfc7"/></radialGradient></defs>`;
+  if (cat === 'Earrings') {
+    const one = x => {
+      if (/Hoop/.test(nm)) return `<ellipse cx="${x}" cy="24" rx="7" ry="9" fill="none" stroke="${/Silver/.test(nm) ? '#cfd3d8' : gold}" stroke-width="2.6"/>`;
+      if (/Flower/.test(nm)) return [0, 72, 144, 216, 288].map(a => `<circle cx="${x + 5 * Math.cos(a * Math.PI / 180)}" cy="${20 + 5 * Math.sin(a * Math.PI / 180)}" r="3.4" fill="${gold}"/>`).join('') + `<circle cx="${x}" cy="20" r="2.4" fill="#ff7ab3"/>`;
+      if (/Diamond/.test(nm)) return `<path d="M${x} 14l5 6-5 6-5-6z" fill="#e8f4ff" stroke="#9fc4e8"/>`;
+      if (/Heart/.test(nm)) return `<circle cx="${x}" cy="12" r="2" fill="${gold}"/><path d="M${x} 36l-6-7a3.6 3.6 0 016-4 3.6 3.6 0 016 4z" fill="${gold}"/>`;
+      if (/Chandelier/.test(nm)) return `<circle cx="${x}" cy="12" r="2" fill="${gold}"/><path d="M${x - 6} 22h12l-6 14z" fill="${gold}"/><circle cx="${x}" cy="30" r="2.4" fill="#e0307a"/>`;
+      if (/Crystal/.test(nm)) return `<circle cx="${x}" cy="12" r="2.2" fill="${gold}"/><path d="M${x} 18q6 8 0 16q-6-8 0-16z" fill="#e8f4ff" stroke="#9fc4e8"/>`;
+      return `<circle cx="${x}" cy="12" r="2.4" fill="${gold}"/><line x1="${x}" y1="14" x2="${x}" y2="22" stroke="${gold}"/><circle cx="${x}" cy="28" r="6" fill="url(#pg)"/>`;
+    };
+    return `<svg viewBox="0 0 48 48">${g}${one(15)}${one(33)}</svg>`;
+  }
+  if (cat === 'Necklace') return `<svg viewBox="0 0 48 48">${g}<path d="M8 12q16 32 32 0" fill="none" stroke="${/Pearl/.test(nm) ? '#e9e2da' : /Choker/.test(nm) ? '#3a1027' : gold}" stroke-width="${/Choker/.test(nm) ? 5 : /Pearl/.test(nm) ? 4 : 1.8}" ${/Pearl/.test(nm) ? 'stroke-dasharray="1 3.5" stroke-linecap="round"' : ''}/>${/Heart/.test(nm) ? `<path d="M24 38l-5-6a3 3 0 015-3 3 3 0 015 3z" fill="${gold}"/>` : ''}</svg>`;
+  if (cat === 'Hairpin') return `<svg viewBox="0 0 48 48">${g}${/Bow/.test(nm) ? `<path d="M24 24L10 14v20zM24 24l14-10v20z" fill="${gold}"/><circle cx="24" cy="24" r="3" fill="#b8862c"/>` : /Crystal/.test(nm) ? `<rect x="8" y="18" width="32" height="12" rx="6" fill="#e8f4ff" stroke="#9fc4e8"/>` : [12, 20, 28, 36].map(x => `<circle cx="${x}" cy="24" r="4" fill="url(#pg)"/>`).join('')}</svg>`;
+  if (cat === 'Headband') return `<svg viewBox="0 0 48 48">${g}<path d="M8 36Q8 8 24 8t16 28" fill="none" stroke="${/Pink/.test(nm) ? '#e0307a' : /Pearl/.test(nm) ? '#e9e2da' : '#151515'}" stroke-width="${/Pearl/.test(nm) ? 4 : 6}" ${/Pearl/.test(nm) ? 'stroke-dasharray="1 3.5" stroke-linecap="round"' : ''}/></svg>`;
+  return `<svg viewBox="0 0 48 48"><g fill="${/Rose/.test(nm) ? '#ff9cc588' : 'none'}" stroke="${/Gold/.test(nm) ? gold : '#222'}" stroke-width="2.4">${/Cat/.test(nm) ? '<path d="M4 20q8-4 18 0l-2 9q-8 4-14-2zM44 20q-8-4-18 0l2 9q8 4 14-2z"/>' : '<circle cx="14" cy="25" r="8"/><circle cx="34" cy="25" r="8"/>'}<path d="M22 22q2-2 4 0" fill="none"/></g></svg>`;
+}
+
+/* ---------- state ---------- */
+const S = {
+  src: null, W: 0, H: 0, pts: null, live: false, before: null,
+  look: {}, hist: [{}], hi: 0, adj: { strength: 100, smooth: 0, bright: 0 }, earOff: { L: { x: 0, y: 0 }, R: { x: 0, y: 0 } },
+  cart: store.get('cart', []), user: store.get('user', null), saved: store.get('saved', []),
+  stack: ['welcome'], compare: false, splitX: .5, aiAfter: false, lastOrder: null
+};
+const cv = $('#cv'), ctx = cv.getContext('2d', { willReadFrequently: false });
+const lay = document.createElement('canvas'), lc = lay.getContext('2d');
+const lay2 = document.createElement('canvas'), lc2 = lay2.getContext('2d');
+
+/* ---------- navigation ---------- */
+function show(name, push = true) {
+  document.querySelectorAll('.screen').forEach(s => s.hidden = s.id !== 's-' + name);
+  if (push && S.stack[S.stack.length - 1] !== name) S.stack.push(name);
+  const slot = document.querySelector(`#s-${name} .slot`);
+  if (slot) { slot.append($("#stage")); $("#stage").hidden = false; $('#stage-undo').hidden = name !== 'studio'; draw(); }
+  const b = document.querySelector(`#s-${name} .body`); if (b) b.scrollTop = 0;
+  if (name !== 'studio' && name !== 'tool' && name !== 'final' && S.live && name !== 'studio') { /* keep stream running only while editing */ }
+  onShow[name] && onShow[name]();
+}
+function back() {
+  if (S.stack.length < 2) return;
+  const cur = S.stack.pop();
+  if (cur === 'tool') cancelTool();
+  if (cur === 'studio' && S.live) stopLive();
+  show(S.stack[S.stack.length - 1], false);
+}
+document.addEventListener('click', e => {
+  const b = e.target.closest('.back'); if (b) { back(); return; }
+  const g = e.target.closest('[data-go]'); if (g) show(g.dataset.go);
+});
+const onShow = {};
+
+/* ---------- face detection ---------- */
+let modelsReady = null;
+async function fetchB64(path) { const r = await fetch(path); if (!r.ok) throw new Error('missing ' + path); const t = (await r.text()).trim(), bin = atob(t), u = new Uint8Array(bin.length); for (let i = 0; i < bin.length; i++) u[i] = bin.charCodeAt(i); return u; }
+function loadModels() {
+  if (modelsReady) return modelsReady;
+  modelsReady = (async () => {
+    if (!window.faceapi) throw new Error('The face tracking library did not load. Check your connection and reload.');
+    const local = async (net, name) => {
+      const man = await (await fetch(`model/${name}-weights_manifest.json`)).json();
+      const buf = await fetchB64(`model/${name}.bin.txt`);
+      net.loadFromWeightMap(faceapi.tf.io.decodeWeights(buf.buffer, man.flatMap(g => g.weights)));
+    };
+    try { await local(faceapi.nets.tinyFaceDetector, 'tiny_face_detector_model'); await local(faceapi.nets.faceLandmark68Net, 'face_landmark_68_model'); }
+    catch { const base = 'https://cdn.jsdelivr.net/npm/@vladmandic/face-api@1.7.13/model'; await faceapi.nets.tinyFaceDetector.loadFromUri(base); await faceapi.nets.faceLandmark68Net.loadFromUri(base); }
+  })();
+  modelsReady.catch(() => modelsReady = null);
+  return modelsReady;
+}
+async function detectAll(input, size) {
+  const res = await faceapi.detectAllFaces(input, new faceapi.TinyFaceDetectorOptions({ inputSize: size, scoreThreshold: .35 })).withFaceLandmarks();
+  res.sort((a, b) => b.detection.box.area - a.detection.box.area);
+  return res;
+}
+
+/* ---------- upload ---------- */
+function status(kind, text) { const s = $('#u-status'); s.className = 'status ' + kind; s.lastElementChild.textContent = text; }
+async function handleFile(file) {
+  if (!file) return;
+  if (!file.type.startsWith('image/')) { status('bad', 'That file is not an image. Choose a JPG, PNG or HEIC photo.'); return; }
+  $('#u-continue').disabled = true;
+  status('busy', 'Loading your photo…');
+  let img;
+  try { img = await loadImage(file); } catch { status('bad', 'This photo could not be opened. Try a JPG or PNG.'); return; }
+  const scale = Math.min(1, 1280 / Math.max(img.width, img.height));
+  const c = document.createElement('canvas'); c.width = Math.round(img.width * scale); c.height = Math.round(img.height * scale);
+  c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
+  const f = $('#u-frame'); f.innerHTML = ''; const prev = el('canvas'); prev.width = c.width; prev.height = c.height; prev.getContext('2d').drawImage(c, 0, 0); f.append(prev);
+  status('busy', 'Finding your face…');
+  try {
+    await loadModels();
+    const res = await detectAll(c, 512);
+    if (!res.length) { status('bad', 'No face found. Use a clear, front-facing photo in good light.'); return; }
+    const r = res[0], box = r.detection.box;
+    if (box.width < c.width * .12) { status('bad', 'Your face is too small in this photo. Move closer or crop the photo.'); return; }
+    const pts = r.landmarks.positions.map(p => ({ x: p.x, y: p.y }));
+    const roll = Math.abs(Math.atan2(pts[45].y - pts[36].y, pts[45].x - pts[36].x)) * 180 / Math.PI;
+    setPhoto(c, pts);
+    let msg = 'Face found. Ready for your makeover!';
+    if (res.length > 1) msg = `${res.length} faces found. We'll use the largest one.`;
+    else if (roll > 20) msg = 'Face found. Your head is tilted, so results may be less precise.';
+    status('ok', msg);
+    $('#u-continue').disabled = false;
+  } catch (err) { status('bad', err.message || 'Face tracking could not start. Reload and try again.'); }
+}
+function loadImage(file) { return new Promise((res, rej) => { const u = URL.createObjectURL(file); const i = new Image(); i.onload = () => { res(i); URL.revokeObjectURL(u); }; i.onerror = rej; i.src = u; }); }
+$('#u-file').onchange = e => { handleFile(e.target.files[0]); e.target.value = ''; };
+$('#u-cam').onchange = e => { handleFile(e.target.files[0]); e.target.value = ''; };
+$('#u-continue').onclick = () => { show('studio'); if (S.aiAfter) { S.aiAfter = false; runAI(); } };
+
+function setPhoto(canvas, pts) {
+  stopLive();
+  S.src = canvas; S.W = canvas.width; S.H = canvas.height; S.pts = pts; S.hairCache = null;
+  S.before = canvas; S.earOff = { L: { x: 0, y: 0 }, R: { x: 0, y: 0 } };
+}
+
+/* ---------- live AR ---------- */
+async function startLive() {
+  const v = $('#video'), ua = navigator.userAgent || '';
+  let framed = false; try { framed = window.top !== window.self; } catch { framed = true; }
+  const inApp = /FBAN|FBAV|FB_IAB|Instagram|Messenger|Line\/|MicroMessenger|TikTok|Snapchat|; wv\)|GSA\//i.test(ua);
+  if (!window.isSecureContext) return liveUnavailable('insecure');
+  if (!navigator.mediaDevices?.getUserMedia) return liveUnavailable(inApp ? 'inapp' : framed ? 'framed' : 'nosupport');
+  let stream, err;
+  for (const c of [{ video: { facingMode: 'user', width: { ideal: 960 }, height: { ideal: 720 } }, audio: false }, { video: { facingMode: 'user' }, audio: false }, { video: true, audio: false }]) {
+    try { stream = await navigator.mediaDevices.getUserMedia(c); break; }
+    catch (e) { err = e; if (e && (e.name === 'NotAllowedError' || e.name === 'SecurityError')) break; }
+  }
+  if (!stream) {
+    const n = err?.name || 'Error';
+    return liveUnavailable(n === 'NotAllowedError' || n === 'SecurityError' ? (framed ? 'framed' : inApp ? 'inapp' : 'denied') : n === 'NotFoundError' || n === 'OverconstrainedError' ? 'nocam' : n === 'NotReadableError' || n === 'AbortError' ? 'busy' : 'other', n + (err?.message ? ': ' + err.message : ''));
+  }
+  v.srcObject = stream;
+  try { await v.play(); } catch (e) { /* autoplay attribute will start it */ }
+  if (!v.videoWidth) await new Promise(r => { v.onloadedmetadata = r; setTimeout(r, 3000); });
+  if (!v.videoWidth) { stream.getTracks().forEach(t => t.stop()); return liveUnavailable('other', 'Video did not start'); }
+  try { await loadModels(); } catch (e) { stream.getTracks().forEach(t => t.stop()); toast(e.message); return; }
+  S.live = true; S.src = v; S.W = v.videoWidth; S.H = v.videoHeight; S.pts = null; S.hairCache = null; S.frame = 0;
+  $('#stage').classList.add('mirror-x'); $('#snap').hidden = false;
+  show('studio');
+  liveTick();
+}
+function liveUnavailable(kind, detail) {
+  const ios = /iPhone|iPad|iPod/.test(navigator.userAgent);
+  const fix = {
+    framed: 'Cameras are blocked inside claude.ai and other embedded pages. Open the app at its own web address (for example your Netlify link) in Safari or Chrome.',
+    insecure: `This page was opened over plain http (${location.protocol}//${location.host}). Phones only allow the camera on an address that starts with https:// (or on localhost on a computer).`,
+    inapp: 'You opened the link inside another app (like Messenger, Facebook or Instagram), and those block the camera. Tap the ⋯ or share menu and choose “Open in Safari” or “Open in Chrome”.',
+    nosupport: 'This browser does not support camera access. Open the link in Safari (iPhone) or Chrome (Android).',
+    denied: ios ? 'Camera permission was turned off for this site. In Safari, tap the “aA” button in the address bar → Website Settings → Camera → Allow, then reload. Also check Settings → Safari → Camera is set to Ask or Allow.' : 'Camera permission was turned off for this site. In Chrome, tap the icon left of the address → Permissions → Camera → Allow, then reload. Also check Android Settings → Apps → Chrome → Permissions → Camera.',
+    nocam: 'No front camera was found on this device.',
+    busy: 'Another app is using the camera. Close other camera or video-call apps, then try again.',
+    other: 'The camera could not start on this device.'
+  }[kind];
+  openSheet(`<h2>Live camera unavailable</h2><p class="muted" style="margin:0;line-height:1.5"></p>${detail ? '<p class="tiny muted" style="margin:0;opacity:.7"></p>' : ''}<button class="btn" id="lu-retry">Try Again</button><button class="btn ghost" id="lu-photo">Take or Upload a Photo Instead</button><button class="btn ghost small" id="lu-close">Close</button>`);
+  const ps = $('#sheet-body').querySelectorAll('p'); ps[0].textContent = fix; if (detail) ps[1].textContent = 'Details: ' + detail;
+  $('#lu-retry').onclick = () => { closeSheet(); startLive(); };
+  $('#lu-photo').onclick = () => { closeSheet(); show('upload'); };
+  $('#lu-close').onclick = closeSheet;
+}
+let busy = false;
+function liveTick() {
+  if (!S.live) return;
+  const v = $('#video');
+  if (!busy && v.readyState >= 2) {
+    busy = true;
+    faceapi.detectSingleFace(v, new faceapi.TinyFaceDetectorOptions({ inputSize: 256, scoreThreshold: .4 })).withFaceLandmarks().then(r => {
+      if (r) { const np = r.landmarks.positions.map(p => ({ x: p.x, y: p.y })); S.pts = S.pts ? S.pts.map((p, i) => V.lerp(p, np[i], .55)) : np; S.missed = 0; }
+      else if (++S.missed > 8) S.pts = null;
+    }).catch(() => {}).finally(() => busy = false);
+  }
+  S.frame++; if (S.frame % 6 === 0) S.hairCache = null;
+  draw(); $('#stage-msg').hidden = !!S.pts; $('#stage-msg').textContent = 'Looking for your face…';
+  requestAnimationFrame(liveTick);
+}
+function stopLive() {
+  if (!S.live) return;
+  S.live = false; const v = $('#video'); v.srcObject?.getTracks().forEach(t => t.stop()); v.srcObject = null;
+  $('#stage').classList.remove('mirror-x'); $('#snap').hidden = true; $('#stage-msg').hidden = true;
+}
+$('#snap').onclick = () => {
+  if (!S.live || !S.pts) { toast('Hold still while we find your face'); return; }
+  const c = document.createElement('canvas'); c.width = S.W; c.height = S.H; const x = c.getContext('2d');
+  x.translate(S.W, 0); x.scale(-1, 1); x.drawImage($('#video'), 0, 0);
+  const pts = S.pts.map(p => ({ x: S.W - p.x, y: p.y }));
+  // mirrored landmarks: swap left/right indices for the 68-point model
+  setPhoto(c, mirrorPts(pts)); draw(); toast('Photo captured. Keep editing or finish your look.');
+};
+function mirrorPts(p) {
+  const map = [16, 15, 14, 13, 12, 11, 10, 9, 8, 7, 6, 5, 4, 3, 2, 1, 0, 26, 25, 24, 23, 22, 21, 20, 19, 18, 17, 27, 28, 29, 30, 35, 34, 33, 32, 31, 45, 44, 43, 42, 47, 46, 39, 38, 37, 36, 41, 40, 54, 53, 52, 51, 50, 49, 48, 59, 58, 57, 56, 55, 64, 63, 62, 61, 60, 67, 66, 65];
+  return map.map(i => p[i]);
+}
+
+/* ---------- rendering ---------- */
+function geo(P) {
+  const faceW = V.dist(P[0], P[16]), midBrow = V.avg(P[19], P[24]), faceH = V.dist(midBrow, P[8]);
+  const up = V.norm(V.sub(midBrow, P[8])), right = V.norm(V.sub(P[16], P[0]));
+  return { faceW, faceH, midBrow, up, down: V.mul(up, -1), right, left: V.mul(right, -1), ang: Math.atan2(right.y, right.x) };
+}
+function poly(c, pts) { c.moveTo(pts[0].x, pts[0].y); for (let i = 1; i < pts.length; i++) c.lineTo(pts[i].x, pts[i].y); c.closePath(); }
+function curve(c, pts, closed) {
+  c.moveTo(pts[0].x, pts[0].y);
+  for (let i = 1; i < pts.length - 1; i++) { const m = V.lerp(pts[i], pts[i + 1], .5); c.quadraticCurveTo(pts[i].x, pts[i].y, m.x, m.y); }
+  const l = pts[pts.length - 1]; c.lineTo(l.x, l.y); if (closed) c.closePath();
+}
+const R = (a, b) => Array.from({ length: b - a + 1 }, (_, i) => a + i);
+function comp(main, drawFn, blend, alpha, blur) {
+  if (alpha <= 0) return;
+  lc.setTransform(1, 0, 0, 1, 0, 0); lc.globalCompositeOperation = 'source-over'; lc.globalAlpha = 1; lc.clearRect(0, 0, lay.width, lay.height);
+  lc.save(); lc.filter = blur ? `blur(${blur.toFixed(1)}px)` : 'none'; drawFn(lc); lc.restore();
+  main.save(); main.globalCompositeOperation = blend; main.globalAlpha = Math.min(1, alpha); main.drawImage(lay, 0, 0); main.restore();
+}
+function ellipseGrad(c, center, rx, ry, rot, color, a0 = 1) {
+  c.save(); c.translate(center.x, center.y); c.rotate(rot); c.scale(rx, ry);
+  const g = c.createRadialGradient(0, 0, 0, 0, 0, 1); const [r, gg, b] = hexRgb(color);
+  g.addColorStop(0, `rgba(${r},${gg},${b},${a0})`); g.addColorStop(.55, `rgba(${r},${gg},${b},${a0 * .55})`); g.addColorStop(1, `rgba(${r},${gg},${b},0)`);
+  c.fillStyle = g; c.beginPath(); c.arc(0, 0, 1, 0, Math.PI * 2); c.fill(); c.restore();
+}
+
+function renderLook(c, src, W, H, P, look, opt = {}) {
+  if (lay.width !== W || lay.height !== H) { lay.width = W; lay.height = H; }
+  c.save(); c.setTransform(1, 0, 0, 1, 0, 0); c.globalCompositeOperation = 'source-over'; c.globalAlpha = 1;
+  c.filter = !opt.before && S.adj.bright ? `brightness(${1 + S.adj.bright / 100})` : 'none';
+  c.drawImage(src, 0, 0, W, H); c.filter = 'none'; c.restore();
+  if (opt.before || !P) return;
+  const G = geo(P), k = S.adj.strength / 100;
+  if (S.adj.smooth) drawSmooth(c, src, P, G, S.adj.smooth / 100);
+  if (look.hair) drawHair(c, src, W, H, P, G, look.hair, k);
+  if (look.shadow) drawShadow(c, P, G, look.shadow, k);
+  if (look.blush) drawBlush(c, P, G, look.blush, k);
+  if (look.lips) drawLips(c, P, G, look.lips, k);
+  if (look.liner) drawLiner(c, P, G, look.liner, k);
+  if (look.lashes) drawLashes(c, P, G, look.lashes);
+  if (look.acc) drawAcc(c, P, G, look.acc);
+}
+function faceOutline(P, G, lift = .32) {
+  const brow = R(17, 26).map(i => V.add(P[i], V.mul(G.up, G.faceH * lift)));
+  return [...R(0, 16).map(i => P[i]), ...brow.reverse()];
+}
+function drawSmooth(c, src, P, G, amt) {
+  comp(c, x => {
+    x.filter = `blur(${(G.faceW * .012).toFixed(1)}px)`; x.drawImage(src, 0, 0, lay.width, lay.height);
+    x.filter = `blur(${(G.faceW * .03).toFixed(1)}px)`; x.globalCompositeOperation = 'destination-in'; x.beginPath(); poly(x, faceOutline(P, G, .2)); x.fill();
+    x.filter = `blur(${(G.faceW * .01).toFixed(1)}px)`; x.globalCompositeOperation = 'destination-out'; x.beginPath();
+    poly(x, R(36, 41).map(i => P[i])); poly(x, R(42, 47).map(i => P[i])); poly(x, R(48, 59).map(i => P[i]));
+    x.lineWidth = G.faceW * .03; x.fill(); x.beginPath(); curve(x, R(17, 21).map(i => P[i])); x.stroke(); x.beginPath(); curve(x, R(22, 26).map(i => P[i])); x.stroke();
+  }, 'source-over', amt * .75, 0);
+}
+function drawLips(c, P, G, L, k) {
+  const color = shadeHex(LIP_SHADES, L.shade), I = L.i / 100 * k, w = V.dist(P[48], P[54]);
+  const shape = x => { x.beginPath(); curve(x, [...R(48, 59).map(i => P[i]), P[48]], true); curve(x, [...R(60, 67).map(i => P[i]), P[60]], true); x.fillStyle = color; x.fill('evenodd'); };
+  const cfg = { Matte: [.42, .6, .03], Satin: [.32, .55, .03], Glossy: [.22, .5, .035], Tint: [.12, .5, .05] }[L.finish];
+  comp(c, shape, 'source-over', I * cfg[0], w * cfg[2]);
+  comp(c, shape, 'multiply', I * cfg[1], w * cfg[2]);
+  comp(c, shape, 'color', I * .35, w * cfg[2]);
+  if (L.finish === 'Glossy' || L.finish === 'Satin') {
+    const lower = V.lerp(V.avg(P[57], P[66]), P[66], .35), upper = V.lerp(P[51], P[62], .45);
+    comp(c, x => { ellipseGrad(x, lower, w * .16, w * .045, G.ang, '#ffffff', .95); ellipseGrad(x, upper, w * .08, w * .025, G.ang, '#ffffff', .6); x.globalCompositeOperation = 'destination-in'; shape(x); }, 'screen', I * (L.finish === 'Glossy' ? .9 : .4), w * .01);
+  }
+}
+function cheekCenters(P) {
+  return [V.add(V.add(V.mul(P[2], .45), V.mul(P[31], .3)), V.mul(P[41], .25)), V.add(V.add(V.mul(P[14], .45), V.mul(P[35], .3)), V.mul(P[46], .25))];
+}
+function drawBlush(c, P, G, B, k) {
+  const color = shadeHex(BLUSH[B.tone], B.shade), I = B.i / 100 * k, fw = G.faceW, [cl, cr] = cheekCenters(P);
+  const f = x => {
+    const sides = [[cl, P[0], P[31]], [cr, P[16], P[35]]];
+    for (const [cc, temple, nose] of sides) {
+      if (B.place === 'Cheeks') ellipseGrad(x, cc, fw * .14, fw * .11, G.ang, color);
+      else if (B.place === 'Apple') ellipseGrad(x, V.lerp(cc, nose, .22), fw * .1, fw * .09, G.ang, color);
+      else if (B.place === 'Lifted') { const ctr = V.lerp(cc, temple, .32), d = V.sub(temple, cc); ellipseGrad(x, ctr, fw * .17, fw * .075, Math.atan2(d.y, d.x), color); }
+      else { const ctr = V.add(V.lerp(cc, temple, .15), V.mul(G.up, fw * .03)); ellipseGrad(x, ctr, fw * .15, fw * .08, G.ang, color); }
+    }
+    if (B.place === 'Sun Kissed') ellipseGrad(x, V.lerp(P[28], P[29], .6), fw * .07, fw * .035, G.ang, color, .8);
+  };
+  comp(c, f, 'multiply', I * .7, 0);
+  comp(c, f, 'source-over', I * .18, 0);
+}
+function eyeSets(P) { return [{ inner: 39, outer: 36, lid: [39, 38, 37, 36], low: [39, 40, 41, 36], brow: { 39: 21, 38: 20, 37: 19, 36: 17 }, eye: R(36, 41) }, { inner: 42, outer: 45, lid: [42, 43, 44, 45], low: [42, 47, 46, 45], brow: { 42: 22, 43: 24, 44: 25, 45: 26 }, eye: R(42, 47) }]; }
+function drawShadow(c, P, G, Sd, k) {
+  const st = SHADOW[Sd.style], color = shadeHex(st.shades, Sd.shade), I = Sd.i / 100 * k, fw = G.faceW;
+  const f = x => {
+    for (const e of eyeSets(P)) {
+      const lid = e.lid.map(i => P[i]);
+      const out = V.norm(V.sub(P[e.outer], P[e.inner]));
+      const tip = V.add(V.add(P[e.outer], V.mul(out, fw * .03)), V.mul(G.up, fw * .012));
+      const top = e.lid.slice().reverse().map(i => V.lerp(P[i], P[e.brow[i]], i === e.inner ? st.h * .6 : st.h));
+      x.beginPath(); poly(x, [...lid, tip, ...top]); x.fillStyle = color; x.fill();
+      if (Sd.style === 'Smokey') { x.lineWidth = fw * .018; x.strokeStyle = color; x.beginPath(); curve(x, e.low.map(i => P[i])); x.stroke(); }
+    }
+    x.filter = 'none'; x.globalCompositeOperation = 'destination-out'; x.fillStyle = '#000';
+    for (const e of eyeSets(P)) { x.beginPath(); poly(x, e.eye.map(i => P[i])); x.fill(); }
+  };
+  comp(c, f, 'multiply', I * .75, fw * .022);
+  comp(c, f, 'source-over', I * .2, fw * .022);
+  if (Sd.style === 'Glam') comp(c, x => { for (const e of eyeSets(P)) ellipseGrad(x, V.add(V.lerp(P[e.lid[1]], P[e.lid[2]], .5), V.mul(G.up, fw * .022)), fw * .03, fw * .015, G.ang, '#fff5e6'); }, 'screen', I * .55, fw * .004);
+}
+function lidCurve(P, e, n) {
+  const pts = e.lid.map(i => P[i]), out = [];
+  for (let s = 0; s <= n; s++) { const t = s / n * 3, i = Math.min(2, Math.floor(t)), f = t - i; out.push(V.lerp(pts[i], pts[i + 1], f)); }
+  return out;
+}
+function drawLiner(c, P, G, L, k) {
+  const color = shadeHex(LINER_COLORS, L.color), st = LINER_STYLES.find(s => s[0] === L.style), fw = G.faceW, th = (.002 + L.t / 100 * .009) * fw;
+  comp(c, x => {
+    x.fillStyle = color;
+    for (const e of eyeSets(P)) {
+      const lid = lidCurve(P, e, 12), out = V.norm(V.sub(P[e.outer], P[e.inner]));
+      const top = lid.map((p, i) => V.add(p, V.mul(G.up, th * (.35 + (i / 12) * 1.1))));
+      x.beginPath(); x.moveTo(lid[0].x, lid[0].y); lid.forEach(p => x.lineTo(p.x, p.y));
+      if (st[1] > 0) { const len = st[1] * fw, tip = V.add(V.add(P[e.outer], V.mul(out, len)), V.mul(G.up, len * .5 * st[2])); x.lineTo(tip.x, tip.y); }
+      top.reverse().forEach(p => x.lineTo(p.x, p.y)); x.closePath(); x.fill();
+    }
+  }, 'source-over', .92 * Math.min(1, k + .1), fw * .0015);
+}
+function drawLashes(c, P, G, Ls) {
+  const cfg = LASHES.find(l => l[0] === Ls.style)[2], fw = G.faceW;
+  comp(c, x => {
+    x.strokeStyle = '#120c10'; x.lineCap = 'round';
+    for (const e of eyeSets(P)) {
+      const n = cfg.n, lid = lidCurve(P, e, n), out = V.norm(V.sub(P[e.outer], P[e.inner]));
+      x.lineWidth = fw * .004; x.beginPath(); curve(x, lid); x.stroke();
+      for (let i = 1; i <= n; i++) {
+        const t = i / n, b = lid[i];
+        const L = fw * (.016 + .018 * t + cfg.cat * .03 * t * t) * cfg.v;
+        const d = V.norm(V.add(G.up, V.mul(out, .15 + t * .9)));
+        const tip = V.add(b, V.mul(d, L)), ctl = V.add(V.add(b, V.mul(d, L * .55)), V.mul(G.down, L * .15));
+        x.lineWidth = fw * .0022 * cfg.w; x.beginPath(); x.moveTo(b.x, b.y); x.quadraticCurveTo(ctl.x, ctl.y, tip.x, tip.y); x.stroke();
+      }
+    }
+  }, 'source-over', .95, fw * .0008);
+}
+
+
+/* hair segmentation model (MediaPipe); falls back to color matching if it can't load */
+let hairSeg = null, hairSegP = null, hairSegFailed = false;
+function loadHairSeg() {
+  if (hairSegP) return hairSegP;
+  hairSegP = (async () => {
+    const mod = await import('https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14/vision_bundle.mjs');
+    const make = (fs, model) => mod.ImageSegmenter.createFromOptions(fs, { baseOptions: { modelAssetBuffer: model, delegate: 'CPU' }, runningMode: 'IMAGE', outputCategoryMask: false, outputConfidenceMasks: true });
+    const local = { wasmLoaderPath: new URL('mp/vision_wasm_internal.js', location.href).href, wasmBinaryPath: new URL('mp/vision_wasm_internal.wasm', location.href).href };
+    const model = await fetchB64('model/hair_segmenter.tflite.txt');
+    try { hairSeg = await make(local, model); }
+    catch (e) { console.warn('local wasm failed', e); hairSeg = await make(await mod.FilesetResolver.forVisionTasks('https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14/wasm'), model); }
+    S.hairCache = null; draw();
+  })().catch(e => { hairSegFailed = true; console.warn('Hair model unavailable, using color matching', e); S.hairCache = null; draw(); });
+  return hairSegP;
+}
+function segHair(w, h) {
+  try { const r = hairSeg.segment(hc); const m = r.confidenceMasks[r.confidenceMasks.length - 1]; const f = m.getAsFloat32Array().slice(); r.close?.(); return f.length === w * h ? f : null; } catch (e) { console.warn(e); return null; }
+}
+/* hair: pixels that match the sampled hair color around the head (not skin, not background) get re-dyed, keeping their light and shadow */
+const hc = document.createElement('canvas'), hx = hc.getContext('2d', { willReadFrequently: true });
+const mc = document.createElement('canvas'), mx = mc.getContext('2d');
+function hairMask(src, W, H, P, G) {
+  if (S.hairCache) return S.hairCache;
+  const s = Math.min(1, (S.live ? 320 : 900) / Math.max(W, H)), w = Math.round(W * s), h = Math.round(H * s);
+  hc.width = w; hc.height = h; hx.drawImage(src, 0, 0, w, h);
+  const d = hx.getImageData(0, 0, w, h).data;
+  const at = (p, r = 1) => { const a = [0, 0, 0]; let n = 0; const R0 = Math.max(1, Math.round(r * (w / 300))); for (let dy = -R0; dy <= R0; dy++) for (let dx = -R0; dx <= R0; dx++) { const X = Math.round(p.x * s) + dx, Y = Math.round(p.y * s) + dy; if (X < 0 || Y < 0 || X >= w || Y >= h) continue; const o = (Y * w + X) * 4; a[0] += d[o]; a[1] += d[o + 1]; a[2] += d[o + 2]; n++; } return n ? a.map(v => v / n) : null; };
+  const dist = (a, b) => Math.hypot(a[0] - b[0], a[1] - b[1], a[2] - b[2]);
+  const mean = arr => [0, 1, 2].map(i => arr.reduce((t, c) => t + c[i], 0) / arr.length);
+  const sk = mean([at(V.lerp(P[29], P[2], .45), 2), at(V.lerp(P[29], P[14], .45), 2), at(V.lerp(P[27], G.midBrow, .5), 1)].filter(Boolean));
+  const cand = [];
+  for (const t of [.6, .75, .9, 1.05]) for (const l of [-.3, -.15, 0, .15, .3]) cand.push(at(V.add(V.add(G.midBrow, V.mul(G.up, G.faceH * t)), V.mul(G.right, G.faceW * l)), 1));
+  for (const [p0, dir] of [[P[0], G.left], [P[16], G.right]]) for (const t of [0, .25, .5]) cand.push(at(V.add(V.add(p0, V.mul(dir, G.faceW * .1)), V.mul(G.up, G.faceH * t)), 1));
+  let hairS = cand.filter(c => c && dist(c, sk) > 45);
+  if (hairS.length < 3) hairS = cand.filter(Boolean);
+  hairS.sort((a, b) => (a[0] + a[1] + a[2]) - (b[0] + b[1] + b[2]));
+  const core = hairS.slice(0, Math.max(3, Math.ceil(hairS.length * .65)));
+  const hr = mean(core), lref = Math.max(10, hr[0] * .3 + hr[1] * .59 + hr[2] * .11);
+  const spread = Math.max(36, Math.min(75, core.reduce((m, c) => Math.max(m, dist(c, hr)), 0) + 14));
+  const bg = [];
+  for (const [p0, dir] of [[P[0], G.left], [P[16], G.right]]) for (const k of [.75, 1.1]) for (const t of [-.2, .3]) bg.push(at(V.add(V.add(p0, V.mul(dir, G.faceW * k)), V.mul(G.up, G.faceH * t)), 2));
+  for (const l of [-.8, 0, .8]) bg.push(at(V.add(V.add(G.midBrow, V.mul(G.up, G.faceH * 1.5)), V.mul(G.right, G.faceW * l)), 2));
+  const bgs = bg.filter(c => c && dist(c, hr) > spread * .9);
+  mc.width = w; mc.height = h; const img = mx.createImageData(w, h), o = img.data;
+  const seg = hairSeg ? segHair(w, h) : null;
+  if (seg) {
+    for (let j = 0, i = 0; j < seg.length; j++, i += 4) { const a = smooth(.25, .75, seg[j]); if (!a) continue; o[i] = d[i]; o[i + 1] = d[i + 1]; o[i + 2] = d[i + 2]; o[i + 3] = a * 255; }
+    mx.putImageData(img, 0, 0);
+    let ls = 0, ln = 0; for (let i = 0; i < o.length; i += 4) if (o[i + 3] > 200) { ls += o[i] * .3 + o[i + 1] * .59 + o[i + 2] * .11; ln++; }
+    S.hairCache = { m: mc, w, h, lref: ln ? Math.max(10, ls / ln) : lref, key: null, seg: true };
+    return S.hairCache;
+  }
+  const ctr = V.mul(V.add(G.midBrow, V.mul(G.down, G.faceH * .15)), s), rx = G.faceW * 1.1 * s, ry = G.faceH * 1.75 * s, ca = Math.cos(-G.ang), sa = Math.sin(-G.ang);
+  const chin = V.mul(P[8], s), fH = G.faceH * s, fW = G.faceW * s;
+  for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) {
+    const dx = x - ctr.x, dy = y - ctr.y, u = (dx * ca - dy * sa) / rx, v = (dx * sa + dy * ca) / ry, e = u * u + v * v;
+    if (e > 1.1) continue;
+    const i = (y * w + x) * 4, px = [d[i], d[i + 1], d[i + 2]];
+    const dh = dist(px, hr);
+    let a = 1 - smooth(spread * .55, spread * 1.2, dh);
+    if (a <= 0) continue;
+    if (dist(px, sk) < dh * .85) a *= .1;
+    for (const b of bgs) { const db = dist(px, b); if (db < dh) a *= smooth(0, 1, (db / Math.max(1, dh)) - .2); }
+    const cx = x - chin.x, cy = y - chin.y, below = (cx * sa + cy * ca), lat = Math.abs(cx * ca - cy * sa);
+    if (below > 0) a *= 1 - smooth(fH * .05, fH * .35, below) * (1 - smooth(fW * .35, fW * .6, lat));
+    a *= 1 - smooth(.8, 1.1, e);
+    o[i] = px[0]; o[i + 1] = px[1]; o[i + 2] = px[2]; o[i + 3] = a * 255;
+  }
+  mx.putImageData(img, 0, 0);
+  mx.save(); mx.globalCompositeOperation = 'destination-out'; mx.filter = `blur(${Math.max(1, G.faceW * s * .02).toFixed(1)}px)`; mx.beginPath(); poly(mx, faceOutline(P.map(p => V.mul(p, s)), { ...G, faceH: G.faceH * s }, .18)); mx.fill(); mx.restore();
+  S.hairCache = { m: mc, w, h, lref, key: null, dyed: null };
+  return S.hairCache;
+}
+const dc = document.createElement('canvas'), dx2 = dc.getContext('2d', { willReadFrequently: true });
+function drawHair(c, src, W, H, P, G, Hc, k) {
+  if (!hairSeg && !hairSegFailed) { loadHairSeg(); return; }
+  const color = shadeHex(HAIR, Hc.shade), I = Hc.i / 100 * k, hm = hairMask(src, W, H, P, G);
+  if (hm.key !== color) {
+    const md = mx.getImageData(0, 0, hm.w, hm.h); const o = md.data, t = hexRgb(color);
+    for (let i = 0; i < o.length; i += 4) {
+      if (!o[i + 3]) continue;
+      const L = o[i] * .3 + o[i + 1] * .59 + o[i + 2] * .11, r = Math.min(2.6, L / hm.lref), f = .5 + .5 * Math.pow(r, .9);
+      o[i] = Math.min(255, t[0] * f); o[i + 1] = Math.min(255, t[1] * f); o[i + 2] = Math.min(255, t[2] * f);
+    }
+    dc.width = hm.w; dc.height = hm.h; dx2.putImageData(md, 0, 0); hm.key = color;
+  }
+  comp(c, x => x.drawImage(dc, 0, 0, W, H), 'source-over', I * .72, G.faceW * .002);
+  comp(c, x => x.drawImage(dc, 0, 0, W, H), 'soft-light', I * .35, G.faceW * .002);
+}
+
+/* accessories */
+function metal(x, a, b, silver) { const g = x.createLinearGradient(a.x, a.y, b.x, b.y); const c = silver ? ['#f4f6f8', '#9aa2ab', '#e6e9ed'] : ['#fff1b8', '#c98f2a', '#ffe08a']; g.addColorStop(0, c[0]); g.addColorStop(.5, c[1]); g.addColorStop(1, c[2]); return g; }
+function pearl(x, p, r) { const g = x.createRadialGradient(p.x - r * .35, p.y - r * .35, r * .1, p.x, p.y, r); g.addColorStop(0, '#ffffff'); g.addColorStop(.7, '#ece4dc'); g.addColorStop(1, '#b9aea4'); x.fillStyle = g; x.beginPath(); x.arc(p.x, p.y, r, 0, 7); x.fill(); }
+function gem(x, p, r, col, rot = 0) { x.save(); x.translate(p.x, p.y); x.rotate(rot); const g = x.createLinearGradient(-r, -r, r, r); g.addColorStop(0, '#ffffff'); g.addColorStop(.5, col); g.addColorStop(1, '#ffffff'); x.fillStyle = g; x.beginPath(); x.moveTo(0, -r * 1.4); x.quadraticCurveTo(r * 1.1, 0, 0, r * 1.2); x.quadraticCurveTo(-r * 1.1, 0, 0, -r * 1.4); x.fill(); x.strokeStyle = '#ffffffaa'; x.lineWidth = r * .12; x.stroke(); x.restore(); }
+function earAnchors(P, G) {
+  const base = side => side === 'L' ? V.add(V.lerp(P[1], P[2], .75), V.mul(G.left, G.faceW * .02)) : V.add(V.lerp(P[15], P[14], .75), V.mul(G.right, G.faceW * .02));
+  return ['L', 'R'].map(s => V.add(base(s), V.mul(S.earOff[s], G.faceW)));
+}
+function drawAcc(c, P, G, acc) {
+  const fw = G.faceW, dn = G.down, s = fw * .065;
+  c.save(); c.globalCompositeOperation = 'source-over';
+  if (acc.Necklace) {
+    const nm = acc.Necklace, chin = P[8];
+    const drop = nm === 'Velvet Choker' ? .32 : .55;
+    const L = V.add(V.add(chin, V.mul(dn, G.faceH * (drop - .2))), V.mul(G.left, fw * .3)), Rr = V.add(V.add(chin, V.mul(dn, G.faceH * (drop - .2))), V.mul(G.right, fw * .3));
+    const mid = V.add(chin, V.mul(dn, G.faceH * (drop + .12)));
+    const q = t => { const a = V.lerp(L, mid, t), b = V.lerp(mid, Rr, t); return V.lerp(a, b, t); };
+    if (nm === 'Pearl Strand') { for (let t = 0; t <= 1.001; t += 1 / 26) pearl(c, q(t), fw * .018); }
+    else { c.beginPath(); c.moveTo(L.x, L.y); c.quadraticCurveTo(mid.x * 2 - (L.x + Rr.x) / 2, mid.y * 2 - (L.y + Rr.y) / 2, Rr.x, Rr.y);
+      if (nm === 'Velvet Choker') { c.strokeStyle = '#3a1027'; c.lineWidth = fw * .04; c.stroke(); gem(c, V.add(q(.5), V.mul(dn, fw * .03)), fw * .02, '#ff7ab3'); }
+      else { c.strokeStyle = metal(c, L, Rr); c.lineWidth = fw * .006; c.stroke(); }
+      if (nm === 'Heart Pendant') { const p = V.add(q(.5), V.mul(dn, fw * .045)); c.save(); c.translate(p.x, p.y); c.rotate(G.ang); const r = fw * .03; c.fillStyle = metal(c, { x: -r, y: -r }, { x: r, y: r }); c.beginPath(); c.moveTo(0, r); c.bezierCurveTo(-r * 1.6, -r * .2, -r * .6, -r * 1.4, 0, -r * .4); c.bezierCurveTo(r * .6, -r * 1.4, r * 1.6, -r * .2, 0, r); c.fill(); c.restore(); }
+    }
+  }
+  if (acc.Earrings) {
+    const nm = acc.Earrings;
+    for (const a of earAnchors(P, G)) {
+      const at = t => V.add(a, V.mul(dn, s * t));
+      if (/Hoop/.test(nm)) { const r = nm === 'Gold Hoop' ? 1.5 : 1, cc = at(r); c.save(); c.translate(cc.x, cc.y); c.rotate(G.ang); c.strokeStyle = metal(c, { x: -s, y: -s }, { x: s, y: s }, /Silver/.test(nm)); c.lineWidth = s * .2; c.beginPath(); c.ellipse(0, 0, s * r * .8, s * r, 0, 0, 7); c.stroke(); c.restore(); }
+      else if (nm === 'Flower Stud') { for (let i = 0; i < 5; i++) { const an = i / 5 * Math.PI * 2; pearl(c, V.add(a, { x: Math.cos(an) * s * .38, y: Math.sin(an) * s * .38 }), s * .3); } c.fillStyle = '#ff7ab3'; c.beginPath(); c.arc(a.x, a.y, s * .2, 0, 7); c.fill(); }
+      else if (nm === 'Diamond Stud') { gem(c, a, s * .35, '#cfe8ff', G.ang); }
+      else {
+        c.fillStyle = metal(c, V.sub(a, { x: s, y: s }), V.add(a, { x: s, y: s })); c.beginPath(); c.arc(a.x, a.y, s * .22, 0, 7); c.fill();
+        c.strokeStyle = '#d9a93f'; c.lineWidth = s * .07; c.beginPath(); c.moveTo(a.x, a.y); const e = at(nm === 'Gold Chandelier' ? .9 : .8); c.lineTo(e.x, e.y); c.stroke();
+        if (nm === 'Pearl Drop') pearl(c, at(1.35), s * .5);
+        else if (nm === 'Crystal Drop') gem(c, at(1.5), s * .45, '#bfe0ff', G.ang);
+        else if (nm === 'Heart Drop') { const p = at(1.4), r = s * .45; c.save(); c.translate(p.x, p.y); c.rotate(G.ang); c.fillStyle = metal(c, { x: -r, y: -r }, { x: r, y: r }); c.beginPath(); c.moveTo(0, r); c.bezierCurveTo(-r * 1.6, -r * .2, -r * .6, -r * 1.4, 0, -r * .4); c.bezierCurveTo(r * .6, -r * 1.4, r * 1.6, -r * .2, 0, r); c.fill(); c.restore(); }
+        else { const p = at(1.1); c.save(); c.translate(p.x, p.y); c.rotate(G.ang); c.fillStyle = metal(c, { x: -s, y: 0 }, { x: s, y: s }); c.beginPath(); c.moveTo(-s * .6, 0); c.lineTo(s * .6, 0); c.lineTo(0, s * 1.1); c.closePath(); c.fill(); c.restore(); gem(c, at(1.55), s * .25, '#e0307a', G.ang); [-0.45, .45].forEach(o => gem(c, V.add(at(1.5), V.mul(G.right, s * o)), s * .16, '#ff9cc5', G.ang)); }
+      }
+    }
+  }
+  if (acc.Hairpin) {
+    const nm = acc.Hairpin, p = V.add(V.add(P[16], V.mul(G.up, G.faceH * .55)), V.mul(G.left, fw * .02)), rot = G.ang - .5;
+    c.save(); c.translate(p.x, p.y); c.rotate(rot);
+    if (nm === 'Pearl Clip') for (let i = -1.5; i <= 1.5; i++) pearl(c, { x: i * fw * .07, y: 0 }, fw * .034);
+    else if (nm === 'Crystal Barrette') { c.fillStyle = metal(c, { x: -fw * .09, y: 0 }, { x: fw * .09, y: 0 }, true); c.beginPath(); c.roundRect(-fw * .1, -fw * .022, fw * .2, fw * .044, fw * .022); c.fill(); for (let i = -3; i <= 3; i++) gem(c, { x: i * fw * .026, y: 0 }, fw * .011, '#cfe8ff'); }
+    else { const r = fw * .06; c.fillStyle = metal(c, { x: -r, y: -r }, { x: r, y: r }); c.beginPath(); c.moveTo(0, 0); c.lineTo(-r, -r * .7); c.lineTo(-r, r * .7); c.closePath(); c.moveTo(0, 0); c.lineTo(r, -r * .7); c.lineTo(r, r * .7); c.closePath(); c.fill(); c.beginPath(); c.arc(0, 0, r * .25, 0, 7); c.fill(); }
+    c.restore();
+  }
+  if (acc.Headband) {
+    const nm = acc.Headband, a = V.add(V.add(P[0], V.mul(G.up, G.faceH * .3)), V.mul(G.left, fw * .06)), b = V.add(V.add(P[16], V.mul(G.up, G.faceH * .3)), V.mul(G.right, fw * .06));
+    const top = V.add(G.midBrow, V.mul(G.up, G.faceH * .72)), ctl = V.sub(V.mul(top, 2), V.lerp(a, b, .5));
+    const q = t => V.lerp(V.lerp(a, ctl, t), V.lerp(ctl, b, t), t);
+    if (nm === 'Pearl Band') { for (let t = 0; t <= 1.001; t += 1 / 30) pearl(c, q(t), fw * .022); }
+    else { c.beginPath(); c.moveTo(a.x, a.y); c.quadraticCurveTo(ctl.x, ctl.y, b.x, b.y); c.lineCap = 'round'; c.lineWidth = fw * .075; c.strokeStyle = nm === 'Velvet Pink' ? '#d62f78' : '#151315'; c.stroke(); c.lineWidth = fw * .02; c.strokeStyle = '#ffffff22'; c.stroke(); }
+  }
+  if (acc.Glasses) {
+    const nm = acc.Glasses, eL = V.avg(...R(36, 41).map(i => P[i])), eR = V.avg(...R(42, 47).map(i => P[i])), rx = V.dist(P[36], P[39]) * 1.05, ry = rx * .75;
+    c.lineWidth = fw * (nm === 'Round Gold' ? .013 : .02); c.strokeStyle = nm === 'Round Gold' ? metal(c, eL, eR) : '#1a1216';
+    for (const [e, sgn] of [[eL, -1], [eR, 1]]) {
+      c.save(); c.translate(e.x, e.y); c.rotate(G.ang); c.beginPath();
+      if (nm === 'Cat-Eye Frame') { c.moveTo(-rx, -ry * .2); c.quadraticCurveTo(-rx * .2 * sgn - 0, -ry * 1.15, rx * sgn * 1.15, -ry * 1.05); c.quadraticCurveTo(rx * sgn * 1.05, ry * 1.1, 0, ry); c.quadraticCurveTo(-rx * sgn, ry * .9, -rx * sgn, -ry * .2); if (sgn < 0) { c.closePath(); } }
+      else if (nm === 'Round Gold') c.arc(0, 0, rx * .9, 0, 7);
+      else { c.moveTo(-rx, -ry * .8); c.lineTo(rx, -ry * .8); c.quadraticCurveTo(rx * 1.05, ry * 1.2, 0, ry * 1.05); c.quadraticCurveTo(-rx * 1.05, ry * 1.2, -rx, -ry * .8); }
+      c.closePath(); if (nm === 'Rose Tint Aviator') { c.fillStyle = '#ff7ab355'; c.fill(); } else { c.fillStyle = '#ffffff10'; c.fill(); } c.stroke(); c.restore();
+    }
+    const bl = V.add(eL, V.mul(G.right, rx * .95)), br = V.add(eR, V.mul(G.left, rx * .95)), bm = V.add(V.lerp(bl, br, .5), V.mul(G.up, ry * .3));
+    c.beginPath(); c.moveTo(bl.x, bl.y); c.quadraticCurveTo(bm.x, bm.y, br.x, br.y); c.stroke();
+    const tl = V.add(eL, V.mul(G.left, rx)), tr = V.add(eR, V.mul(G.right, rx));
+    c.beginPath(); c.moveTo(tl.x, tl.y); c.lineTo(P[0].x, P[0].y); c.moveTo(tr.x, tr.y); c.lineTo(P[16].x, P[16].y); c.stroke();
+  }
+  c.restore();
+}
+
+/* main draw */
+function draw() {
+  if (!S.src) return;
+  if (cv.width !== S.W || cv.height !== S.H) { cv.width = S.W; cv.height = S.H; }
+  renderLook(ctx, S.src, S.W, S.H, S.pts, S.look, { before: S.holdBefore });
+  if (S.compare && !S.holdBefore) {
+    const x = Math.round(S.W * S.splitX);
+    ctx.save(); ctx.beginPath(); ctx.rect(0, 0, x, S.H); ctx.clip(); ctx.drawImage(S.src, 0, 0, S.W, S.H); ctx.restore();
+    const sp = $('#split'); sp.hidden = false; sp.style.left = (S.splitX * 100) + '%';
+  } else $('#split').hidden = true;
+  $('#undo').disabled = S.hi === 0; $('#redo').disabled = S.hi >= S.hist.length - 1;
+}
+
+/* compare (hold) + split drag + earring drag */
+const cmp = $('#cmp');
+cmp.addEventListener('pointerdown', e => { e.preventDefault(); S.holdBefore = true; cmp.classList.add('on'); draw(); });
+['pointerup', 'pointerleave', 'pointercancel'].forEach(t => cmp.addEventListener(t, () => { if (!S.holdBefore) return; S.holdBefore = false; cmp.classList.remove('on'); draw(); }));
+cmp.addEventListener('keydown', e => { if (e.key === ' ' || e.key === 'Enter') { S.holdBefore = !S.holdBefore; draw(); } });
+let drag = null;
+function canvasPt(e) { const r = cv.getBoundingClientRect(); let x = (e.clientX - r.left) / r.width; if (S.live) x = 1 - x; return { x: x * S.W, y: (e.clientY - r.top) / r.height * S.H, fx: (e.clientX - r.left) / r.width }; }
+cv.addEventListener('pointerdown', e => {
+  if (!S.pts) return;
+  const p = canvasPt(e);
+  if (S.compare) { drag = { split: true }; S.splitX = p.fx; draw(); cv.setPointerCapture(e.pointerId); return; }
+  if (S.look.acc?.Earrings && !S.live) {
+    const G = geo(S.pts), [aL, aR] = earAnchors(S.pts, G);
+    for (const [k, a] of [['L', aL], ['R', aR]]) if (V.dist(p, V.add(a, V.mul(G.down, G.faceW * .04))) < G.faceW * .09) { drag = { side: k, start: p, off: { ...S.earOff[k] }, fw: G.faceW }; cv.setPointerCapture(e.pointerId); return; }
+  }
+});
+cv.addEventListener('pointermove', e => {
+  if (!drag) return; const p = canvasPt(e);
+  if (drag.split) { S.splitX = Math.min(1, Math.max(0, p.fx)); draw(); return; }
+  S.earOff[drag.side] = { x: drag.off.x + (p.x - drag.start.x) / drag.fw, y: drag.off.y + (p.y - drag.start.y) / drag.fw }; draw();
+});
+cv.addEventListener('pointerup', () => drag = null);
+
+/* history */
+function commit() { S.hist = S.hist.slice(0, S.hi + 1); S.hist.push(clone(S.look)); S.hi++; draw(); renderTools(); }
+$('#undo').onclick = () => { if (S.hi > 0) { S.hi--; S.look = clone(S.hist[S.hi]); draw(); renderTools(); } };
+$('#redo').onclick = () => { if (S.hi < S.hist.length - 1) { S.hi++; S.look = clone(S.hist[S.hi]); draw(); renderTools(); } };
+
+/* ---------- studio ---------- */
+const ICONS = {
+  lips: '<path d="M3 12c3-4 6-5 9-3 3-2 6-1 9 3-3 5-6 6-9 6s-6-1-9-6z"/><path d="M3 12h18"/>',
+  blush: '<circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="4"/>',
+  shadow: '<path d="M2 12s4-6 10-6 10 6 10 6-4 6-10 6S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>',
+  liner: '<path d="M2 13s4-5 10-5 9 3 10 2c-1 2-3 3-4 3"/><path d="M5 15q7 4 14 0"/>',
+  lashes: '<path d="M3 13q9 7 18 0"/><path d="M6 15l-2 3M9 16.5l-1 3.5M12 17v3.5M15 16.5l1 3.5M18 15l2 3"/>',
+  hair: '<path d="M12 3c-5 0-8 4-8 9v8h3v-7c0-3 2-5 5-6 3 1 5 3 5 6v7h3v-8c0-5-3-9-8-9z"/>',
+  earrings: '<circle cx="7" cy="5" r="1.5"/><circle cx="17" cy="5" r="1.5"/><path d="M7 7v3M17 7v3"/><circle cx="7" cy="14" r="3.5"/><circle cx="17" cy="14" r="3.5"/>',
+  acc: '<path d="M12 21s-8-5-8-11a4.5 4.5 0 018-2.8A4.5 4.5 0 0120 10c0 6-8 11-8 11z"/>',
+  looks: '<circle cx="12" cy="9" r="5"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/><path d="M15 4l1-2M18 6l2-1"/>',
+  adjust: '<path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12M20 18h0"/><circle cx="16" cy="6" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="18" r="2"/>'
+};
+const TOOLS = [['lips', 'Lipstick'], ['blush', 'Blush'], ['shadow', 'Eyeshadow'], ['liner', 'Eyeliner'], ['lashes', 'Lashes'], ['hair', 'Hair Color'], ['earrings', 'Earrings'], ['acc', 'Accessories'], ['looks', 'Looks'], ['adjust', 'Adjust']];
+function isUsed(t) { const L = S.look; return t === 'earrings' ? !!L.acc?.Earrings : t === 'acc' ? !!(L.acc && Object.entries(L.acc).some(([k, v]) => v && k !== 'Earrings')) : t === 'adjust' ? (S.adj.smooth || S.adj.bright || S.adj.strength !== 100) : !!L[t]; }
+function renderTools() {
+  const box = $('#st-tools'); box.innerHTML = '';
+  TOOLS.forEach(([id, label], i) => box.append(el('button', { class: 'tool' + (isUsed(id) ? ' used' : '') + (i === 0 ? ' hl' : ''), onclick: () => openTool(id) }, el('span', { html: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">${ICONS[id]}</svg>` }), label)));
+}
+onShow.studio = () => { renderTools(); if (!S.src) { show('upload'); } };
+$('#st-done').onclick = () => show('final');
+$('#st-finish').onclick = () => show('final');
+
+/* ---------- tool editor (screens 5–10) ---------- */
+let tool = null, toolBefore = null;
+const DEF = {
+  lips: () => ({ finish: 'Matte', shade: 'Rose Pink', i: 80 }),
+  blush: () => ({ tone: 'Natural', shade: 'Soft Nude', place: 'Cheeks', i: 70 }),
+  shadow: () => ({ style: 'Glam', shade: 'Pink Shimmer', i: 75 }),
+  liner: () => ({ style: 'Wing', color: 'Black', t: 70 }),
+  lashes: () => ({ style: 'Natural' }),
+  hair: () => ({ shade: 'Chocolate Brown', i: 85 })
+};
+const TITLES = { lips: 'Lipstick', blush: 'Blush', shadow: 'Eyeshadow', liner: 'Eyeliner & Lashes', lashes: 'Eyeliner & Lashes', hair: 'Hair Color', earrings: 'Accessories', acc: 'Accessories', looks: 'Looks', adjust: 'Adjust' };
+function openTool(id) {
+  if (!S.pts && !S.live) { toast('Add a photo first'); show('upload'); return; }
+  tool = { id, tab: id === 'lashes' ? 'Lashes' : id === 'liner' ? 'Eyeliner' : id === 'earrings' ? 'Earrings' : id === 'acc' ? 'Necklace' : null };
+  toolBefore = { look: clone(S.look), adj: { ...S.adj } };
+  if (DEF[id] && !S.look[id]) S.look[id] = DEF[id]();
+  if (id === 'liner' && !S.look.liner) S.look.liner = DEF.liner();
+  $('#t-title').textContent = TITLES[id];
+  $('#t-clear').hidden = id === 'looks' || id === 'adjust';
+  show('tool'); renderPanel(); draw();
+}
+function cancelTool() { if (toolBefore) { S.look = toolBefore.look; S.adj = toolBefore.adj; toolBefore = null; draw(); } }
+$('#t-apply').onclick = () => { toolBefore = null; S.stack.pop(); commit(); show('studio', false); toast('Applied to your look'); };
+$('#t-clear').onclick = () => {
+  const id = tool.id;
+  if (id === 'liner' || id === 'lashes') { if (tool.tab === 'Lashes') delete S.look.lashes; else delete S.look.liner; }
+  else if (id === 'earrings' || id === 'acc') { if (S.look.acc) delete S.look.acc[tool.tab]; }
+  else delete S.look[id];
+  renderPanel(); draw();
+};
+function tabs(list, cur, onPick, big) { const t = el('div', { class: 'tabs' + (big ? ' big' : ''), role: 'tablist' }); list.forEach(n => t.append(el('button', { class: n === cur ? 'on' : '', role: 'tab', 'aria-selected': n === cur ? 'true' : 'false', onclick: () => onPick(n) }, n))); return t; }
+function swatchBtn(color, on, label, onPick, round, inner) {
+  const b = el('button', { class: 'sw' + (round ? ' round' : '') + (on ? ' on' : ''), 'aria-label': label, title: label, 'aria-pressed': on ? 'true' : 'false', onclick: onPick });
+  b.innerHTML = inner || `<svg viewBox="0 0 10 10"><rect width="10" height="10" fill="${color}"/></svg>`;
+  return b;
+}
+function slider(label, val, min, max, onIn, unit = '%') {
+  const id = 'sl-' + label.replace(/\W/g, '');
+  const o = el('output', {}, val + unit), r = el('input', { type: 'range', id, min, max, value: val });
+  r.oninput = () => { o.textContent = r.value + unit; onIn(+r.value); };
+  return el('div', { class: 'slider' }, el('label', { for: id }, label), r, o);
+}
+function note(name, price) { return el('div', { class: 'prodnote' }, el('span', {}, 'Product: ', el('b', {}, name)), el('b', {}, money(price))); }
+const lipSwatch = c => `<svg viewBox="0 0 40 40"><rect width="40" height="40" fill="#f4c8d6"/><path d="M5 21c5-7 10-8 15-5 5-3 10-2 15 5-5 8-10 10-15 10s-10-2-15-10z" fill="${c}"/><path d="M5 21q15 4 30 0" stroke="#0003" fill="none"/><ellipse cx="20" cy="26" rx="5" ry="1.5" fill="#fff" opacity=".35"/></svg>`;
+const powder = c => `<svg viewBox="0 0 40 40"><rect width="40" height="40" fill="${c}"/><circle cx="12" cy="12" r="10" fill="#fff" opacity=".12"/><circle cx="30" cy="30" r="12" fill="#000" opacity=".06"/></svg>`;
+
+function renderPanel() {
+  const P = $('#t-panel'); P.innerHTML = ''; const L = S.look, id = tool.id, rerender = () => { renderPanel(); draw(); };
+  if (id === 'lips') {
+    const v = L.lips || (L.lips = DEF.lips());
+    P.append(tabs(Object.keys(LIP_FINISH), v.finish, n => { v.finish = n; rerender(); }, true));
+    const g = el('div', { class: 'swatches' }); LIP_SHADES.forEach(([n, c]) => g.append(el('div', { class: 'swl' + (v.shade === n ? ' on' : '') }, swatchBtn(c, v.shade === n, n, () => { v.shade = n; rerender(); }, false, lipSwatch(c)), n))); P.append(el('p', { class: 'label' }, 'Color'), g);
+    P.append(slider('Intensity', v.i, 10, 100, x => { v.i = x; draw(); }));
+    P.append(note(`${LIP_FINISH[v.finish].name} – ${v.shade}`, LIP_FINISH[v.finish].price));
+  }
+  if (id === 'blush') {
+    const v = L.blush || (L.blush = DEF.blush());
+    P.append(tabs(Object.keys(BLUSH), v.tone, n => { v.tone = n; v.shade = BLUSH[n][0][0]; rerender(); }));
+    const g = el('div', { class: 'swatches' }); BLUSH[v.tone].forEach(([n, c]) => g.append(el('div', { class: 'swl' + (v.shade === n ? ' on' : '') }, swatchBtn(c, v.shade === n, n, () => { v.shade = n; rerender(); }, false, powder(c)), n))); P.append(g);
+    P.append(slider('Intensity', v.i, 10, 100, x => { v.i = x; draw(); }));
+    const o = el('div', { class: 'opt4' }); PLACEMENTS.forEach(n => o.append(el('button', { class: 'opt' + (v.place === n ? ' on' : ''), 'aria-pressed': v.place === n ? 'true' : 'false', onclick: () => { v.place = n; rerender(); }, html: placeIcon(n) + n })));
+    P.append(el('p', { class: 'label' }, 'Placement'), o, note(`Blush On – ${v.shade}`, 14.99));
+  }
+  if (id === 'shadow') {
+    const v = L.shadow || (L.shadow = DEF.shadow());
+    P.append(tabs(Object.keys(SHADOW), v.style, n => { v.style = n; v.shade = SHADOW[n].shades[0][0]; rerender(); }));
+    const g = el('div', { class: 'swatches' }); SHADOW[v.style].shades.forEach(([n, c]) => g.append(el('div', { class: 'swl' + (v.shade === n ? ' on' : '') }, swatchBtn(c, v.shade === n, n, () => { v.shade = n; rerender(); }, false, powder(c)), n))); P.append(g);
+    P.append(slider('Intensity', v.i, 10, 100, x => { v.i = x; draw(); }));
+    const o = el('div', { class: 'opt4' }); Object.keys(SHADOW).forEach(n => o.append(el('button', { class: 'opt' + (v.style === n ? ' on' : ''), onclick: () => { v.style = n; v.shade = SHADOW[n].shades[0][0]; rerender(); }, html: eyeIcon(SHADOW[n].shades[0][1], n) + n })));
+    P.append(el('p', { class: 'label' }, 'Style Presets'), o, note(`Eyeshadow Palette – ${v.style}`, SHADOW[v.style].price));
+  }
+  if (id === 'liner' || id === 'lashes') {
+    P.append(tabs(['Eyeliner', 'Lashes'], tool.tab, n => { tool.tab = n; if (n === 'Lashes' && !L.lashes) L.lashes = DEF.lashes(); if (n === 'Eyeliner' && !L.liner) L.liner = DEF.liner(); rerender(); }, true));
+    if (tool.tab === 'Eyeliner') {
+      const v = L.liner || (L.liner = DEF.liner());
+      const o = el('div', { class: 'opt4' }); LINER_STYLES.forEach(([n, w]) => o.append(el('button', { class: 'opt' + (v.style === n ? ' on' : ''), onclick: () => { v.style = n; rerender(); }, html: linerIcon(w) + (n === 'Cat Eye' ? 'Cat Eye (Extender)' : n) })));
+      P.append(el('p', { class: 'label' }, 'Eyeliner Style'), o, slider('Thickness', v.t, 0, 100, x => { v.t = x; draw(); }));
+      const g = el('div', { class: 'swatches' }); LINER_COLORS.forEach(([n, c]) => g.append(el('div', { class: 'swl' + (v.color === n ? ' on' : '') }, swatchBtn(c, v.color === n, n, () => { v.color = n; rerender(); }, true), n)));
+      P.append(el('p', { class: 'label' }, 'Eyeliner Color'), g, note(`Eyeliner – ${v.color}`, 9.99));
+    } else {
+      const v = L.lashes || (L.lashes = DEF.lashes());
+      const o = el('div', { class: 'opt4' }); LASHES.forEach(([n, , c]) => o.append(el('button', { class: 'opt' + (v.style === n ? ' on' : ''), onclick: () => { v.style = n; rerender(); }, html: lashIcon(c) + n })));
+      const l = LASHES.find(x => x[0] === v.style);
+      P.append(el('p', { class: 'label' }, 'Lashes Style (eyelash extensions)'), o, note(`Eyelash Extender – ${v.style}`, l[1]));
+    }
+  }
+  if (id === 'hair') {
+    const v = L.hair || (L.hair = DEF.hair());
+    const g = el('div', { class: 'swatches' }); HAIR.slice(0, 5).forEach(([n, c]) => g.append(el('div', { class: 'swl' + (v.shade === n ? ' on' : '') }, swatchBtn(c, v.shade === n, n, () => { v.shade = n; rerender(); }, true, hairBall(c)), n)));
+    const g2 = el('div', { class: 'swatches' }); HAIR.slice(5).forEach(([n, c]) => g2.append(el('div', { class: 'swl' + (v.shade === n ? ' on' : '') }, swatchBtn(c, v.shade === n, n, () => { v.shade = n; rerender(); }, true, hairBall(c)), n)));
+    P.append(g, el('p', { class: 'label' }, 'More Hair Colors'), g2, slider('Intensity', v.i, 10, 100, x => { v.i = x; draw(); }), note(`Hair Color – ${v.shade}`, 19.99));
+    P.append(el('p', { class: 'tiny muted', style: 'margin:0' }, hairSeg ? 'Hair is detected automatically. Loose strands may tint less evenly.' : hairSegFailed ? 'Hair is found by color here, so backgrounds close to your hair color may tint too.' : 'Loading hair detection…'));
+    if (!hairSeg && !hairSegFailed) loadHairSeg().then(() => { if (tool?.id === 'hair') renderPanel(); });
+  }
+  if (id === 'earrings' || id === 'acc') {
+    L.acc = L.acc || {};
+    P.append(tabs(Object.keys(ACC), tool.tab, n => { tool.tab = n; rerender(); }));
+    const g = el('div', { class: 'swatches' }); ACC[tool.tab].forEach(([n, pr]) => { const on = L.acc[tool.tab] === n; g.append(el('div', { class: 'swl' + (on ? ' on' : '') }, swatchBtn('#fff', on, n, () => { L.acc[tool.tab] = on ? null : n; rerender(); }, false, `<div style="background:#2a1022;width:100%;height:100%;display:grid;place-items:center">${accIcon(tool.tab, n).replace('<svg ', '<svg style="width:80%;height:80%" ')}</div>`), n)); });
+    P.append(g);
+    const cur = L.acc[tool.tab]; if (cur) P.append(note(`${tool.tab} – ${cur}`, ACC[tool.tab].find(x => x[0] === cur)[1]));
+    if (tool.tab === 'Earrings') P.append(el('p', { class: 'tiny muted', style: 'margin:0' }, 'Tip: drag an earring on the photo to fit it to your earlobe. Tap a selected item again to remove it.'));
+  }
+  if (id === 'looks') {
+    P.append(el('p', { class: 'sub', style: 'text-align:left' }, 'Pick a complete look, then fine-tune any part of it.'));
+    const g = el('div', { class: 'looks4' }); Object.keys(LOOKS).forEach(n => g.append(el('button', { class: 'lookchip' + (S.lookName === n ? ' on' : ''), onclick: () => { applyLook(n); rerender(); } }, el('i', { style: `background:${LOOK_SWATCH[n]}` }), n)));
+    P.append(g, el('button', { class: 'btn ghost small', onclick: () => { S.look = {}; S.lookName = null; rerender(); } }, 'Start from a clean face'));
+    P.append(el('button', { class: 'btn ghost small', onclick: () => { runAI(); } }, '✨ Recommend a look for my face'));
+  }
+  if (id === 'adjust') {
+    P.append(slider('Makeup strength', S.adj.strength, 40, 130, x => { S.adj.strength = x; draw(); }));
+    P.append(slider('Skin smoothing', S.adj.smooth, 0, 100, x => { S.adj.smooth = x; draw(); }));
+    P.append(slider('Brightness', S.adj.bright, -20, 20, x => { S.adj.bright = x; draw(); }, ''));
+    P.append(el('button', { class: 'btn ghost small', onclick: () => { S.earOff = { L: { x: 0, y: 0 }, R: { x: 0, y: 0 } }; draw(); toast('Earrings reset to auto fit'); } }, 'Reset earring position'));
+  }
+}
+function applyLook(n) { S.look = clone(LOOKS[n]); S.lookName = n; draw(); }
+const placeIcon = n => { const dots = { Cheeks: '<ellipse cx="12" cy="24" rx="5" ry="4"/><ellipse cx="28" cy="24" rx="5" ry="4"/>', Apple: '<circle cx="13" cy="23" r="3.5"/><circle cx="27" cy="23" r="3.5"/>', Lifted: '<ellipse cx="11" cy="20" rx="6" ry="2.6" transform="rotate(-30 11 20)"/><ellipse cx="29" cy="20" rx="6" ry="2.6" transform="rotate(30 29 20)"/>', 'Sun Kissed': '<ellipse cx="12" cy="21" rx="5" ry="3"/><ellipse cx="28" cy="21" rx="5" ry="3"/><ellipse cx="20" cy="20" rx="3" ry="1.6"/>' }[n]; return `<svg viewBox="0 0 40 40"><path d="M10 8q10-8 20 0 4 8 2 18-4 10-12 10T8 26Q6 16 10 8z" fill="#f3c9b4"/><g fill="#ff3d8b" opacity=".75">${dots}</g><path d="M15 16h3M22 16h3" stroke="#3a1a1a"/></svg>`; };
+const eyeIcon = (c, n) => `<svg viewBox="0 0 40 40"><rect width="40" height="40" rx="8" fill="#f3c9b4"/><path d="M6 22q14-${n === 'Natural' ? 8 : n === 'Soft' ? 11 : 14} 28 0" fill="${c}" opacity=".85"/><path d="M8 23q12-8 24 0q-12 7-24 0z" fill="#fff"/><circle cx="20" cy="23" r="3.6" fill="#5a3a2a"/></svg>`;
+const linerIcon = w => `<svg viewBox="0 0 40 40"><rect width="40" height="40" rx="8" fill="#f3c9b4"/><path d="M8 23q12-8 24 0q-12 7-24 0z" fill="#fff"/><circle cx="20" cy="23" r="3.4" fill="#5a3a2a"/><path d="M7 22q13-10 25-1" fill="none" stroke="#111" stroke-width="${1.6 + w * 25}"/>${w ? `<path d="M31 21l${(3 + w * 70).toFixed(1)} -${(w * 90).toFixed(1)}" stroke="#111" stroke-width="2.2" stroke-linecap="round"/>` : ""}<path d="M8 23q12 7 24 0" fill="none" stroke="#888" stroke-width="1"/></svg>`;
+const lashIcon = c => `<svg viewBox="0 0 40 40"><rect width="40" height="40" rx="8" fill="#f3c9b4"/><path d="M6 24q14-9 28 0" fill="none" stroke="#111" stroke-width="2"/>${Array.from({ length: Math.round(c.n / 3) }, (_, i, a) => { const t = i / (a.length - 1), x = 7 + t * 26, y = 24 - Math.sin(t * Math.PI) * 6, L = (5 + t * 3 + c.cat * t * t * 5) * c.v; return `<path d="M${x.toFixed(1)} ${y.toFixed(1)}l${((t - .3) * 4).toFixed(1)} -${L.toFixed(1)}" stroke="#111" stroke-width="${c.w}"/>`; }).join('')}</svg>`;
+const hairBall = c => `<svg viewBox="0 0 40 40"><defs><radialGradient id="h${c.slice(1)}" cx=".35" cy=".3"><stop offset="0" stop-color="#ffffff" stop-opacity=".5"/><stop offset=".4" stop-color="${c}"/><stop offset="1" stop-color="#000" stop-opacity=".6"/></radialGradient></defs><rect width="40" height="40" fill="${c}"/><rect width="40" height="40" fill="url(#h${c.slice(1)})"/></svg>`;
+
+/* ---------- AI recommendation ---------- */
+async function runAI() {
+  if (!S.pts || S.live) { toast(S.live ? 'Capture a photo first, then ask for a recommendation' : 'Add a photo first'); return; }
+  const box = $('#st-ai'); box.hidden = false; box.innerHTML = '<h3>✨ Finding your best look…</h3><p class="muted tiny" style="margin:0">Looking at your skin tone and features.</p>';
+  if (S.stack[S.stack.length - 1] !== 'studio') { if (S.stack[S.stack.length - 1] === 'tool') { toolBefore = null; S.stack.pop(); } show('studio', false); }
+  let rec = null;
+  try {
+    const sample = await window.claude?.use?.('sample');
+    const lim = sample && await sample.limits().catch(() => null);
+    if (sample && lim?.images) {
+      const blob = await facecrop();
+      const catalog = { looks: Object.keys(LOOKS), lipFinish: Object.keys(LIP_FINISH), lipShades: LIP_SHADES.map(x => x[0]), blushTones: BLUSH, blushPlacement: PLACEMENTS, eyeshadow: Object.fromEntries(Object.entries(SHADOW).map(([k, v]) => [k, v.shades.map(x => x[0])])), linerStyles: LINER_STYLES.map(x => x[0]), linerColors: LINER_COLORS.map(x => x[0]), lashes: LASHES.map(x => x[0]), earrings: ACC.Earrings.map(x => x[0]) };
+      const ans = await sample.json(`You are a makeup artist in a virtual try-on app. The attached image is the user's face. Recommend one flattering look using ONLY these catalog names: ${JSON.stringify(catalog)}. Reply as JSON: {"title": short look name, "reason": one friendly sentence about skin tone/undertone and features (no comments on attractiveness or age), "lips":{"finish","shade","i":40-95}, "blush":{"tone","shade","place","i":30-80}, "shadow":{"style","shade","i":40-90}, "liner":{"style","color","t":20-90}, "lashes":{"style"}, "earrings": name}`, { images: [blob], modelTier: 'quick' });
+      rec = validateRec(ans);
+    }
+  } catch (e) { rec = null; }
+  if (!rec) rec = heuristicRec();
+  S.look = { ...S.look, lips: rec.lips, blush: rec.blush, shadow: rec.shadow, liner: rec.liner, lashes: rec.lashes, acc: { ...(S.look.acc || {}), Earrings: rec.earrings } };
+  commit();
+  box.innerHTML = ''; box.append(el('h3', {}, '✨ ' + rec.title), el('p', { class: 'muted', style: 'margin:0 0 10px;font-size:14px;line-height:1.45' }, rec.reason), el('button', { class: 'btn ghost small', onclick: () => box.hidden = true }, 'Got it'));
+}
+function validateRec(a) {
+  if (!a || typeof a !== 'object') return null;
+  const pick = (v, list, d) => list.includes(v) ? v : d, num = (v, lo, hi, d) => Number.isFinite(+v) ? Math.min(hi, Math.max(lo, +v)) : d;
+  const tone = pick(a.blush?.tone, Object.keys(BLUSH), 'Rosy'), style = pick(a.shadow?.style, Object.keys(SHADOW), 'Soft');
+  return {
+    title: String(a.title || 'Your personalized look').slice(0, 40), reason: String(a.reason || '').slice(0, 220) || 'Chosen to complement your skin tone.',
+    lips: { finish: pick(a.lips?.finish, Object.keys(LIP_FINISH), 'Satin'), shade: pick(a.lips?.shade, LIP_SHADES.map(x => x[0]), 'Rose Pink'), i: num(a.lips?.i, 40, 95, 75) },
+    blush: { tone, shade: pick(a.blush?.shade, BLUSH[tone].map(x => x[0]), BLUSH[tone][0][0]), place: pick(a.blush?.place, PLACEMENTS, 'Cheeks'), i: num(a.blush?.i, 30, 80, 60) },
+    shadow: { style, shade: pick(a.shadow?.shade, SHADOW[style].shades.map(x => x[0]), SHADOW[style].shades[0][0]), i: num(a.shadow?.i, 40, 90, 65) },
+    liner: { style: pick(a.liner?.style, LINER_STYLES.map(x => x[0]), 'Classic'), color: pick(a.liner?.color, LINER_COLORS.map(x => x[0]), 'Black'), t: num(a.liner?.t, 20, 90, 55) },
+    lashes: { style: pick(a.lashes?.style, LASHES.map(x => x[0]), 'Natural') }, earrings: pick(a.earrings, ACC.Earrings.map(x => x[0]), 'Pearl Drop')
+  };
+}
+function heuristicRec() {
+  const c = document.createElement('canvas'); c.width = S.W; c.height = S.H; const x = c.getContext('2d', { willReadFrequently: true }); x.drawImage(S.src, 0, 0, S.W, S.H);
+  const [cl, cr] = cheekCenters(S.pts); let r = 0, g = 0, b = 0, n = 0;
+  for (const p of [cl, cr]) { const d = x.getImageData(Math.round(p.x) - 4, Math.round(p.y) - 4, 9, 9).data; for (let i = 0; i < d.length; i += 4) { r += d[i]; g += d[i + 1]; b += d[i + 2]; n++; } }
+  r /= n; g /= n; b /= n; const light = (r * .3 + g * .59 + b * .11) / 255, warm = (r - b) / 255 > .28;
+  const deep = light < .45, fair = light > .68;
+  const tone = warm ? 'warm' : 'cool';
+  return validateRec({
+    title: `${fair ? 'Fresh' : deep ? 'Rich' : 'Radiant'} ${warm ? 'Golden' : 'Rosy'} Glow`,
+    reason: `Your skin reads ${fair ? 'light' : deep ? 'deep' : 'medium'} with ${tone} undertones, so we picked ${warm ? 'peach, coral and bronze' : 'rose, berry and pink'} shades that harmonize with it.`,
+    lips: { finish: 'Satin', shade: warm ? (deep ? 'Classic Red' : 'Coral Kiss') : (deep ? 'Berry Crush' : 'Rose Pink'), i: 75 },
+    blush: { tone: warm ? 'Peach' : 'Rosy', shade: warm ? 'Peach Glow' : 'Rose Petal', place: 'Lifted', i: deep ? 70 : 55 },
+    shadow: { style: deep ? 'Glam' : 'Soft', shade: warm ? (deep ? 'Bronze' : 'Peach') : (deep ? 'Berry' : 'Blush Pink'), i: 65 },
+    liner: { style: 'Classic', color: deep ? 'Black' : 'Brown', t: 50 }, lashes: { style: 'Natural' }, earrings: warm ? 'Gold Hoop' : 'Pearl Drop'
+  });
+}
+function facecrop() {
+  const G = geo(S.pts), cx = G.midBrow.x, cy = G.midBrow.y + G.faceH * .3, side = G.faceH * 2.2;
+  const c = document.createElement('canvas'); c.width = 512; c.height = 512;
+  c.getContext('2d').drawImage(S.src, cx - side / 2, cy - side / 2, side, side, 0, 0, 512, 512);
+  return new Promise(r => c.toBlob(r, 'image/jpeg', .85));
+}
+
+/* ---------- final look ---------- */
+function finalCanvas() { const c = document.createElement('canvas'); c.width = S.W; c.height = S.H; renderLook(c.getContext('2d'), S.src, S.W, S.H, S.pts, S.look); return c; }
+onShow.final = () => {
+  const b = $('#f-before'); const sc = Math.min(1, 400 / S.W); b.width = Math.round(S.W * sc); b.height = Math.round(S.H * sc); b.getContext('2d').drawImage(S.before || S.src, 0, 0, b.width, b.height);
+  const items = productsOf(S.look);
+  $('#f-summary').textContent = items.length ? items.map(p => p.name).join(' · ') : 'No makeup applied yet. Go back to the studio to add some.';
+  $('#f-buy').disabled = !items.length;
+  if (S.live) { toast('Tip: tap the capture button to freeze a photo you can download'); }
+};
+$('#f-compare').onclick = () => { S.compare = !S.compare; S.splitX = .5; $('#f-compare').style.borderColor = S.compare ? 'var(--pink)' : ''; draw(); if (S.compare) toast('Drag across the photo to compare'); };
+$('#f-adjust').onclick = () => openTool('adjust');
+$('#f-buy').onclick = () => show('products');
+async function lookBlob(type = 'image/png') { if (S.live) { toast('Capture a photo first'); return null; } const c = finalCanvas(); return new Promise(r => c.toBlob(r, type, .92)); }
+$('#f-download').onclick = async () => {
+  const blob = await lookBlob(); if (!blob) return;
+  const fname = 'my-makeover.png';
+  const dl = await Promise.race([window.claude?.use?.('downloads'), new Promise(r => setTimeout(() => r(undefined), 1500))]).catch(() => null);
+  if (dl) { try { await dl.save({ filename: fname, data: blob }); toast('Saved to your device'); } catch (e) { toast(e?.code === 'declined' ? 'Download cancelled' : 'Download is not available here'); } return; }
+  const a = el('a', { href: URL.createObjectURL(blob), download: fname }); document.body.append(a); a.click(); a.remove(); toast('Downloading your look');
+};
+$('#f-share').onclick = async () => {
+  const items = productsOf(S.look).map(p => p.name).join(', ');
+  const text = `My virtual makeover ✨ ${items}`;
+  const blob = await lookBlob(); if (!blob) return;
+  const file = new File([blob], 'my-makeover.png', { type: 'image/png' });
+  try { if (navigator.canShare?.({ files: [file] })) { await navigator.share({ files: [file], text, title: 'My Makeover' }); return; } } catch (e) { if (e?.name === 'AbortError') return; }
+  openSheet(`<h2>Share your look</h2><p class="muted" style="margin:0;line-height:1.5">Download your photo, then post it with this caption:</p><textarea id="sh-text" rows="4" style="width:100%;border-radius:12px;border:1px solid var(--line);background:var(--surface2);padding:10px">${text.replace(/</g, '&lt;')}</textarea><button class="btn" id="sh-copy">Copy caption</button><button class="btn ghost" id="sh-dl">Download photo</button><button class="btn ghost small" id="sh-close">Close</button>`);
+  $('#sh-copy').onclick = () => { navigator.clipboard?.writeText(text).then(() => toast('Caption copied'), () => { $('#sh-text').select(); toast('Select the text and copy it'); }); };
+  $('#sh-dl').onclick = () => { closeSheet(); $('#f-download').click(); };
+  $('#sh-close').onclick = closeSheet;
+};
+$('#f-save').onclick = () => {
+  if (S.live) { toast('Capture a photo first'); return; }
+  const c = finalCanvas(), t = document.createElement('canvas'), sc = 180 / c.width; t.width = 180; t.height = Math.round(c.height * sc); t.getContext('2d').drawImage(c, 0, 0, t.width, t.height);
+  const entry = { at: Date.now(), name: S.lookName || 'My look', look: clone(S.look), img: t.toDataURL('image/jpeg', .7) };
+  S.saved.unshift(entry); S.saved = S.saved.slice(0, 12); store.set('saved', S.saved); toast('Look saved to My Looks');
+};
+
+/* ---------- products used ---------- */
+let pick = {};
+onShow.products = () => {
+  const items = productsOf(S.look), list = $('#p-list'); list.innerHTML = ''; pick = {};
+  items.forEach(p => { pick[p.id] = true; list.append(el('label', { class: 'pitem' }, el('span', { class: 'pthumb', html: thumbSVG(p) }), el('span', { class: 'grow' }, el('div', { class: 'nm' }, p.name), el('div', { class: 'pr' }, money(p.price))), el('input', { type: 'checkbox', class: 'chk', checked: true, 'aria-label': 'Select ' + p.name, onchange: e => { pick[p.id] = e.target.checked; updPick(items); } }))); });
+  $('#p-all').checked = true; $('#p-all').onchange = e => { list.querySelectorAll('.chk').forEach(c => c.checked = e.target.checked); items.forEach(p => pick[p.id] = e.target.checked); updPick(items); };
+  updPick(items);
+};
+function updPick(items) { const sel = items.filter(p => pick[p.id]); $('#p-total').textContent = `Total: ${money(sel.reduce((s, p) => s + p.price, 0))}`; $('#p-add').textContent = sel.length === items.length ? `Add All to Cart (${sel.length} items)` : `Add to Cart (${sel.length} items)`; $('#p-add').disabled = !sel.length; $('#p-all').checked = sel.length === items.length; $('#p-add').onclick = () => { sel.forEach(p => { const c = S.cart.find(x => x.id === p.id); if (c) c.qty++; else S.cart.push({ ...p, qty: 1 }); }); saveCart(); show('cart'); }; }
+function saveCart() { store.set('cart', S.cart); }
+
+/* ---------- cart ---------- */
+const sub = () => S.cart.reduce((s, p) => s + p.price * p.qty, 0), count = () => S.cart.reduce((s, p) => s + p.qty, 0);
+onShow.cart = () => {
+  const list = $('#c-list'); list.innerHTML = '';
+  $('#c-title').textContent = `Your Cart (${count()} items)`;
+  if (!S.cart.length) list.append(el('div', { class: 'card', style: 'text-align:center' }, el('p', { class: 'muted', style: 'margin:0 0 10px' }, 'Your cart is empty. Try on a look and add the products you used.'), el('button', { class: 'btn small', onclick: () => show(S.src ? 'studio' : 'method') }, 'Try on makeup')));
+  S.cart.forEach(p => list.append(el('div', { class: 'pitem' }, el('span', { class: 'pthumb', html: thumbSVG(p) }), el('span', { class: 'grow' }, el('div', { class: 'nm' }, p.name), el('div', { class: 'pr' }, money(p.price))),
+    el('div', { class: 'qty' }, el('button', { 'aria-label': 'Decrease', onclick: () => { p.qty = Math.max(1, p.qty - 1); saveCart(); onShow.cart(); } }, '−'), el('span', {}, String(p.qty)), el('button', { 'aria-label': 'Increase', onclick: () => { p.qty++; saveCart(); onShow.cart(); } }, '+')),
+    el('button', { class: 'del', 'aria-label': 'Remove ' + p.name, onclick: () => { S.cart = S.cart.filter(x => x !== p); saveCart(); onShow.cart(); }, html: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 7h14M10 7V5h4v2M7 7l1 13h8l1-13"/></svg>' }))));
+  totals($('#c-totals'), 0); $('#c-checkout').disabled = !S.cart.length; $('#c-totals').hidden = !S.cart.length;
+};
+function totals(box, ship) { box.innerHTML = ''; box.append(el('div', {}, el('span', {}, `Subtotal (${count()} items)`), el('span', {}, money(sub()))), el('div', {}, el('span', {}, 'Shipping'), el('span', {}, ship ? money(ship) : 'Free')), el('div', { class: 't' }, el('span', {}, 'Total'), el('span', {}, money(sub() + ship)))); }
+$('#c-checkout').onclick = () => show('checkout');
+$('#w-cart').onclick = () => show('cart');
+
+/* ---------- checkout ---------- */
+const shipCost = () => document.querySelector('input[name=ship]:checked').value === 'exp' ? 7.99 : 0;
+onShow.checkout = () => { if (S.user) { const n = $('#co-name'); if (!n.value) n.value = S.user.name; } const a = store.get('addr', null); if (a) for (const k of ['phone', 'addr', 'city']) { const f = $('#co-' + k); if (!f.value) f.value = a[k] || ''; } upTot(); };
+function upTot() { totals($('#co-totals'), shipCost()); $('#co-place').textContent = `Place Order – ${money(sub() + shipCost())}`; }
+document.querySelectorAll('input[name=ship]').forEach(r => r.onchange = upTot);
+$('#co-form').addEventListener('submit', e => {
+  e.preventDefault();
+  const miss = ['name', 'phone', 'addr', 'city'].filter(k => !$('#co-' + k).value.trim());
+  const err = $('#co-err');
+  if (miss.length) { err.hidden = false; err.textContent = 'Fill in your shipping information: ' + miss.map(k => ({ name: 'full name', phone: 'phone number', addr: 'street address', city: 'city / state / zip' })[k]).join(', ') + '.'; $('#co-' + miss[0]).focus(); return; }
+  err.hidden = true;
+  store.set('addr', { phone: $('#co-phone').value, addr: $('#co-addr').value, city: $('#co-city').value });
+  const exp = shipCost() > 0, d1 = new Date(), d2 = new Date(); d1.setDate(d1.getDate() + (exp ? 2 : 5)); d2.setDate(d2.getDate() + (exp ? 3 : 7));
+  const f = d => d.toLocaleDateString(undefined, { month: 'short', day: 'numeric' });
+  S.lastOrder = { num: '#VM' + Math.floor(10000000 + Math.random() * 89999999), eta: `${f(d1)} – ${f(d2)}, ${d2.getFullYear()}`, total: money(sub() + shipCost()), pay: document.querySelector('input[name=pay]:checked').value, at: new Date() };
+  const orders = store.get('orders', []); orders.unshift({ ...S.lastOrder, items: S.cart.map(p => ({ name: p.name, qty: p.qty })) }); store.set('orders', orders.slice(0, 20));
+  S.cart = []; saveCart(); S.stack = ['welcome', 'done']; show('done', false);
+});
+
+/* ---------- confirmation ---------- */
+onShow.done = () => { const o = S.lastOrder; $('#d-num').textContent = o.num; $('#d-eta').textContent = o.eta; $('#d-total').textContent = o.total; $('#d-pay').textContent = o.pay; $('#d-track').hidden = true; };
+$('#d-track-btn').onclick = () => { const t = $('#d-track'); t.hidden = !t.hidden; t.innerHTML = ''; [['Order placed', 1], ['Packed', 0], ['Shipped', 0], ['Out for delivery', 0], ['Delivered', 0]].forEach(([n, d]) => t.append(el('div', { class: d ? 'done' : '' }, el('i'), n + (d ? ' · just now' : '')))); };
+const home = () => { S.stack = ['welcome']; show('welcome', false); };
+$('#d-home').onclick = home; $('#d-home-x').onclick = home;
+$('#d-continue').onclick = () => { S.stack = ['welcome', S.src ? 'studio' : 'method']; show(S.stack[1], false); };
+
+/* ---------- method screen ---------- */
+$('#m-live').onclick = () => startLive();
+$('#m-ai').onclick = () => { if (S.src && !S.live && S.pts) { show('studio'); runAI(); } else { S.aiAfter = true; show('upload'); } };
+(() => { const g = $('#m-looks'); Object.keys(LOOKS).forEach(n => g.append(el('button', { class: 'lookchip', onclick: () => { S.pendingLook = n; S.lookName = n; S.look = clone(LOOKS[n]); S.hist = [{}, clone(S.look)]; S.hi = 1; show(S.src ? 'studio' : 'upload'); if (!S.src) toast(`${n} look selected. Add your photo to see it.`); } }, el('i', { style: `background:${LOOK_SWATCH[n]}` }), n))); })();
+
+/* ---------- account + my looks (stored on this device) ---------- */
+function openSheet(html) { $('#sheet-body').innerHTML = html; $('#sheet').hidden = false; }
+function closeSheet() { $('#sheet').hidden = true; }
+$('#sheet').addEventListener('click', e => { if (e.target.id === 'sheet') closeSheet(); });
+function hello() { $('#w-hello').textContent = S.user ? `Signed in as ${S.user.name}` : 'Profiles, saved looks and your cart stay on this device.'; $('#w-login').textContent = S.user ? 'Log Out' : 'Log In'; }
+function accountSheet(mode) {
+  openSheet(`<h2>${mode === 'create' ? 'Create Account' : 'Log In'}</h2><label class="field">Name<input id="ac-name" autocomplete="name" ${mode === 'login' ? 'hidden' : ''}></label><label class="field">Email<input id="ac-email" type="email" autocomplete="email"></label><p id="ac-err" class="tiny" style="color:var(--bad);margin:0" hidden></p><button class="btn" id="ac-go">${mode === 'create' ? 'Create Account' : 'Log In'}</button><p class="demo">Your profile is kept in this browser only.</p>`);
+  if (mode === 'login') $('#ac-name').parentElement.hidden = true;
+  $('#ac-go').onclick = () => {
+    const email = $('#ac-email').value.trim(), name = $('#ac-name').value.trim(), err = $('#ac-err');
+    if (!/^\S+@\S+\.\S+$/.test(email)) { err.hidden = false; err.textContent = 'Enter a valid email address.'; return; }
+    const accounts = store.get('accounts', {});
+    if (mode === 'create') { if (!name) { err.hidden = false; err.textContent = 'Enter your name.'; return; } accounts[email] = { name, email }; store.set('accounts', accounts); }
+    else if (!accounts[email]) { err.hidden = false; err.textContent = 'No account with that email on this device. Create one first.'; return; }
+    S.user = accounts[email]; store.set('user', S.user); closeSheet(); hello(); toast(`Welcome, ${S.user.name}!`);
+  };
+}
+$('#w-create').onclick = () => accountSheet('create');
+$('#w-login').onclick = () => { if (S.user) { S.user = null; store.set('user', null); hello(); toast('Logged out'); } else accountSheet('login'); };
+$('#w-looks').onclick = () => {
+  if (!S.saved.length) { openSheet('<h2>My Looks</h2><p class="muted" style="margin:0">No saved looks yet. Finish a makeover and tap Save Look.</p><button class="btn" id="ml-go">Start a makeover</button>'); $('#ml-go').onclick = () => { closeSheet(); show('method'); }; return; }
+  openSheet('<h2>My Looks</h2><p class="muted tiny" style="margin:0">Tap a look to put it on your current photo.</p><div class="savedgrid" id="ml-grid"></div>');
+  const g = $('#ml-grid'); S.saved.forEach(s => g.append(el('button', { onclick: () => { S.look = clone(s.look); S.hist = [{}, clone(S.look)]; S.hi = 1; closeSheet(); show(S.src ? 'studio' : 'upload'); if (!S.src) toast('Add your photo to see this look'); } }, el('img', { src: s.img, alt: s.name }), el('span', {}, s.name + ' · ' + new Date(s.at).toLocaleDateString()))));
+};
+hello();
+loadModels().catch(() => {});
+</script>
+
+</body></html>
