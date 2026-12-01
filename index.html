@@ -56,7 +56,7 @@ button{cursor:pointer}
 .logo svg{width:52px;height:52px}
 .logo b{display:block;font-size:30px;line-height:1;font-weight:800;letter-spacing:-.01em}
 .logo span{display:block;font-size:20px;font-weight:600;color:var(--ink)}
-.mirror{width:min(78%,300px);aspect-ratio:3/4;border-radius:50% 50% 46% 46%/40% 40% 30% 30%;border:2px solid #ff7ab380;position:relative;
+.mirror{width:min(62%,250px);aspect-ratio:3/4;border-radius:50% 50% 46% 46%/40% 40% 30% 30%;border:2px solid #ff7ab380;position:relative;
   background:radial-gradient(circle at 50% 38%,#ffd1e4 0%,#ff7ab3 30%,#a0174f 70%,#3c0d2b 100%);box-shadow:0 0 60px -6px #ff3d8b99,inset 0 0 40px #0006;max-width:100%}
 .mirror svg{position:absolute;inset:8% 10%;width:80%;height:84%}
 .tagline{text-align:center;color:var(--ink);opacity:.9;font-size:15px;margin:0}
@@ -231,6 +231,22 @@ input[type=range]{flex:1;accent-color:var(--pink);height:24px}
 .rec{position:absolute;left:50%;top:10px;transform:translateX(-50%);background:#e0243f;color:#fff;font-weight:700;font-size:12px;padding:4px 10px;border-radius:999px}
 .fab.recon{background:#e0243f}
 video.clip{width:100%;border-radius:14px;background:#000;max-height:60vh}
+.lotd{display:flex;align-items:center;gap:12px;width:100%;background:#2a1022cc;border:1px solid #ff7ab355;border-radius:18px;padding:12px;backdrop-filter:blur(6px)}
+.lotd-sw{width:48px;height:48px;border-radius:50%;flex:none;display:block;box-shadow:0 0 18px #ff3d8b66}
+.eyebrow{font-size:10px;letter-spacing:.12em;color:var(--pink2);font-weight:700}
+.funrow{display:grid;grid-template-columns:1fr 1fr;gap:8px;width:100%}
+.surprise{display:flex;align-items:center;justify-content:center;gap:8px;border-radius:16px;padding:12px;font-weight:700;border:1px dashed var(--pink2);background:linear-gradient(120deg,#5a1240,#2a1022);color:var(--ink)}
+.surprise svg{width:22px;height:22px;color:var(--pink2)}
+.surprise:disabled{opacity:.6}
+.surprise:not(:disabled):hover svg{transform:rotate(18deg)}
+.surprise svg{transition:transform .2s}
+.qbar{height:6px;border-radius:99px;background:var(--surface2);overflow:hidden}
+.qbar i{display:block;height:100%;background:linear-gradient(90deg,var(--pink2),var(--pink));transition:width .3s}
+.qtitle{margin:4px 0;font-size:24px;font-weight:800;text-wrap:balance}
+.qopts{display:grid;gap:10px}
+.qopt{text-align:left;border:1px solid var(--line);background:var(--surface);border-radius:16px;padding:15px 16px;font-size:16px;font-weight:600}
+.qopt:hover,.qopt.on{border-color:var(--pink);background:var(--surface2)}
+.more{grid-template-columns:repeat(2,1fr)!important}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 
@@ -257,6 +273,8 @@ video.clip{width:100%;border-radius:14px;background:#000;max-height:60vh}
       </svg>
     </div>
     <p class="tagline">Try Makeup · Create Your Look · Shop the Products</p>
+    <div class="lotd" id="w-lotd"></div>
+    <div class="funrow"><button class="surprise" data-fun="quiz"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 114 2c-1 .6-1.5 1.2-1.5 2.2"/><circle cx="12" cy="17" r=".9" fill="currentColor"/></svg>Style Quiz</button><button class="surprise" data-fun="lotd"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="4" y="4" width="16" height="16" rx="4"/><circle cx="9" cy="9" r="1.3" fill="currentColor"/><circle cx="15" cy="15" r="1.3" fill="currentColor"/><circle cx="15" cy="9" r="1.3" fill="currentColor"/><circle cx="9" cy="15" r="1.3" fill="currentColor"/><circle cx="12" cy="12" r="1.3" fill="currentColor"/></svg>Look of the Day</button></div>
     <div class="feat3">
       <button data-go="method"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/></svg>Virtual Makeup</button>
       <button id="w-cart"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 8h14l-1 12H6z"/><path d="M9 8a3 3 0 016 0"/></svg>Shop Products</button>
@@ -279,6 +297,7 @@ video.clip{width:100%;border-radius:14px;background:#000;max-height:60vh}
     <button class="method" id="m-live"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="7" width="18" height="13" rx="3"/><circle cx="12" cy="13.5" r="3.5"/><path d="M8 7l2-3h4l2 3"/></svg></span><span class="grow"><b>Live Try-On (AR)</b><span>Use your camera and try makeup in real time</span></span>›</button>
     <button class="method" data-go="upload"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="9" cy="10" r="2"/><path d="M4 18l5-5 4 4 3-3 4 4"/></svg></span><span class="grow"><b>Upload Photo</b><span>Use a photo from your gallery</span></span>›</button>
     <button class="method" id="m-ai"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3l1.8 4.7L18.5 9.5l-4.7 1.8L12 16l-1.8-4.7L5.5 9.5l4.7-1.8zM18 15l.9 2.1L21 18l-2.1.9L18 21l-.9-2.1L15 18l2.1-.9z"/></svg></span><span class="grow"><b>AI Makeup Recommendation</b><span>Get a personalized look for your face</span></span>›</button>
+    <button class="method" data-fun="quiz"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 114 2c-1 .6-1.5 1.2-1.5 2.2"/><circle cx="12" cy="17" r=".9" fill="currentColor"/></svg></span><span class="grow"><b>Take the Style Quiz</b><span>6 quick questions to find your beauty persona and look</span></span>›</button>
     <p class="label">Start from a look</p>
     <div class="looks4" id="m-looks"></div>
     <div class="card"><h3>💡 Tips for Best Results</h3><ul class="checks"><li>Use a clear, front-facing photo</li><li>Good natural lighting</li><li>Avoid sunglasses</li><li>Avoid heavy filters</li></ul></div>
@@ -316,6 +335,7 @@ video.clip{width:100%;border-radius:14px;background:#000;max-height:60vh}
     <div class="slot" data-stage="studio"></div>
     <div class="card airec" id="st-ai" hidden></div>
     <div class="tools" id="st-tools"></div>
+    <button class="surprise surprise-btn" data-fun="surprise"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="4" y="4" width="16" height="16" rx="4"/><circle cx="9" cy="9" r="1.3" fill="currentColor"/><circle cx="15" cy="15" r="1.3" fill="currentColor"/><circle cx="15" cy="9" r="1.3" fill="currentColor"/><circle cx="9" cy="15" r="1.3" fill="currentColor"/><circle cx="12" cy="12" r="1.3" fill="currentColor"/></svg>Surprise Me</button>
     <p class="label">More for you</p>
     <div class="more" id="st-more">
       <button data-act="colors"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="12" r="9"/><circle cx="8" cy="10" r="1.6"/><circle cx="12" cy="7.5" r="1.6"/><circle cx="16" cy="10" r="1.6"/></svg>My Colors<small>Skin tone, undertone and the shades that suit you</small></button>
@@ -324,6 +344,8 @@ video.clip{width:100%;border-radius:14px;background:#000;max-height:60vh}
       <button data-act="compare"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="3" y="3" width="8" height="8" rx="2"/><rect x="13" y="3" width="8" height="8" rx="2"/><rect x="3" y="13" width="8" height="8" rx="2"/><rect x="13" y="13" width="8" height="8" rx="2"/></svg>Compare Looks<small>Up to 4 looks side by side</small></button>
       <button data-act="tutorial"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M4 5h11v14H4z"/><path d="M15 9l5-3v12l-5-3"/></svg>How-To<small>Step-by-step on your own face</small></button>
       <button data-go="bag"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="4" y="8" width="16" height="12" rx="3"/><path d="M9 8V6a3 3 0 016 0v2"/></svg>My Makeup Bag<small>Mark what you own, get looks from it</small></button>
+      <button data-fun="quiz"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 114 2c-1 .6-1.5 1.2-1.5 2.2"/><circle cx="12" cy="17" r=".9" fill="currentColor"/></svg>Style Quiz<small>Find your beauty persona in 6 questions</small></button>
+      <button data-fun="lotd"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="4" y="4" width="16" height="16" rx="4"/><circle cx="9" cy="9" r="1.3" fill="currentColor"/><circle cx="15" cy="15" r="1.3" fill="currentColor"/><circle cx="15" cy="9" r="1.3" fill="currentColor"/><circle cx="9" cy="15" r="1.3" fill="currentColor"/><circle cx="12" cy="12" r="1.3" fill="currentColor"/></svg>Look of the Day<small>A new look to try every day</small></button>
     </div>
     <button class="btn" id="st-finish">See Your Final Look <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
   </div>
@@ -462,6 +484,11 @@ video.clip{width:100%;border-radius:14px;background:#000;max-height:60vh}
   <div class="top"><button class="iconbtn back" aria-label="Back"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M15 5l-7 7 7 7"/></svg></button><h1>Match My Outfit</h1><span class="spacer"></span></div>
   <div class="body" id="of-body"></div>
   <input type="file" id="of-file" accept="image/*" hidden>
+</section>
+<!-- Style quiz -->
+<section class="screen" id="s-quiz" hidden>
+  <div class="top"><button class="iconbtn back" aria-label="Back"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M15 5l-7 7 7 7"/></svg></button><h1>Style Quiz</h1><span class="spacer"></span></div>
+  <div class="body" id="qz-body" style="gap:16px"></div>
 </section>
 <!-- Makeup bag -->
 <section class="screen" id="s-bag" hidden>
@@ -1575,6 +1602,7 @@ function renderPanel() {
     if (S.lookName && LOOK_INFO[S.lookName]) P.append(el('p', { class: 'tiny muted', style: 'margin:0' }, `${S.lookName}: ${LOOK_INFO[S.lookName]}`));
     P.append(el('button', { class: 'btn ghost small', onclick: () => { S.look = {}; S.lookName = null; rerender(); } }, 'Start from a clean face'));
     P.append(el('button', { class: 'btn ghost small', onclick: () => { runAI(); } }, '✨ Recommend a look for my face'));
+    P.append(el('button', { class: 'surprise surprise-btn', 'data-fun': 'surprise', html: DICE + 'Surprise Me' }));
     const names = Object.keys(LOOKS); tool.sweep = sweeper(names, () => S.lookName || names[names.length - 1], n => applyLook(n));
   }
   if (id === 'adjust') {
@@ -2373,6 +2401,132 @@ function renderLightChips() {
   const box = $('#f-light'); box.innerHTML = '';
   Object.keys(LIGHTS).forEach(n => box.append(el('button', { class: 'chip' + (S.light === n ? ' on' : ''), 'aria-pressed': S.light === n ? 'true' : 'false', onclick: () => { S.light = n; renderLightChips(); draw(); } }, n)));
 }
+
+
+/* ======================================================================
+   Fun & surprise: Surprise Me spinner, style quiz, look of the day
+   ====================================================================== */
+const DICE = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="4" y="4" width="16" height="16" rx="4"/><circle cx="9" cy="9" r="1.3" fill="currentColor"/><circle cx="15" cy="15" r="1.3" fill="currentColor"/><circle cx="15" cy="9" r="1.3" fill="currentColor"/><circle cx="9" cy="15" r="1.3" fill="currentColor"/><circle cx="12" cy="12" r="1.3" fill="currentColor"/></svg>';
+const FUN_ADJ = ['Velvet', 'Midnight', 'Sunlit', 'Rosy', 'Electric', 'Golden', 'Dreamy', 'Berry', 'Peachy', 'Moonlit', 'Candy', 'Smoky', 'Starry', 'Coral'];
+const FUN_NOUN = ['Muse', 'Siren', 'Bloom', 'Glow', 'Spark', 'Dream', 'Crush', 'Charm', 'Dazzle', 'Bliss', 'Darling', 'Diva'];
+const pickR = (arr, r) => arr[Math.floor(r() * arr.length)];
+/* with My Colors done, most picks come from the shades that suit her */
+function pickShade(cat, list, r) {
+  const info = suitInfo(cat);
+  if (info && r() < .7) return pickR(info.ranked.slice(0, Math.max(2, Math.round(info.ranked.length * .4))), r);
+  return pickR(list, r)[0];
+}
+function randomLook(seed) {
+  const r = prng(seed), l = {}, int = (a, b) => a + Math.round(r() * (b - a));
+  l.lips = { finish: pickR(Object.keys(LIP_FINISH), r), shade: pickShade('lips', LIP_SHADES, r), i: int(60, 95) };
+  const bl = pickShade('blush', SUIT_LISTS.blush, r); l.blush = { tone: toneOf(bl), shade: bl, place: pickR(PLACEMENTS, r), i: int(45, 75) };
+  const sh = pickShade('shadow', SUIT_LISTS.shadow, r); l.shadow = { style: styleOf(sh), shade: sh, i: int(55, 90) };
+  if (r() < .75) l.liner = { style: pickR(LINER_STYLES, r)[0], color: pickShade('liner', LINER_COLORS, r), t: int(35, 85) };
+  l.lashes = { style: pickR(LASHES, r)[0] };
+  if (r() < .6) l.brows = { shade: pickShade('brows', BROWS, r), style: pickR(BROW_STYLES, r), i: int(50, 75), full: int(0, 50) };
+  if (r() < .4) l.contour = { style: pickR(CONTOUR_STYLES, r), shade: pickShade('contour', CONTOUR, r), hl: pickShade('highlight', HIGHLIGHT, r), i: int(45, 75) };
+  if (r() < .3) l.lipliner = { shade: pickShade('lipliner', LIPLINER, r), over: int(0, 40) };
+  if (r() < .15) l.extras = { freckles: r() < .6 ? int(40, 80) : 0, glitter: r() < .5 ? 55 : 0 };
+  if (r() < .12) l.contacts = { shade: pickShade('contacts', CONTACTS, r), i: 80 };
+  const acc = {};
+  if (r() < .8) acc.Earrings = pickR(ACC.Earrings, r)[0];
+  if (r() < .2) acc.Necklace = pickR(ACC.Necklace, r)[0];
+  if (r() < .1) acc.Headband = pickR(ACC.Headband, r)[0];
+  if (Object.keys(acc).length) l.acc = acc;
+  return { look: sanitizeLook(l), name: `${pickR(FUN_ADJ, r)} ${pickR(FUN_NOUN, r)}` };
+}
+let spinning = false;
+async function surpriseMe() {
+  if (!S.pts && !S.live) { toast('Add a photo first'); show('upload'); return; }
+  if (spinning) return; spinning = true;
+  if (curScreen() !== 'studio') show('studio');
+  const keepHair = S.look.hair, btns = document.querySelectorAll('.surprise-btn'), box = $('#st-ai');
+  btns.forEach(b => b.disabled = true); box.hidden = true;
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches, frames = reduce ? 1 : 10;
+  let res;
+  for (let i = 0; i < frames; i++) {
+    res = randomLook((Date.now() + i * 7919) >>> 0);
+    S.look = { ...res.look, ...(keepHair ? { hair: keepHair } : {}) }; draw(); flash('🎲 ' + res.name);
+    navigator.vibrate?.(8);
+    await new Promise(r => setTimeout(r, 70 + i * i * 5));
+  }
+  S.lookName = null; commit(); spinning = false; btns.forEach(b => b.disabled = false);
+  box.hidden = false; box.innerHTML = '';
+  box.append(el('h3', {}, '🎲 ' + res.name), el('p', { class: 'muted', style: 'margin:0 0 10px;font-size:13px;line-height:1.5' }, productsOf(res.look).map(p => p.name).join(' · ')),
+    el('div', { class: 'row' }, el('button', { class: 'btn small grow surprise-btn', onclick: surpriseMe, html: DICE + ' Spin Again' }), el('button', { class: 'btn ghost small', onclick: () => box.hidden = true }, 'Keep It')),
+    el('p', { class: 'tiny muted', style: 'margin:8px 0 0' }, S.colors ? 'Picked mostly from the shades that suit you.' : 'Tip: open My Colors first and Surprise Me will favor shades that suit you. Undo brings back your previous look.'));
+  box.scrollIntoView?.({ block: 'nearest', behavior: reduce ? 'auto' : 'smooth' });
+}
+
+/* ---------- style quiz ---------- */
+const QUIZ = [
+  { q: 'Where are you headed?', a: [['Everyday errands', 'Everyday'], ['Work or an interview', 'Interview'], ['A date night', 'Date Night'], ['A party or festival', 'Festival'], ['A wedding or big event', 'Wedding Guest']] },
+  { q: 'Which feature do you love to show off?', a: [['My eyes', 'eyes'], ['My lips', 'lips'], ['Glowing skin', 'skin'], ['All of it!', 'all']] },
+  { q: 'Pick a color mood', a: [['Soft pinks', 'pink'], ['Warm corals & peach', 'coral'], ['Deep berries & reds', 'berry'], ['Earthy bronze & nude', 'earth']] },
+  { q: 'How much time do you have?', a: [['5 minutes', 'quick'], ['About 15 minutes', 'mid'], ['As long as it takes', 'long']] },
+  { q: 'Your eyeliner style?', a: [['No liner', 'none'], ['Subtle', 'Tightline'], ['Winged', 'Wing'], ['Dramatic cat-eye', 'Cat Eye']] },
+  { q: 'Pick a finishing touch', a: [['Pearls', 'Pearl Drop'], ['Gold hoops', 'Gold Hoop'], ['Something sparkly', 'Crystal Drop'], ['Keep it simple', '']] }
+];
+const MOODS = {
+  pink: { lips: 'Rose Pink', blush: 'Baby Pink', shadow: ['Soft', 'Peony'], hl: 'Pearl', liner: 'Rose', persona: 'Soft Romantic', desc: 'You love soft, dreamy color that looks fresh and sweet.' },
+  coral: { lips: 'Coral Kiss', blush: 'Peach Glow', shadow: ['Glam', 'Gold Dust'], hl: 'Champagne', liner: 'Nude', persona: 'Sunny Glow', desc: 'Warm, radiant and full of energy: you light up any room.' },
+  berry: { lips: 'Berry Crush', blush: 'Rosewood', shadow: ['Smokey', 'Smoky Plum'], hl: 'Rose Gold', liner: 'Berry', persona: 'Bold Berry', desc: 'Confident and striking: you’re not afraid of rich, deep color.' },
+  earth: { lips: 'Nude Petal', blush: 'Toasted', shadow: ['Glam', 'Bronze'], hl: 'Bronze Glow', liner: 'Brown', persona: 'Earthy Goddess', desc: 'Effortless and elegant: warm neutrals and bronze are your signature.' }
+};
+const FOCUS = { eyes: 'with Statement Eyes', lips: 'with a Power Lip', skin: 'with Glass Skin', all: 'Full Glam' };
+let quiz = { i: 0, ans: [] };
+function openQuiz() { quiz = { i: 0, ans: [] }; show('quiz'); }
+onShow.quiz = () => renderQuiz();
+function quizLook(ans) {
+  const [where, focus, moodK, time, liner, finish] = ans, m = MOODS[moodK], l = clone(LOOKS[where]);
+  l.lips = { finish: focus === 'lips' ? 'Matte' : l.lips?.finish || 'Satin', shade: m.lips, i: focus === 'lips' ? 90 : focus === 'eyes' ? 55 : 75 };
+  l.blush = { tone: toneOf(m.blush), shade: m.blush, place: l.blush?.place || 'Cheeks', i: focus === 'skin' ? 70 : 55 };
+  l.shadow = { style: m.shadow[0], shade: m.shadow[1], i: focus === 'eyes' ? 90 : focus === 'lips' ? 45 : 70 };
+  if (focus === 'skin' || time === 'long') l.contour = { style: focus === 'skin' ? 'Glow Only' : 'Defined', shade: 'Medium', hl: m.hl, i: 60 };
+  if (liner === 'none') delete l.liner; else l.liner = { style: liner, color: l.liner?.color || 'Black', t: liner === 'Cat Eye' ? 80 : 55 };
+  if (time === 'quick') { delete l.contour; delete l.lipliner; l.lashes = { style: 'Natural' }; }
+  if (time === 'long') { l.lipliner = { shade: m.liner, over: 20 }; if (!l.lashes || l.lashes.style === 'Natural') l.lashes = { style: 'Volume' }; }
+  l.acc = { ...(l.acc || {}) }; if (finish) l.acc.Earrings = finish; else delete l.acc.Earrings;
+  return sanitizeLook(l);
+}
+function renderQuiz() {
+  const body = $('#qz-body'); body.innerHTML = '';
+  if (quiz.i < QUIZ.length) {
+    const Q = QUIZ[quiz.i];
+    body.append(el('div', { class: 'tiny muted' }, `Question ${quiz.i + 1} of ${QUIZ.length}`), el('div', { class: 'qbar' }, el('i', { style: `width:${(quiz.i / QUIZ.length) * 100}%` })), el('h2', { class: 'qtitle' }, Q.q));
+    const opts = el('div', { class: 'qopts' });
+    Q.a.forEach(([label, val]) => opts.append(el('button', { class: 'qopt' + (quiz.ans[quiz.i] === val ? ' on' : ''), onclick: () => { quiz.ans[quiz.i] = val; quiz.i++; navigator.vibrate?.(8); renderQuiz(); } }, label)));
+    body.append(opts);
+    if (quiz.i > 0) body.append(el('button', { class: 'linkish', onclick: () => { quiz.i--; renderQuiz(); } }, '‹ Previous question'));
+    return;
+  }
+  const m = MOODS[quiz.ans[2]], look = quizLook(quiz.ans), title = `${m.persona} ${FOCUS[quiz.ans[1]]}`;
+  const pal = el('div', { class: 'pal' }); productsOf(look).filter(p => p.kind !== 'acc' && p.kind !== 'lashes').forEach(p => pal.append(el('i', { style: `background:${p.color}`, title: p.name })));
+  body.append(el('div', { class: 'card airec', style: 'display:grid;gap:10px;text-align:center;justify-items:center' },
+    el('div', { class: 'tiny muted' }, 'YOUR BEAUTY PERSONA'), el('h2', { class: 'qtitle', style: 'margin:0' }, title), el('p', { class: 'muted', style: 'margin:0;line-height:1.5' }, m.desc), pal));
+  const list = el('div', { class: 'plist' }); productsOf(look).forEach(p => list.append(el('div', { class: 'pitem', style: 'padding:6px 8px' }, el('span', { class: 'pthumb', html: thumbSVG(p) }), el('span', { class: 'grow nm' }, p.name))));
+  body.append(el('p', { class: 'label' }, 'Your look'), list);
+  body.append(el('button', { class: 'btn', onclick: () => {
+    S.look = look; S.lookName = null;
+    const prev = S.stack[S.stack.length - 2];
+    if (S.src && prev === 'studio') { commit(); goBack(); toast(`${m.persona} look applied`); }
+    else if (S.src) { commit(); dropScreen(); show('studio'); toast(`${m.persona} look applied`); }
+    else { resetHistory(); dropScreen(); show('method'); toast('Add your photo or start the camera to see your look'); }
+  } }, 'Try It On'), el('button', { class: 'btn ghost small', onclick: openQuiz }, 'Retake the Quiz'));
+}
+
+/* ---------- look of the day ---------- */
+function lookOfDay() { const d = new Date(), idx = Math.floor(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()) / 864e5), names = Object.keys(LOOKS); return names[idx % names.length]; }
+function tryNamedLook(n) { S.look = clone(LOOKS[n]); S.lookName = n; resetHistory(); if (S.src) show('studio'); else { show('method'); toast(`${n} look selected. Add your photo to see it.`); } }
+function renderLotd() {
+  const n = lookOfDay(), box = $('#w-lotd'); box.innerHTML = '';
+  box.append(el('i', { class: 'lotd-sw', style: `background:${LOOK_SWATCH[n]}` }),
+    el('div', { class: 'grow' }, el('div', { class: 'eyebrow' }, 'LOOK OF THE DAY'), el('b', {}, n), el('div', { class: 'tiny muted' }, LOOK_INFO[n])),
+    el('button', { class: 'btn small', onclick: () => tryNamedLook(n) }, 'Try It'));
+}
+onShow.welcome = () => renderLotd();
+document.addEventListener('click', e => { const a = e.target.closest('[data-fun]'); if (!a) return; if (a.dataset.fun === 'quiz') openQuiz(); else if (a.dataset.fun === 'surprise') { if (curScreen() === 'tool') { toolBefore = null; dropScreen(); show('studio', false); } surpriseMe(); } else if (a.dataset.fun === 'lotd') tryNamedLook(lookOfDay()); });
+renderLotd();
 
 /* ---------- account + my looks (stored on this device) ---------- */
 function openSheet(html) { $('#sheet-body').innerHTML = html; $('#sheet').hidden = false; }
