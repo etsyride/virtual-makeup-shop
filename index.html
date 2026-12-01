@@ -184,6 +184,8 @@ input[type=range]{flex:1;accent-color:var(--pink);height:24px}
 .sheet>div{width:100%;max-width:440px;background:var(--bg);border:1px solid var(--line);border-radius:24px 24px 0 0;display:grid;gap:12px;
   padding-block:18px calc(18px + env(safe-area-inset-bottom,0px));padding-left:max(18px,env(safe-area-inset-left,0px));padding-right:max(18px,env(safe-area-inset-right,0px));max-height:90vh;overflow:auto}
 .sheet h2{margin:0;font-size:20px}
+.sheet>div{grid-template-columns:minmax(0,1fr)}
+.body>*{min-width:0}
 .toast{position:fixed;left:50%;bottom:calc(96px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:#fff;color:#1d0a17;padding:10px 16px;border-radius:999px;font-weight:600;font-size:14px;z-index:40;box-shadow:0 10px 30px #0008;max-width:calc(100% - 32px);text-align:center}
 .airec{background:linear-gradient(120deg,#5a1240,#2a1022);border:1px solid #ff7ab366}
 .savedgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
@@ -191,6 +193,44 @@ input[type=range]{flex:1;accent-color:var(--pink);height:24px}
 .savedgrid img{display:block;width:100%;aspect-ratio:3/4;object-fit:cover}
 .savedgrid span{display:block;font-size:11px;padding:4px}
 .demo{font-size:12px;color:var(--muted);text-align:center}
+.feat3{grid-template-columns:repeat(4,1fr)}
+.more{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+@media (max-width:380px){.more{grid-template-columns:repeat(2,1fr)}}
+.more button{border:1px solid var(--line);background:linear-gradient(160deg,#4a1236,#2a1022);border-radius:14px;padding:10px 9px;display:grid;gap:3px;text-align:left;font-size:13px;font-weight:600;align-content:start}
+.more svg{width:22px;height:22px;color:var(--pink2)}
+.more small{font-weight:400;color:var(--muted);font-size:11px;line-height:1.3}
+.swl.suits{position:relative}
+.swl.suits::before{content:"★ Suits you";position:absolute;top:-8px;left:50%;transform:translateX(-50%);z-index:1;background:var(--ok);color:#0d1f14;font-size:9px;font-weight:700;padding:1px 6px;border-radius:999px;white-space:nowrap;pointer-events:none}
+.swatches{row-gap:14px;padding-top:6px}
+.linkish{border:0;background:none;color:var(--pink2);font-weight:600;font-size:13px;padding:4px 0;text-align:left}
+.chips{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding-bottom:2px}
+.chip{flex:none;border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:6px 12px;font-size:13px}
+.chip.on{background:var(--pink);border-color:var(--pink);color:#fff}
+.pal{display:flex;gap:6px;flex-wrap:wrap}
+.pal button,.pal i{width:34px;height:34px;border-radius:10px;display:block;border:1px solid #ffffff33;padding:0}
+.kv2{display:grid;grid-template-columns:auto 1fr;gap:8px 12px;font-size:14px;align-items:center}
+.kv2 .sw0{width:34px;height:34px;border-radius:50%;border:2px solid #fff3}
+.cmpgrid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.cmpgrid .slot2{position:relative;border:2px solid var(--line);border-radius:14px;overflow:hidden;padding:0;background:var(--surface2);aspect-ratio:3/4;display:grid;place-items:center;color:var(--muted);font-size:13px}
+.cmpgrid .slot2.on{border-color:var(--pink);box-shadow:0 0 0 2px #ff3d8b55}
+.cmpgrid canvas{width:100%;height:100%;object-fit:cover;display:block}
+.cmpgrid .badge{left:6px;bottom:6px;max-width:calc(100% - 12px);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.bar{display:grid;grid-template-columns:96px 1fr 48px;gap:8px;align-items:center;font-size:13px;font-variant-numeric:tabular-nums}
+.bar span:nth-child(2){height:8px;border-radius:99px;background:var(--surface2);overflow:hidden}
+.bar i{display:block;height:100%;border-radius:99px;background:var(--pink)}
+.dots{display:flex;gap:5px;justify-content:center;flex-wrap:wrap}
+.dots i{width:7px;height:7px;border-radius:50%;background:var(--line)}
+.dots i.on{background:var(--pink)}
+.pill{display:inline-block;font-size:11px;padding:2px 8px;border-radius:999px;background:#4cd98a22;color:var(--ok);font-weight:600}
+.bagbtn{flex:none;border:1px solid var(--line);background:var(--surface2);border-radius:999px;padding:4px 10px;font-size:12px}
+.bagbtn.on{border-color:var(--ok);color:var(--ok)}
+.prodnote{align-items:center}
+.step h2{margin:0;font-size:20px}
+.step p{margin:0;line-height:1.5}
+.tiplist{margin:0;padding-left:18px;color:var(--muted);font-size:13px;line-height:1.5}
+.rec{position:absolute;left:50%;top:10px;transform:translateX(-50%);background:#e0243f;color:#fff;font-weight:700;font-size:12px;padding:4px 10px;border-radius:999px}
+.fab.recon{background:#e0243f}
+video.clip{width:100%;border-radius:14px;background:#000;max-height:60vh}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 
@@ -221,6 +261,7 @@ input[type=range]{flex:1;accent-color:var(--pink);height:24px}
       <button data-go="method"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/></svg>Virtual Makeup</button>
       <button id="w-cart"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 8h14l-1 12H6z"/><path d="M9 8a3 3 0 016 0"/></svg>Shop Products</button>
       <button id="w-looks"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 20s-7-4.4-7-10a4 4 0 017-2.6A4 4 0 0119 10c0 5.6-7 10-7 10z"/></svg>My Looks</button>
+      <button data-go="bag"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="4" y="8" width="16" height="12" rx="3"/><path d="M9 8V6a3 3 0 016 0v2"/><path d="M4 13h16"/></svg>My Bag</button>
     </div>
     <div class="stack">
       <button class="btn" data-go="method">Start Your Makeover <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
@@ -275,6 +316,15 @@ input[type=range]{flex:1;accent-color:var(--pink);height:24px}
     <div class="slot" data-stage="studio"></div>
     <div class="card airec" id="st-ai" hidden></div>
     <div class="tools" id="st-tools"></div>
+    <p class="label">More for you</p>
+    <div class="more" id="st-more">
+      <button data-act="colors"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="12" r="9"/><circle cx="8" cy="10" r="1.6"/><circle cx="12" cy="7.5" r="1.6"/><circle cx="16" cy="10" r="1.6"/></svg>My Colors<small>Skin tone, undertone and the shades that suit you</small></button>
+      <button data-act="shape"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 3c-4 0-7 3-7 8 0 6 4 10 7 10s7-4 7-10c0-5-3-8-7-8z"/><path d="M5 11h14" stroke-dasharray="2 2"/></svg>Face Shape<small>Glasses, earrings and contour for your shape</small></button>
+      <button data-act="outfit"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M8 3l4 3 4-3 4 4-3 3v11H7V10L4 7z"/></svg>Match Outfit<small>Makeup colors that go with your clothes</small></button>
+      <button data-act="compare"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="3" y="3" width="8" height="8" rx="2"/><rect x="13" y="3" width="8" height="8" rx="2"/><rect x="3" y="13" width="8" height="8" rx="2"/><rect x="13" y="13" width="8" height="8" rx="2"/></svg>Compare Looks<small>Up to 4 looks side by side</small></button>
+      <button data-act="tutorial"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M4 5h11v14H4z"/><path d="M15 9l5-3v12l-5-3"/></svg>How-To<small>Step-by-step on your own face</small></button>
+      <button data-go="bag"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="4" y="8" width="16" height="12" rx="3"/><path d="M9 8V6a3 3 0 016 0v2"/></svg>My Makeup Bag<small>Mark what you own, get looks from it</small></button>
+    </div>
     <button class="btn" id="st-finish">See Your Final Look <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
   </div>
 </section>
@@ -298,11 +348,16 @@ input[type=range]{flex:1;accent-color:var(--pink);height:24px}
       <div class="thumb" style="border-color:var(--pink)"><div class="slot" data-stage="final"></div><span class="badge tag r">After</span></div>
     </div>
     <div class="acts">
-      <button id="f-compare"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="8"/><path d="M12 4v16"/><path d="M12 4a8 8 0 010 16z" fill="currentColor"/></svg>Compare</button>
+      <button id="f-compare"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="8"/><path d="M12 4v16"/><path d="M12 4a8 8 0 010 16z" fill="currentColor"/></svg>Before/After</button>
       <button id="f-save"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 20s-7-4.4-7-10a4 4 0 017-2.6A4 4 0 0119 10c0 5.6-7 10-7 10z"/></svg>Save Look</button>
       <button id="f-download"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>Download</button>
-      <button id="f-share"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="18" cy="5" r="2.5"/><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="19" r="2.5"/><path d="M8.2 10.8l7.6-4.4M8.2 13.2l7.6 4.4"/></svg>Share</button>
+      <button id="f-share"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="18" cy="5" r="2.5"/><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="19" r="2.5"/><path d="M8.2 10.8l7.6-4.4M8.2 13.2l7.6 4.4"/></svg>Share Photo</button>
+      <button id="f-video"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="6" width="13" height="12" rx="2"/><path d="M16 10l5-3v10l-5-3z"/></svg>Reveal Video</button>
+      <button id="f-link"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M10 14a4 4 0 005.7 0l3-3a4 4 0 00-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 00-5.7 0l-3 3a4 4 0 005.7 5.7l1-1"/></svg>Share Look Link</button>
+      <button data-act="tutorial"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 5h11v14H4z"/><path d="M15 9l5-3v12l-5-3"/></svg>How-To</button>
+      <button data-act="compare"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="8" height="8" rx="2"/><rect x="13" y="3" width="8" height="8" rx="2"/><rect x="3" y="13" width="8" height="8" rx="2"/><rect x="13" y="13" width="8" height="8" rx="2"/></svg>Compare Looks</button>
     </div>
+    <div><p class="label" style="margin-bottom:6px">Lighting preview</p><div class="chips" id="f-light"></div><p class="tiny muted" style="margin:6px 0 0">See how your look reads in different light. Downloads always use your original light.</p></div>
     <div class="card"><h3>In this look</h3><div id="f-summary" class="muted" style="font-size:14px;line-height:1.5"></div></div>
     <button class="btn ghost small" id="f-adjust">Make final adjustments</button>
     <div class="sticky"><button class="btn" id="f-buy" style="width:100%">Buy All Used Products <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 4h2l2 11h11l2-8H6"/><circle cx="9" cy="19" r="1.5"/><circle cx="17" cy="19" r="1.5"/></svg></button></div>
@@ -382,11 +437,44 @@ input[type=range]{flex:1;accent-color:var(--pink);height:24px}
   </div>
 </section>
 
+<!-- My Colors -->
+<section class="screen" id="s-colors" hidden>
+  <div class="top"><button class="iconbtn back" aria-label="Back"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M15 5l-7 7 7 7"/></svg></button><h1>My Colors</h1><span class="spacer"></span></div>
+  <div class="body" id="co-body"></div>
+</section>
+<!-- Face shape -->
+<section class="screen" id="s-shape" hidden>
+  <div class="top"><button class="iconbtn back" aria-label="Back"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M15 5l-7 7 7 7"/></svg></button><h1>Face Shape</h1><span class="spacer"></span></div>
+  <div class="body"><div class="slot" data-stage="shape"></div><div id="sh-body" style="display:grid;gap:14px"></div></div>
+</section>
+<!-- Compare looks -->
+<section class="screen" id="s-compare" hidden>
+  <div class="top"><button class="iconbtn back" aria-label="Back"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M15 5l-7 7 7 7"/></svg></button><h1>Compare Looks</h1><span class="spacer"></span></div>
+  <div class="body" id="cmp-body"></div>
+</section>
+<!-- Tutorial -->
+<section class="screen" id="s-tutorial" hidden>
+  <div class="top"><button class="iconbtn back" aria-label="Back"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M15 5l-7 7 7 7"/></svg></button><h1>How to Do This Look</h1><span class="spacer"></span></div>
+  <div class="body"><div class="slot" data-stage="tutorial"></div><div id="tu-body" style="display:grid;gap:12px"></div></div>
+</section>
+<!-- Outfit -->
+<section class="screen" id="s-outfit" hidden>
+  <div class="top"><button class="iconbtn back" aria-label="Back"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M15 5l-7 7 7 7"/></svg></button><h1>Match My Outfit</h1><span class="spacer"></span></div>
+  <div class="body" id="of-body"></div>
+  <input type="file" id="of-file" accept="image/*" hidden>
+</section>
+<!-- Makeup bag -->
+<section class="screen" id="s-bag" hidden>
+  <div class="top"><button class="iconbtn back" aria-label="Back"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M15 5l-7 7 7 7"/></svg></button><h1>My Makeup Bag</h1><span class="spacer"></span></div>
+  <div class="body" id="bag-body"></div>
+</section>
+
 <div class="stage" id="stage" hidden>
   <canvas id="cv" width="600" height="750" aria-label="Your photo with virtual makeup"></canvas>
   <div class="split" id="split" hidden></div>
   <div class="float tl" id="stage-undo"><button class="fab" id="undo" aria-label="Undo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M9 14L4 9l5-5"/><path d="M4 9h10a6 6 0 010 12h-3"/></svg></button><button class="fab" id="redo" aria-label="Redo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M15 14l5-5-5-5"/><path d="M20 9H10a6 6 0 000 12h3"/></svg></button></div>
-  <div class="float tr"><button class="fab" id="snap" aria-label="Capture photo from camera" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="4" fill="currentColor"/></svg></button></div>
+  <span class="rec" id="rec-badge" hidden></span>
+  <div class="float tr"><button class="fab" id="recbtn" aria-label="Record a video clip" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="6" width="13" height="12" rx="2"/><path d="M16 10l5-3v10l-5-3z"/></svg></button><button class="fab" id="snap" aria-label="Capture photo from camera" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="4" fill="currentColor"/></svg></button></div>
   <div class="float br"><button class="fab" id="cmp" aria-label="Hold to compare before and after"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="8"/><path d="M12 4a8 8 0 010 16z" fill="currentColor"/></svg></button></div>
   <span class="badge" id="stage-msg" style="left:50%;transform:translateX(-50%);bottom:12px" hidden></span>
 </div>
@@ -435,7 +523,24 @@ const LOOKS = {
   Korean: { lips: { finish: 'Glossy', shade: 'Coral Kiss', i: 70 }, blush: { tone: 'Pink', shade: 'Baby Pink', place: 'Apple', i: 60 }, shadow: { style: 'Soft', shade: 'Peach', i: 60 }, liner: { style: 'Tightline', color: 'Brown', t: 40 }, lashes: { style: 'Natural' }, acc: { Earrings: 'Pearl Drop' } },
   Party: { lips: { finish: 'Matte', shade: 'Classic Red', i: 90 }, blush: { tone: 'Coral', shade: 'Coral Pop', place: 'Sun Kissed', i: 55 }, shadow: { style: 'Smokey', shade: 'Smoky Plum', i: 80 }, liner: { style: 'Cat Eye', color: 'Black', t: 80 }, lashes: { style: 'Dramatic' }, acc: { Earrings: 'Gold Hoop' } }
 };
-const LOOK_SWATCH = { Natural: 'linear-gradient(135deg,#e8b9a5,#c4887b)', Glam: 'linear-gradient(135deg,#d18f84,#951c48)', Korean: 'linear-gradient(135deg,#f5a3bf,#e8604f)', Party: 'linear-gradient(135deg,#c3112c,#583248)' };
+const BROWS = [['Blonde', '#9c7a52'], ['Taupe', '#7a6352'], ['Soft Brown', '#5e4030'], ['Dark Brown', '#3d2a20'], ['Ebony', '#1f1714'], ['Auburn', '#6b3424']];
+const BROW_STYLES = ['Natural', 'Soft Arch', 'Straight', 'Bold'];
+const CONTOUR = [['Light', '#a98068'], ['Medium', '#8a5f48'], ['Deep', '#5e3b2c']];
+const HIGHLIGHT = [['Pearl', '#fff3ea'], ['Champagne', '#f6dfb8'], ['Rose Gold', '#f2c2b0'], ['Bronze Glow', '#e3b07a']];
+const CONTOUR_STYLES = ['Soft Sculpt', 'Defined', 'Glow Only'];
+const LIPLINER = [['Nude', '#a86a5c'], ['Rose', '#a8465c'], ['Red', '#9b1424'], ['Berry', '#6f1838'], ['Brown', '#6e3a2c']];
+const CONTACTS = [['Honey', '#c98a2e'], ['Hazel', '#8a6a30'], ['Gray', '#8e9aa6'], ['Blue', '#3f7fc4'], ['Green', '#3f8f5a'], ['Violet', '#7a5ab8']];
+Object.assign(LOOKS, {
+  Everyday: { lips: { finish: 'Tint', shade: 'Rose Pink', i: 55 }, blush: { tone: 'Peach', shade: 'Peach Fizz', place: 'Cheeks', i: 45 }, brows: { shade: 'Soft Brown', style: 'Natural', i: 50, full: 20 }, shadow: { style: 'Natural', shade: 'Latte', i: 45 }, lashes: { style: 'Natural' } },
+  Interview: { lips: { finish: 'Satin', shade: 'Mauve', i: 65 }, blush: { tone: 'Natural', shade: 'Warm Beige', place: 'Lifted', i: 45 }, brows: { shade: 'Soft Brown', style: 'Soft Arch', i: 60, full: 30 }, shadow: { style: 'Natural', shade: 'Taupe', i: 55 }, liner: { style: 'Tightline', color: 'Brown', t: 40 }, lashes: { style: 'Natural' }, contour: { style: 'Soft Sculpt', shade: 'Medium', hl: 'Champagne', i: 40 }, acc: { Earrings: 'Diamond Stud' } },
+  'Wedding Guest': { lips: { finish: 'Satin', shade: 'Rose Pink', i: 75 }, lipliner: { shade: 'Rose', over: 15 }, blush: { tone: 'Rosy', shade: 'Blushing', place: 'Lifted', i: 55 }, brows: { shade: 'Soft Brown', style: 'Soft Arch', i: 55, full: 30 }, shadow: { style: 'Glam', shade: 'Rose Gold', i: 70 }, liner: { style: 'Classic', color: 'Brown', t: 50 }, lashes: { style: 'Volume' }, contour: { style: 'Soft Sculpt', shade: 'Medium', hl: 'Rose Gold', i: 55 }, acc: { Earrings: 'Pearl Drop', Necklace: 'Pearl Strand' } },
+  Graduation: { lips: { finish: 'Satin', shade: 'Coral Kiss', i: 70 }, blush: { tone: 'Peach', shade: 'Peach Glow', place: 'Apple', i: 55 }, brows: { shade: 'Soft Brown', style: 'Natural', i: 55, full: 25 }, shadow: { style: 'Soft', shade: 'Peach', i: 60 }, liner: { style: 'Wing', color: 'Brown', t: 45 }, lashes: { style: 'Volume' }, acc: { Earrings: 'Flower Stud' } },
+  'Date Night': { lips: { finish: 'Matte', shade: 'Berry Crush', i: 85 }, lipliner: { shade: 'Berry', over: 25 }, blush: { tone: 'Rosy', shade: 'Rosewood', place: 'Lifted', i: 55 }, brows: { shade: 'Dark Brown', style: 'Soft Arch', i: 60, full: 35 }, shadow: { style: 'Smokey', shade: 'Espresso', i: 70 }, liner: { style: 'Wing', color: 'Black', t: 65 }, lashes: { style: 'Cat Eye' }, contour: { style: 'Defined', shade: 'Medium', hl: 'Champagne', i: 55 }, acc: { Earrings: 'Gold Chandelier' } },
+  Festival: { lips: { finish: 'Glossy', shade: 'Hot Pink', i: 80 }, blush: { tone: 'Pink', shade: 'Fuchsia Flush', place: 'Sun Kissed', i: 60 }, shadow: { style: 'Glam', shade: 'Pink Shimmer', i: 85 }, liner: { style: 'Cat Eye', color: 'Purple', t: 70 }, lashes: { style: 'Dramatic' }, extras: { freckles: 55, glitter: 70 }, acc: { Earrings: 'Heart Drop', Headband: 'Velvet Pink' } }
+});
+const LOOK_GROUPS = { Styles: ['Natural', 'Glam', 'Korean', 'Party'], Occasions: ['Everyday', 'Interview', 'Wedding Guest', 'Graduation', 'Date Night', 'Festival'] };
+const LOOK_INFO = { Natural: 'Barely-there, fresh skin', Glam: 'Rose-gold eyes, berry lips', Korean: 'Glossy lips, soft flush', Party: 'Smoky eyes, red lips', Everyday: 'Quick 5-minute polish', Interview: 'Polished and professional', 'Wedding Guest': 'Romantic, photo-ready', Graduation: 'Fresh and bright for photos', 'Date Night': 'Smoldering eyes, berry lips', Festival: 'Glitter, freckles and pink' };
+const LOOK_SWATCH = { Natural: 'linear-gradient(135deg,#e8b9a5,#c4887b)', Glam: 'linear-gradient(135deg,#d18f84,#951c48)', Korean: 'linear-gradient(135deg,#f5a3bf,#e8604f)', Party: 'linear-gradient(135deg,#c3112c,#583248)', Everyday: 'linear-gradient(135deg,#f6ad8c,#d75f7c)', Interview: 'linear-gradient(135deg,#9c8072,#a4627a)', 'Wedding Guest': 'linear-gradient(135deg,#f2c2b0,#d75f7c)', Graduation: 'linear-gradient(135deg,#eba487,#e8604f)', 'Date Night': 'linear-gradient(135deg,#4a3128,#951c48)', Festival: 'linear-gradient(135deg,#ef7fa6,#4c1f78)' };
 
 /* product list derived from a look */
 function productsOf(lk) {
@@ -446,6 +551,12 @@ function productsOf(lk) {
   if (lk.liner) out.push({ id: `liner|${lk.liner.color}`, kind: 'liner', name: `Eyeliner – ${lk.liner.color}`, price: 9.99, color: shadeHex(LINER_COLORS, lk.liner.color) });
   if (lk.lashes) { const l = LASHES.find(x => x[0] === lk.lashes.style); out.push({ id: `lash|${l[0]}`, kind: 'lashes', name: `Eyelash Extender – ${l[0]}`, price: l[1], color: '#111' }); }
   if (lk.hair) out.push({ id: `hair|${lk.hair.shade}`, kind: 'hair', name: `Hair Color – ${lk.hair.shade}`, price: 19.99, color: shadeHex(HAIR, lk.hair.shade) });
+  if (lk.lipliner) out.push({ id: `lipliner|${lk.lipliner.shade}`, kind: 'lipliner', name: `Lip Liner – ${lk.lipliner.shade}`, price: 8.99, color: shadeHex(LIPLINER, lk.lipliner.shade) });
+  if (lk.brows) out.push({ id: `brow|${lk.brows.shade}`, kind: 'brows', name: `Brow Pencil – ${lk.brows.shade}`, price: 10.99, color: shadeHex(BROWS, lk.brows.shade) });
+  if (lk.contour) out.push({ id: `contour|${lk.contour.shade}|${lk.contour.hl}`, kind: 'contour', name: `Contour & Highlight Duo – ${lk.contour.shade} / ${lk.contour.hl}`, price: 22.99, color: shadeHex(CONTOUR, lk.contour.shade), color2: shadeHex(HIGHLIGHT, lk.contour.hl) });
+  if (lk.contacts) out.push({ id: `contacts|${lk.contacts.shade}`, kind: 'contacts', name: `Color Contacts (monthly) – ${lk.contacts.shade}`, price: 24.99, color: shadeHex(CONTACTS, lk.contacts.shade) });
+  if (lk.extras?.freckles) out.push({ id: 'extra|freckles', kind: 'extras', name: 'Faux Freckle Pen', price: 11.99, color: '#8a5a40' });
+  if (lk.extras?.glitter) out.push({ id: 'extra|glitter', kind: 'extras', name: 'Face Glitter Gel', price: 10.99, color: '#f2c94c' });
   if (lk.acc) for (const [cat, nm] of Object.entries(lk.acc)) if (nm) { const p = ACC[cat].find(x => x[0] === nm); out.push({ id: `acc|${cat}|${nm}`, kind: 'acc', cat, name: `${cat === 'Glasses' ? 'Glasses' : cat.replace(/s$/, '') === 'Earring' ? 'Earrings' : cat} – ${nm}`, price: p[1], color: '#d4a64a', style: nm }); }
   return out;
 }
@@ -461,6 +572,11 @@ function thumbSVG(p) {
     case 'liner': return `<svg viewBox="0 0 48 48"><path d="M10 38L34 8l6 5-26 28z" fill="#2b2b2b"/><path d="M10 38l4 3-6 3z" fill="${c}"/><rect x="31" y="6" width="9" height="5" transform="rotate(40 35 9)" fill="#d4a64a"/></svg>`;
     case 'lashes': return `<svg viewBox="0 0 48 48"><path d="M6 30q18-14 36 0" fill="none" stroke="#111" stroke-width="2.5"/>${Array.from({ length: 11 }, (_, i) => { const x = 8 + i * 3.2, y = 30 - Math.sin(i / 10 * Math.PI) * 7; return `<path d="M${x} ${y}q${(i - 5) * .6} -8 ${(i - 5) * 1.2} -12" stroke="#111" stroke-width="1.2" fill="none"/>`; }).join('')}</svg>`;
     case 'hair': return `<svg viewBox="0 0 48 48"><rect x="15" y="12" width="18" height="30" rx="4" fill="${c}"/><rect x="18" y="5" width="12" height="8" rx="2" fill="#2b2b2b"/><rect x="17" y="22" width="14" height="10" rx="2" fill="#fff" opacity=".85"/></svg>`;
+    case 'lipliner': return `<svg viewBox="0 0 48 48"><path d="M12 40L36 10l3 3-24 30z" fill="#8b6b4a"/><path d="M36 10l3-6 3 9z" fill="${c}"/><path d="M12 40l3 3-6 2z" fill="#d4a64a"/></svg>`;
+    case 'brows': return `<svg viewBox="0 0 48 48"><path d="M10 40L34 10l4 3-24 30z" fill="#2b2b2b"/><path d="M34 10l2-5 4 6z" fill="${c}"/><path d="M8 18q12-9 30-4" stroke="${c}" stroke-width="3" fill="none" stroke-linecap="round"/></svg>`;
+    case 'contour': return `<svg viewBox="0 0 48 48"><rect x="4" y="10" width="40" height="28" rx="6" fill="#2b2b2b"/><rect x="8" y="14" width="15" height="20" rx="3" fill="${c}"/><rect x="25" y="14" width="15" height="20" rx="3" fill="${p.color2}"/></svg>`;
+    case 'contacts': return `<svg viewBox="0 0 48 48"><rect x="4" y="14" width="40" height="20" rx="10" fill="#e8eef5"/><circle cx="15" cy="24" r="7" fill="${c}"/><circle cx="15" cy="24" r="2.5" fill="#111"/><circle cx="33" cy="24" r="7" fill="${c}"/><circle cx="33" cy="24" r="2.5" fill="#111"/></svg>`;
+    case 'extras': return /glitter/i.test(p.name) ? `<svg viewBox="0 0 48 48"><rect x="16" y="8" width="16" height="32" rx="6" fill="#f3e9ff"/><g fill="${c}">${[[20, 16], [27, 20], [22, 27], [28, 31], [21, 34]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="1.8"/>`).join('')}</g><rect x="18" y="4" width="12" height="6" rx="2" fill="#d4a64a"/></svg>` : `<svg viewBox="0 0 48 48"><path d="M10 40L34 10l4 3-24 30z" fill="#c9a27c"/><path d="M34 10l2-5 4 6z" fill="${c}"/><g fill="${c}"><circle cx="10" cy="14" r="1.6"/><circle cx="16" cy="10" r="1.2"/><circle cx="17" cy="17" r="1.4"/></g></svg>`;
     default: return accIcon(p.cat, p.style);
   }
 }
@@ -498,8 +614,10 @@ const lay2 = document.createElement('canvas'), lc2 = lay2.getContext('2d');
 /* ---------- navigation (in-app stack mirrored into browser history so the phone's back button works) ---------- */
 let skipPop = 0;
 const inHist = () => !!(history.state && history.state.vms);
+const curScreen = () => S.stack[S.stack.length - 1];
 function show(name, push = true) {
   document.querySelectorAll('.screen').forEach(s => s.hidden = s.id !== 's-' + name);
+  S.overlay = null; S.viewLook = null; if (name !== 'final') S.compare = false;
   if (push && S.stack[S.stack.length - 1] !== name) { S.stack.push(name); try { history.pushState({ vms: S.stack.length }, ''); } catch {} }
   const slot = document.querySelector(`#s-${name} .slot`);
   if (slot) { slot.append($("#stage")); $("#stage").hidden = false; $('#stage-undo').hidden = name !== 'studio'; draw(); }
@@ -663,7 +781,7 @@ $('#u-continue').onclick = () => { show('studio'); if (S.aiAfter) { S.aiAfter = 
 
 function setPhoto(canvas, face) {
   stopLive();
-  S.src = canvas; S.W = canvas.width; S.H = canvas.height; S.pts = face.pts; S.mesh = face.mesh || null; S.hairCache = null;
+  S.src = canvas; S.W = canvas.width; S.H = canvas.height; S.pts = face.pts; S.mesh = face.mesh || null; S.hairCache = null; S.colors = null; S.shape = null; S.outfit = null;
   S.before = canvas; S.earOff = { L: { x: 0, y: 0 }, R: { x: 0, y: 0 } };
 }
 
@@ -691,7 +809,7 @@ async function startLive() {
   try { await loadModels(); await videoTracker(); } catch (e) { stream.getTracks().forEach(t => t.stop()); $('#m-live').disabled = false; toast(e.message || 'Face tracking could not start'); return; }
   $('#m-live').disabled = false;
   S.live = true; S.src = v; S.W = v.videoWidth; S.H = v.videoHeight; S.pts = null; S.mesh = null; S.hairCache = null; S.frame = 0; S.lastVT = -1;
-  $('#stage').classList.add('mirror-x'); $('#snap').hidden = false;
+  $('#stage').classList.add('mirror-x'); $('#snap').hidden = false; $('#recbtn').hidden = false;
   show('studio');
   liveTick();
 }
@@ -744,13 +862,13 @@ function liveTick() {
     }
   }
   S.frame++; if (S.frame % 6 === 0) S.hairCache = null;
-  draw(); $('#stage-msg').hidden = !!S.pts; $('#stage-msg').textContent = 'Looking for your face…';
+  draw(); if (S.rec) recFrame(); if (!S.pts) { $('#stage-msg').hidden = false; $('#stage-msg').textContent = 'Looking for your face…'; } else if ($('#stage-msg').textContent === 'Looking for your face…') $('#stage-msg').hidden = true;
   requestAnimationFrame(liveTick);
 }
 function stopLive() {
   if (!S.live) return;
   S.live = false; const v = $('#video'); v.srcObject?.getTracks().forEach(t => t.stop()); v.srcObject = null;
-  $('#stage').classList.remove('mirror-x'); $('#snap').hidden = true; $('#stage-msg').hidden = true;
+  $('#stage').classList.remove('mirror-x'); $('#snap').hidden = true; $('#recbtn').hidden = true; $('#stage-msg').hidden = true; if (S.rec?.r.rec.state === 'recording') S.rec.r.rec.stop();
 }
 $('#snap').onclick = async () => {
   if (!S.live || !S.pts) { toast('Hold still while we find your face'); return; }
@@ -796,11 +914,17 @@ function renderLook(c, src, W, H, P, look, opt = {}) {
   const G = geo(P), k = S.adj.strength / 100;
   if (S.adj.smooth) drawSmooth(c, src, P, G, S.adj.smooth / 100);
   if (look.hair) drawHair(c, src, W, H, P, G, look.hair, k);
+  if (look.contour) drawContour(c, P, G, look.contour, k);
   if (look.shadow) drawShadow(c, P, G, look.shadow, k);
+  if (look.brows) drawBrows(c, P, G, look.brows, k);
+  if (look.contacts) drawContacts(c, P, G, look.contacts, k);
   if (look.blush) drawBlush(c, P, G, look.blush, k);
-  if (look.lips) drawLips(c, P, G, look.lips, k);
+  if (look.extras?.freckles) drawFreckles(c, P, G, look.extras.freckles / 100 * k);
+  if (look.lipliner) drawLipliner(c, P, G, look.lipliner, k);
+  if (look.lips) drawLips(c, P, G, look.lips, k, look.lipliner?.over || 0);
   if (look.liner) drawLiner(c, P, G, look.liner, k);
   if (look.lashes) drawLashes(c, P, G, look.lashes);
+  if (look.extras?.glitter) drawGlitter(c, P, G, look.extras.glitter / 100);
   if (look.acc) drawAcc(c, P, G, look.acc);
 }
 function faceOutline(P, G, lift = .32) {
@@ -824,9 +948,10 @@ function resample(pts, n) {
   for (let s2 = 0; s2 <= n; s2++) { const t = s2 / n * total; let i = 1; while (i < seg.length - 1 && seg[i] < t) i++; const f = (t - seg[i - 1]) / ((seg[i] - seg[i - 1]) || 1); out.push(V.lerp(pts[i - 1], pts[i], Math.min(1, Math.max(0, f)))); }
   return out;
 }
-function drawLips(c, P, G, L, k) {
+function overRing(ring, over) { if (!over) return ring; const ctr = V.avg(...ring), f = 1 + over / 100 * .07; return ring.map(p => V.add(ctr, V.mul(V.sub(p, ctr), f))); }
+function drawLips(c, P, G, L, k, over = 0) {
   const color = shadeHex(LIP_SHADES, L.shade), I = L.i / 100 * k, w = V.dist(P[48], P[54]);
-  const [ro, ri] = lipRings(P), shape = x => { x.beginPath(); curve(x, [...ro, ro[0]], true); curve(x, [...ri, ri[0]], true); x.fillStyle = color; x.fill('evenodd'); };
+  const [ro0, ri] = lipRings(P), ro = overRing(ro0, over), shape = x => { x.beginPath(); curve(x, [...ro, ro[0]], true); curve(x, [...ri, ri[0]], true); x.fillStyle = color; x.fill('evenodd'); };
   const cfg = { Matte: [.42, .6, .03], Satin: [.32, .55, .03], Glossy: [.22, .5, .035], Tint: [.12, .5, .05] }[L.finish];
   comp(c, shape, 'source-over', I * cfg[0], w * cfg[2]);
   comp(c, shape, 'multiply', I * cfg[1], w * cfg[2]);
@@ -1071,11 +1196,156 @@ function drawAcc(c, P, G, acc) {
   c.restore();
 }
 
+/* ---- brows ---- */
+function browLines(P, G) {
+  const fw = G.faceW;
+  if (S.mesh && P === S.pts) {
+    const m = S.mesh, U = [[70, 63, 105, 66, 107], [300, 293, 334, 296, 336]], Lw = [[46, 53, 52, 65, 55], [276, 283, 282, 295, 285]];
+    return [0, 1].map(i => ({ up: U[i].map(j => m[j]), lo: Lw[i].map(j => m[j]) }));
+  }
+  return [R(17, 21), R(22, 26).reverse()].map(ix => ({ up: ix.map(i => V.add(P[i], V.mul(G.up, fw * .012))), lo: ix.map(i => V.add(P[i], V.mul(G.down, fw * .01))) }));
+}
+function browShape(P, G, B) {
+  const fw = G.faceW, arch = { Natural: [0, 0, 0, 0, 0], 'Soft Arch': [0, .7, 1, .45, 0], Straight: [0, 0, 0, 0, 0], Bold: [0, .3, .4, .2, 0] }[B.style] || [0, 0, 0, 0, 0];
+  return browLines(P, G).map(({ up, lo }) => {
+    let mid = up.map((u, i) => V.lerp(u, lo[i], .5));
+    if (B.style === 'Straight') { const a = mid[0], b = mid[mid.length - 1]; mid = mid.map((m, i) => V.lerp(m, V.lerp(a, b, i / (mid.length - 1)), .55)); }
+    mid = mid.map((m, i) => V.add(m, V.mul(G.up, fw * .012 * arch[i])));
+    const grow = (1 + (B.full || 0) / 100 * .6) * (B.style === 'Bold' ? 1.3 : 1);
+    const half = up.map((u, i) => V.dist(u, lo[i]) / 2 * grow * (i === 0 ? .6 : 1));
+    return { top: mid.map((m, i) => V.add(m, V.mul(G.up, half[i]))), bot: mid.map((m, i) => V.add(m, V.mul(G.down, half[i]))), mid };
+  });
+}
+function drawBrows(c, P, G, B, k) {
+  const color = shadeHex(BROWS, B.shade), I = (B.i ?? 60) / 100 * k, fw = G.faceW, shapes = browShape(P, G, B);
+  const fill = x => { x.fillStyle = color; for (const sh of shapes) { x.beginPath(); curve(x, [...sh.top, ...sh.bot.slice().reverse(), sh.top[0]], true); x.fill(); } };
+  comp(c, fill, 'multiply', I * .7, fw * .006);
+  comp(c, x => {
+    x.save(); x.beginPath(); for (const sh of shapes) curve(x, [...sh.top, ...sh.bot.slice().reverse(), sh.top[0]], true); x.clip();
+    x.strokeStyle = color; x.lineWidth = fw * .0025; x.lineCap = 'round';
+    for (const sh of shapes) for (let t = 0; t <= 1; t += .045) {
+      const n = sh.mid.length - 1, f = t * n, i = Math.min(n - 1, Math.floor(f)), p = V.lerp(sh.mid[i], sh.mid[i + 1], f - i), dir = V.norm(V.sub(sh.mid[0], sh.mid[n]));
+      const a = V.add(p, V.mul(G.down, fw * .012)), b = V.add(V.add(p, V.mul(G.up, fw * .014)), V.mul(dir, fw * .012));
+      x.beginPath(); x.moveTo(a.x, a.y); x.lineTo(b.x, b.y); x.stroke();
+    }
+    x.restore();
+  }, 'source-over', I * .35, fw * .0015);
+}
+/* ---- contour & highlight ---- */
+function contourZones(P, G, C) {
+  const fw = G.faceW, [cl, cr] = cheekCenters(P), z = { shade: [], line: [], hl: [] };
+  if (C.style !== 'Glow Only') {
+    for (const [ear, mouth, cc] of [[P[1], P[48], cl], [P[15], P[54], cr]]) {
+      const ctr = V.add(V.lerp(cc, ear, .45), V.mul(G.down, fw * .045)), d = V.sub(mouth, ear);
+      z.shade.push({ c: ctr, rx: fw * .14, ry: fw * .035, rot: Math.atan2(d.y, d.x), a: 1 });
+    }
+    if (C.style === 'Defined') {
+      z.line.push({ pts: R(3, 13).map(i => V.add(P[i], V.mul(G.down, fw * .015))), w: fw * .05, a: .55 });
+      z.line.push({ pts: [V.lerp(P[21], P[27], .4), V.lerp(P[31], P[30], .3)], w: fw * .018, a: .45 }, { pts: [V.lerp(P[22], P[27], .4), V.lerp(P[35], P[30], .3)], w: fw * .018, a: .45 });
+      for (const [t, dir] of [[P[0], G.left], [P[16], G.right]]) z.shade.push({ c: V.add(V.add(t, V.mul(G.up, G.faceH * .3)), V.mul(dir, -fw * .02)), rx: fw * .06, ry: fw * .11, rot: G.ang, a: .55 });
+    }
+    const shp = C.forShape;
+    if (shp === 'Oblong') { z.shade.push({ c: V.add(G.midBrow, V.mul(G.up, G.faceH * .55)), rx: fw * .35, ry: fw * .06, rot: G.ang, a: .6 }, { c: V.add(P[8], V.mul(G.up, fw * .01)), rx: fw * .12, ry: fw * .035, rot: G.ang, a: .5 }); }
+    if (shp === 'Round' || shp === 'Square') for (const i of [4, 12]) z.shade.push({ c: P[i], rx: fw * .07, ry: fw * .09, rot: G.ang, a: shp === 'Square' ? .8 : .5 });
+    if (shp === 'Heart') for (const [t, dir] of [[P[0], G.left], [P[16], G.right]]) z.shade.push({ c: V.add(t, V.mul(G.up, G.faceH * .32)), rx: fw * .07, ry: fw * .12, rot: G.ang, a: .6 });
+    if (shp === 'Diamond') for (const [t, dir] of [[P[1], G.left], [P[15], G.right]]) z.shade.push({ c: V.add(t, V.mul(dir, -fw * .02)), rx: fw * .05, ry: fw * .08, rot: G.ang, a: .5 });
+  }
+  for (const [cc, temple] of [[cl, P[0]], [cr, P[16]]]) { const ctr = V.add(V.lerp(cc, temple, .3), V.mul(G.up, fw * .05)), d = V.sub(temple, cc); z.hl.push({ c: ctr, rx: fw * .09, ry: fw * .028, rot: Math.atan2(d.y, d.x), a: 1 }); }
+  z.hl.push({ c: V.lerp(P[27], P[29], .55), rx: fw * .016, ry: fw * .07, rot: G.ang, a: .8 });
+  z.hl.push({ c: V.add(P[51], V.mul(G.up, fw * .015)), rx: fw * .022, ry: fw * .008, rot: G.ang, a: .7 });
+  z.hl.push({ c: V.add(P[8], V.mul(G.up, fw * .06)), rx: fw * .035, ry: fw * .02, rot: G.ang, a: .5 });
+  if (C.forShape === 'Heart' || C.forShape === 'Diamond' || C.forShape === 'Oval') z.hl.push({ c: V.add(G.midBrow, V.mul(G.up, G.faceH * .2)), rx: fw * .07, ry: fw * .04, rot: G.ang, a: .5 });
+  return z;
+}
+function drawContour(c, P, G, C, k) {
+  const I = (C.i ?? 60) / 100 * k, col = shadeHex(CONTOUR, C.shade), hl = shadeHex(HIGHLIGHT, C.hl), z = contourZones(P, G, C), fw = G.faceW;
+  if (z.shade.length || z.line.length) comp(c, x => {
+    for (const e of z.shade) ellipseGrad(x, e.c, e.rx, e.ry, e.rot, col, e.a);
+    x.strokeStyle = col; x.lineCap = 'round'; x.lineJoin = 'round';
+    for (const l of z.line) { x.globalAlpha = l.a; x.lineWidth = l.w; x.beginPath(); curve(x, l.pts); x.stroke(); }
+  }, 'multiply', I * .55, fw * .02);
+  const hlA = C.style === 'Glow Only' ? 1.25 : 1;
+  comp(c, x => { for (const e of z.hl) ellipseGrad(x, e.c, e.rx, e.ry, e.rot, hl, e.a); }, 'screen', I * .45 * hlA, fw * .006);
+  comp(c, x => { for (const e of z.hl) ellipseGrad(x, e.c, e.rx * .6, e.ry * .6, e.rot, '#ffffff', e.a); }, 'soft-light', I * .5 * hlA, fw * .004);
+}
+/* ---- lip liner ---- */
+function drawLipliner(c, P, G, L, k) {
+  const color = shadeHex(LIPLINER, L.shade), ring = overRing(lipRings(P)[0], L.over || 0);
+  comp(c, x => { x.strokeStyle = color; x.lineWidth = G.faceW * .007; x.lineJoin = 'round'; x.beginPath(); curve(x, [...ring, ring[0]], true); x.stroke(); }, 'multiply', .75 * k, G.faceW * .003);
+}
+/* ---- color contacts ---- */
+function irises(P, G) {
+  return eyeSets(P).map(e => {
+    const ring = eyeRing(P, e), ctr = V.avg(...ring), ew = V.dist(P[e.inner], P[e.outer]);
+    if (S.mesh && P === S.pts && S.mesh.length >= 478) {
+      const cands = [[468, 469, 470, 471, 472], [473, 474, 475, 476, 477]].map(ix => ({ c: S.mesh[ix[0]], r: ix.slice(1).reduce((t, j) => t + V.dist(S.mesh[ix[0]], S.mesh[j]), 0) / 4 }));
+      const best = cands.sort((a, b) => V.dist(a.c, ctr) - V.dist(b.c, ctr))[0];
+      if (best.r > ew * .1 && best.r < ew * .4) return { c: best.c, r: best.r, ring };
+    }
+    return { c: ctr, r: ew * .21, ring };
+  });
+}
+function drawContacts(c, P, G, Cn, k) {
+  const color = shadeHex(CONTACTS, Cn.shade), I = (Cn.i ?? 80) / 100 * Math.min(1, k), [r0, g0, b0] = hexRgb(color), light = (r0 * .3 + g0 * .59 + b0 * .11) / 255;
+  const iris = irises(P, G);
+  const paint = (x, mode) => {
+    for (const ir of iris) {
+      x.save(); x.beginPath(); poly(x, ir.ring); x.clip();
+      const g = x.createRadialGradient(ir.c.x, ir.c.y, ir.r * .3, ir.c.x, ir.c.y, ir.r);
+      g.addColorStop(0, mode === 'limbal' ? 'rgba(0,0,0,0)' : `rgba(${Math.min(255, r0 + 60)},${Math.min(255, g0 + 50)},${Math.min(255, b0 + 20)},1)`);
+      g.addColorStop(.7, mode === 'limbal' ? 'rgba(0,0,0,0)' : color);
+      g.addColorStop(1, mode === 'limbal' ? 'rgba(20,15,15,.9)' : color);
+      x.fillStyle = g; x.beginPath(); x.arc(ir.c.x, ir.c.y, ir.r, 0, 7); x.fill();
+      if (mode !== 'limbal') { x.strokeStyle = `rgba(255,255,255,.25)`; x.lineWidth = ir.r * .04; for (let a = 0; a < 6.28; a += .26) { x.beginPath(); x.moveTo(ir.c.x + Math.cos(a) * ir.r * .38, ir.c.y + Math.sin(a) * ir.r * .38); x.lineTo(ir.c.x + Math.cos(a + .05) * ir.r * .9, ir.c.y + Math.sin(a + .05) * ir.r * .9); x.stroke(); } }
+      x.globalCompositeOperation = 'destination-out'; x.beginPath(); x.arc(ir.c.x, ir.c.y, ir.r * .33, 0, 7); x.fill();
+      x.restore();
+    }
+  };
+  const fw = G.faceW;
+  comp(c, x => paint(x), 'color', I * .9, fw * .0015);
+  comp(c, x => paint(x), light > .45 ? 'screen' : 'soft-light', I * (light > .45 ? .45 : .5), fw * .0015);
+  comp(c, x => paint(x, 'limbal'), 'multiply', I * .5, fw * .002);
+}
+/* ---- freckles & glitter (fixed random patterns in face coordinates) ---- */
+function prng(seed) { let t = seed >>> 0; return () => { t += 0x6D2B79F5; let r = Math.imul(t ^ t >>> 15, 1 | t); r ^= r + Math.imul(r ^ r >>> 7, 61 | r); return ((r ^ r >>> 14) >>> 0) / 4294967296; }; }
+const FRECKLES = (() => { const r = prng(7), out = []; while (out.length < 90) { const u = (r() + r() + r() - 1.5) * .3, v = (r() + r() - 1) * .09 + .01; if (Math.abs(u) < .03 && v < -.02) continue; out.push({ u, v, s: .0025 + r() * .003, a: .45 + r() * .5 }); } return out; })();
+const GLITTER = (() => { const r = prng(11), out = []; for (let i = 0; i < 46; i++) out.push({ t: r(), up: r(), side: i % 2, cheek: i % 3 === 0, s: .003 + r() * .006, a: .5 + r() * .5, gold: r() > .5 }); return out; })();
+function drawFreckles(c, P, G, I) {
+  const fw = G.faceW, base = V.lerp(P[28], P[29], .5);
+  comp(c, x => { for (const f of FRECKLES) { const p = V.add(V.add(base, V.mul(G.right, f.u * fw)), V.mul(G.down, f.v * fw)); x.globalAlpha = f.a; x.fillStyle = '#7a4a32'; x.beginPath(); x.arc(p.x, p.y, f.s * fw, 0, 7); x.fill(); } }, 'multiply', I * .8, fw * .0012);
+}
+function drawGlitter(c, P, G, I) {
+  const fw = G.faceW, eyes = eyeSets(P), [cl, cr] = cheekCenters(P);
+  comp(c, x => {
+    for (const g of GLITTER) {
+      let p;
+      if (g.cheek) { const cc = g.side ? cr : cl, t = g.side ? P[16] : P[0]; p = V.add(V.lerp(cc, t, .2 + g.t * .3), V.mul(G.up, fw * (.03 + g.up * .04))); }
+      else { const lid = lidCurve(P, eyes[g.side], 10), q = lid[Math.round(g.t * 10)]; p = V.add(q, V.mul(G.up, fw * (.008 + g.up * .03))); }
+      const r = g.s * fw; x.globalAlpha = g.a; x.fillStyle = g.gold ? '#ffe7a3' : '#ffffff';
+      x.beginPath(); x.moveTo(p.x, p.y - r * 2); x.lineTo(p.x + r * .4, p.y - r * .4); x.lineTo(p.x + r * 2, p.y); x.lineTo(p.x + r * .4, p.y + r * .4); x.lineTo(p.x, p.y + r * 2); x.lineTo(p.x - r * .4, p.y + r * .4); x.lineTo(p.x - r * 2, p.y); x.lineTo(p.x - r * .4, p.y - r * .4); x.closePath(); x.fill();
+    }
+  }, 'screen', I, 0);
+}
+/* ---- lighting preview (screen only, never baked into downloads) ---- */
+const LIGHTS = { Natural: null, Daylight: { f: 'brightness(1.06) saturate(1.04)', tint: '#cfe3ff', a: .25 }, Office: { f: 'brightness(1.02) saturate(.86) contrast(.96)', tint: '#d6f2df', a: .35 }, 'Golden Hour': { f: 'brightness(1.04) saturate(1.12)', tint: '#ffb347', a: .4 }, Evening: { f: 'brightness(.86) contrast(1.06) saturate(1.1)', tint: '#ff8c3a', a: .35, vig: .45 }, Flash: { f: 'brightness(1.18) contrast(1.12) saturate(.9)', tint: '#ffffff', a: .15, vig: .3, flash: true } };
+function applyLighting(c, W, H, mode) {
+  const L = LIGHTS[mode]; if (!L) return;
+  if (lay2.width !== W || lay2.height !== H) { lay2.width = W; lay2.height = H; }
+  lc2.clearRect(0, 0, W, H); lc2.drawImage(c.canvas, 0, 0);
+  c.save(); c.filter = L.f; c.drawImage(lay2, 0, 0); c.filter = 'none';
+  c.globalCompositeOperation = 'soft-light'; c.globalAlpha = L.a; c.fillStyle = L.tint; c.fillRect(0, 0, W, H);
+  if (L.flash) { c.globalCompositeOperation = 'screen'; c.globalAlpha = .22; const g = c.createRadialGradient(W / 2, H * .4, 0, W / 2, H * .4, Math.max(W, H) * .5); g.addColorStop(0, '#fff'); g.addColorStop(1, 'rgba(255,255,255,0)'); c.fillStyle = g; c.fillRect(0, 0, W, H); }
+  if (L.vig) { c.globalCompositeOperation = 'multiply'; c.globalAlpha = L.vig; const g = c.createRadialGradient(W / 2, H / 2, Math.min(W, H) * .3, W / 2, H / 2, Math.max(W, H) * .75); g.addColorStop(0, '#fff'); g.addColorStop(1, '#000'); c.fillStyle = g; c.fillRect(0, 0, W, H); }
+  c.restore();
+}
+
 /* main draw */
 function draw() {
   if (!S.src) return;
   if (cv.width !== S.W || cv.height !== S.H) { cv.width = S.W; cv.height = S.H; }
-  renderLook(ctx, S.src, S.W, S.H, S.pts, S.look, { before: S.holdBefore });
+  renderLook(ctx, S.src, S.W, S.H, S.pts, S.viewLook || S.look, { before: S.holdBefore });
+  if (S.light && S.light !== 'Natural' && curScreen() === 'final') applyLighting(ctx, S.W, S.H, S.light);
+  if (S.overlay && S.pts && !S.holdBefore) { ctx.save(); S.overlay(ctx, S.pts, geo(S.pts)); ctx.restore(); }
   if (S.compare && !S.holdBefore) {
     const x = Math.round(S.W * S.splitX);
     ctx.save(); ctx.beginPath(); ctx.rect(0, 0, x, S.H); ctx.clip(); ctx.drawImage(S.src, 0, 0, S.W, S.H); ctx.restore();
@@ -1126,13 +1396,18 @@ const ICONS = {
   earrings: '<circle cx="7" cy="5" r="1.5"/><circle cx="17" cy="5" r="1.5"/><path d="M7 7v3M17 7v3"/><circle cx="7" cy="14" r="3.5"/><circle cx="17" cy="14" r="3.5"/>',
   acc: '<path d="M12 21s-8-5-8-11a4.5 4.5 0 018-2.8A4.5 4.5 0 0120 10c0 6-8 11-8 11z"/>',
   looks: '<circle cx="12" cy="9" r="5"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/><path d="M15 4l1-2M18 6l2-1"/>',
-  adjust: '<path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12M20 18h0"/><circle cx="16" cy="6" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="18" r="2"/>'
+  adjust: '<path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12M20 18h0"/><circle cx="16" cy="6" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="18" r="2"/>',
+  brows: '<path d="M3 11q8-6 18-2"/><path d="M4 13q7-4 16-1"/>',
+  contour: '<path d="M7 4c-3 4-3 12 1 16"/><path d="M17 4c3 4 3 12-1 16"/><path d="M9 14q3-2 6 0" opacity=".6"/><circle cx="16" cy="8" r="1.5"/>',
+  contacts: '<path d="M2 12s4-6 10-6 10 6 10 6-4 6-10 6S2 12 2 12z"/><circle cx="12" cy="12" r="4"/><circle cx="12" cy="12" r="1.5" fill="currentColor"/>',
+  extras: '<path d="M12 3l1.5 4 4 1.5-4 1.5L12 14l-1.5-4-4-1.5 4-1.5z"/><circle cx="6" cy="17" r="1"/><circle cx="10" cy="19" r="1"/><circle cx="17" cy="17" r="1.3"/>',
+  colors: '<circle cx="12" cy="12" r="9"/><circle cx="8" cy="10" r="1.6"/><circle cx="12" cy="7.5" r="1.6"/><circle cx="16" cy="10" r="1.6"/><path d="M13 21c-2-2 0-5 3-4"/>'
 };
-const TOOLS = [['lips', 'Lipstick'], ['blush', 'Blush'], ['shadow', 'Eyeshadow'], ['liner', 'Eyeliner'], ['lashes', 'Lashes'], ['hair', 'Hair Color'], ['earrings', 'Earrings'], ['acc', 'Accessories'], ['looks', 'Looks'], ['adjust', 'Adjust']];
-function isUsed(t) { const L = S.look; return t === 'earrings' ? !!L.acc?.Earrings : t === 'acc' ? !!(L.acc && Object.entries(L.acc).some(([k, v]) => v && k !== 'Earrings')) : t === 'adjust' ? (S.adj.smooth || S.adj.bright || S.adj.strength !== 100) : !!L[t]; }
+const TOOLS = [['lips', 'Lipstick'], ['blush', 'Blush'], ['shadow', 'Eyeshadow'], ['liner', 'Eyeliner'], ['lashes', 'Lashes'], ['brows', 'Brows'], ['contour', 'Contour'], ['contacts', 'Contacts'], ['hair', 'Hair Color'], ['extras', 'Freckles'], ['earrings', 'Earrings'], ['acc', 'Accessories'], ['looks', 'Looks'], ['colors', 'My Colors'], ['adjust', 'Adjust']];
+function isUsed(t) { const L = S.look; if (t === 'colors') return !!S.colors; return t === 'earrings' ? !!L.acc?.Earrings : t === 'acc' ? !!(L.acc && Object.entries(L.acc).some(([k, v]) => v && k !== 'Earrings')) : t === 'adjust' ? (S.adj.smooth || S.adj.bright || S.adj.strength !== 100) : !!L[t]; }
 function renderTools() {
   const box = $('#st-tools'); box.innerHTML = '';
-  TOOLS.forEach(([id, label], i) => box.append(el('button', { class: 'tool' + (isUsed(id) ? ' used' : '') + (i === 0 ? ' hl' : ''), onclick: () => openTool(id) }, el('span', { html: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">${ICONS[id]}</svg>` }), label)));
+  TOOLS.forEach(([id, label], i) => box.append(el('button', { class: 'tool' + (isUsed(id) ? ' used' : '') + (i === 0 ? ' hl' : ''), onclick: () => id === 'colors' ? openColors() : openTool(id) }, el('span', { html: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">${ICONS[id]}</svg>` }), label)));
 }
 onShow.studio = () => { renderTools(); if (!S.src) { show('upload'); } };
 $('#st-done').onclick = () => show('final');
@@ -1146,9 +1421,13 @@ const DEF = {
   shadow: () => ({ style: 'Glam', shade: 'Pink Shimmer', i: 75 }),
   liner: () => ({ style: 'Wing', color: 'Black', t: 70 }),
   lashes: () => ({ style: 'Natural' }),
-  hair: () => ({ shade: 'Chocolate Brown', i: 85 })
+  hair: () => ({ shade: 'Chocolate Brown', i: 85 }),
+  brows: () => ({ shade: bestOf('brows') || 'Soft Brown', style: 'Natural', i: 60, full: 30 }),
+  contour: () => ({ style: 'Soft Sculpt', shade: S.colors ? (S.colors.L > 62 ? 'Light' : S.colors.L > 48 ? 'Medium' : 'Deep') : 'Medium', hl: S.colors?.warm > .1 ? 'Champagne' : 'Pearl', i: 60 }),
+  contacts: () => ({ shade: 'Hazel', i: 80 }),
+  extras: () => ({ freckles: 50, glitter: 0 })
 };
-const TITLES = { lips: 'Lipstick', blush: 'Blush', shadow: 'Eyeshadow', liner: 'Eyeliner & Lashes', lashes: 'Eyeliner & Lashes', hair: 'Hair Color', earrings: 'Accessories', acc: 'Accessories', looks: 'Looks', adjust: 'Adjust' };
+const TITLES = { lips: 'Lipstick', blush: 'Blush', shadow: 'Eyeshadow', liner: 'Eyeliner & Lashes', lashes: 'Eyeliner & Lashes', hair: 'Hair Color', earrings: 'Accessories', acc: 'Accessories', looks: 'Looks', adjust: 'Adjust', brows: 'Brows', contour: 'Contour & Highlight', contacts: 'Color Contacts', extras: 'Freckles & Glitter' };
 function openTool(id) {
   if (!S.pts && !S.live) { toast('Add a photo first'); show('upload'); return; }
   tool = { id, tab: id === 'lashes' ? 'Lashes' : id === 'liner' ? 'Eyeliner' : id === 'earrings' ? 'Earrings' : id === 'acc' ? 'Necklace' : null };
@@ -1184,30 +1463,44 @@ function note(name, price) { return el('div', { class: 'prodnote' }, el('span', 
 const lipSwatch = c => `<svg viewBox="0 0 40 40"><rect width="40" height="40" fill="#f4c8d6"/><path d="M5 21c5-7 10-8 15-5 5-3 10-2 15 5-5 8-10 10-15 10s-10-2-15-10z" fill="${c}"/><path d="M5 21q15 4 30 0" stroke="#0003" fill="none"/><ellipse cx="20" cy="26" rx="5" ry="1.5" fill="#fff" opacity=".35"/></svg>`;
 const powder = c => `<svg viewBox="0 0 40 40"><rect width="40" height="40" fill="${c}"/><circle cx="12" cy="12" r="10" fill="#fff" opacity=".12"/><circle cx="30" cy="30" r="12" fill="#000" opacity=".06"/></svg>`;
 
+/* swatch with optional "Suits you" badge */
+function swCell(cat, n, c, on, onPick, round, inner) { return el('div', { class: 'swl' + (suits(cat, n) ? ' suits' : '') + (on ? ' on' : '') }, swatchBtn(c, on, n + (suits(cat, n) ? ' (suits you)' : ''), onPick, round, inner), n); }
+function sweeper(list, get, set) { return dir => { const i = list.indexOf(get()), j = (i + dir + list.length) % list.length; set(list[j]); renderPanel(); draw(); flash(list[j]); }; }
+function flash(text) { const m = $('#stage-msg'); m.textContent = text; m.hidden = false; clearTimeout(flash.t); flash.t = setTimeout(() => { if (!S.live || S.pts) m.hidden = true; }, 1100); }
+function colorsHint() { return S.colors ? null : el('button', { class: 'linkish', onclick: () => openColors() }, '★ Find the shades that suit you'); }
 function renderPanel() {
   const P = $('#t-panel'); P.innerHTML = ''; const L = S.look, id = tool.id, rerender = () => { renderPanel(); draw(); };
+  tool.sweep = null;
   if (id === 'lips') {
     const v = L.lips || (L.lips = DEF.lips());
     P.append(tabs(Object.keys(LIP_FINISH), v.finish, n => { v.finish = n; rerender(); }, true));
-    const g = el('div', { class: 'swatches' }); LIP_SHADES.forEach(([n, c]) => g.append(el('div', { class: 'swl' + (v.shade === n ? ' on' : '') }, swatchBtn(c, v.shade === n, n, () => { v.shade = n; rerender(); }, false, lipSwatch(c)), n))); P.append(el('p', { class: 'label' }, 'Color'), g);
+    const g = el('div', { class: 'swatches' }); LIP_SHADES.forEach(([n, c]) => g.append(swCell('lips', n, c, v.shade === n, () => { v.shade = n; rerender(); }, false, lipSwatch(c)))); P.append(el('p', { class: 'label' }, 'Color'), g);
     P.append(slider('Intensity', v.i, 10, 100, x => { v.i = x; draw(); }));
-    P.append(note(`${LIP_FINISH[v.finish].name} – ${v.shade}`, LIP_FINISH[v.finish].price));
+    const ll = el('div', { class: 'swatches' });
+    ll.append(el('div', { class: 'swl' + (!L.lipliner ? ' on' : '') }, swatchBtn('#2a1022', !L.lipliner, 'No lip liner', () => { delete L.lipliner; rerender(); }, true, '<svg viewBox="0 0 10 10"><rect width="10" height="10" fill="#2a1022"/><path d="M2 2l6 6" stroke="#c79bb6"/></svg>'), 'None'));
+    LIPLINER.forEach(([n, c]) => ll.append(swCell('lipliner', n, c, L.lipliner?.shade === n, () => { L.lipliner = { shade: n, over: L.lipliner?.over ?? 15 }; rerender(); }, true)));
+    P.append(el('p', { class: 'label' }, 'Lip Liner'), ll);
+    if (L.lipliner) P.append(slider('Overline', L.lipliner.over, 0, 100, x => { L.lipliner.over = x; draw(); }));
+    tool.sweep = sweeper(LIP_SHADES.map(x => x[0]), () => v.shade, n => v.shade = n);
   }
   if (id === 'blush') {
     const v = L.blush || (L.blush = DEF.blush());
     P.append(tabs(Object.keys(BLUSH), v.tone, n => { v.tone = n; v.shade = BLUSH[n][0][0]; rerender(); }));
-    const g = el('div', { class: 'swatches' }); BLUSH[v.tone].forEach(([n, c]) => g.append(el('div', { class: 'swl' + (v.shade === n ? ' on' : '') }, swatchBtn(c, v.shade === n, n, () => { v.shade = n; rerender(); }, false, powder(c)), n))); P.append(g);
+    const g = el('div', { class: 'swatches' }); BLUSH[v.tone].forEach(([n, c]) => g.append(swCell('blush', n, c, v.shade === n, () => { v.shade = n; rerender(); }, false, powder(c)))); P.append(g);
     P.append(slider('Intensity', v.i, 10, 100, x => { v.i = x; draw(); }));
     const o = el('div', { class: 'opt4' }); PLACEMENTS.forEach(n => o.append(el('button', { class: 'opt' + (v.place === n ? ' on' : ''), 'aria-pressed': v.place === n ? 'true' : 'false', onclick: () => { v.place = n; rerender(); }, html: placeIcon(n) + n })));
-    P.append(el('p', { class: 'label' }, 'Placement'), o, note(`Blush On – ${v.shade}`, 14.99));
+    P.append(el('p', { class: 'label' }, 'Placement'), o);
+    const all = Object.entries(BLUSH).flatMap(([t, l]) => l.map(x => t + '|' + x[0]));
+    tool.sweep = sweeper(all, () => v.tone + '|' + v.shade, k => { [v.tone, v.shade] = k.split('|'); });
   }
   if (id === 'shadow') {
     const v = L.shadow || (L.shadow = DEF.shadow());
     P.append(tabs(Object.keys(SHADOW), v.style, n => { v.style = n; v.shade = SHADOW[n].shades[0][0]; rerender(); }));
-    const g = el('div', { class: 'swatches' }); SHADOW[v.style].shades.forEach(([n, c]) => g.append(el('div', { class: 'swl' + (v.shade === n ? ' on' : '') }, swatchBtn(c, v.shade === n, n, () => { v.shade = n; rerender(); }, false, powder(c)), n))); P.append(g);
+    const g = el('div', { class: 'swatches' }); SHADOW[v.style].shades.forEach(([n, c]) => g.append(swCell('shadow', n, c, v.shade === n, () => { v.shade = n; rerender(); }, false, powder(c)))); P.append(g);
     P.append(slider('Intensity', v.i, 10, 100, x => { v.i = x; draw(); }));
     const o = el('div', { class: 'opt4' }); Object.keys(SHADOW).forEach(n => o.append(el('button', { class: 'opt' + (v.style === n ? ' on' : ''), onclick: () => { v.style = n; v.shade = SHADOW[n].shades[0][0]; rerender(); }, html: eyeIcon(SHADOW[n].shades[0][1], n) + n })));
-    P.append(el('p', { class: 'label' }, 'Style Presets'), o, note(`Eyeshadow Palette – ${v.style}`, SHADOW[v.style].price));
+    P.append(el('p', { class: 'label' }, 'Style Presets'), o);
+    tool.sweep = sweeper(SHADOW[v.style].shades.map(x => x[0]), () => v.shade, n => v.shade = n);
   }
   if (id === 'liner' || id === 'lashes') {
     P.append(tabs(['Eyeliner', 'Lashes'], tool.tab, n => { tool.tab = n; if (n === 'Lashes' && !L.lashes) L.lashes = DEF.lashes(); if (n === 'Eyeliner' && !L.liner) L.liner = DEF.liner(); rerender(); }, true));
@@ -1215,36 +1508,74 @@ function renderPanel() {
       const v = L.liner || (L.liner = DEF.liner());
       const o = el('div', { class: 'opt4' }); LINER_STYLES.forEach(([n, w]) => o.append(el('button', { class: 'opt' + (v.style === n ? ' on' : ''), onclick: () => { v.style = n; rerender(); }, html: linerIcon(w) + (n === 'Cat Eye' ? 'Cat Eye (Extender)' : n) })));
       P.append(el('p', { class: 'label' }, 'Eyeliner Style'), o, slider('Thickness', v.t, 0, 100, x => { v.t = x; draw(); }));
-      const g = el('div', { class: 'swatches' }); LINER_COLORS.forEach(([n, c]) => g.append(el('div', { class: 'swl' + (v.color === n ? ' on' : '') }, swatchBtn(c, v.color === n, n, () => { v.color = n; rerender(); }, true), n)));
-      P.append(el('p', { class: 'label' }, 'Eyeliner Color'), g, note(`Eyeliner – ${v.color}`, 9.99));
+      const g = el('div', { class: 'swatches' }); LINER_COLORS.forEach(([n, c]) => g.append(swCell('liner', n, c, v.color === n, () => { v.color = n; rerender(); }, true)));
+      P.append(el('p', { class: 'label' }, 'Eyeliner Color'), g);
+      tool.sweep = sweeper(LINER_STYLES.map(x => x[0]), () => v.style, n => v.style = n);
     } else {
       const v = L.lashes || (L.lashes = DEF.lashes());
       const o = el('div', { class: 'opt4' }); LASHES.forEach(([n, , c]) => o.append(el('button', { class: 'opt' + (v.style === n ? ' on' : ''), onclick: () => { v.style = n; rerender(); }, html: lashIcon(c) + n })));
-      const l = LASHES.find(x => x[0] === v.style);
-      P.append(el('p', { class: 'label' }, 'Lashes Style (eyelash extensions)'), o, note(`Eyelash Extender – ${v.style}`, l[1]));
+      P.append(el('p', { class: 'label' }, 'Lashes Style (eyelash extensions)'), o);
+      tool.sweep = sweeper(LASHES.map(x => x[0]), () => v.style, n => v.style = n);
     }
+  }
+  if (id === 'brows') {
+    const v = L.brows || (L.brows = DEF.brows());
+    const g = el('div', { class: 'swatches' }); BROWS.forEach(([n, c]) => g.append(swCell('brows', n, c, v.shade === n, () => { v.shade = n; rerender(); }, true))); P.append(el('p', { class: 'label' }, 'Brow Color'), g);
+    const o = el('div', { class: 'opt4' }); BROW_STYLES.forEach(n => o.append(el('button', { class: 'opt' + (v.style === n ? ' on' : ''), onclick: () => { v.style = n; rerender(); }, html: browIcon(n) + n })));
+    P.append(el('p', { class: 'label' }, 'Shape'), o, slider('Intensity', v.i, 10, 100, x => { v.i = x; draw(); }), slider('Fullness', v.full, 0, 100, x => { v.full = x; draw(); }));
+    tool.sweep = sweeper(BROWS.map(x => x[0]), () => v.shade, n => v.shade = n);
+  }
+  if (id === 'contour') {
+    const v = L.contour || (L.contour = DEF.contour());
+    P.append(tabs(CONTOUR_STYLES, v.style, n => { v.style = n; rerender(); }, true));
+    const g = el('div', { class: 'swatches' }); CONTOUR.forEach(([n, c]) => g.append(swCell('contour', n, c, v.shade === n, () => { v.shade = n; rerender(); }, false, powder(c))));
+    const h = el('div', { class: 'swatches' }); HIGHLIGHT.forEach(([n, c]) => h.append(swCell('highlight', n, c, v.hl === n, () => { v.hl = n; rerender(); }, false, powder(c))));
+    P.append(el('p', { class: 'label' }, 'Contour Shade'), g, el('p', { class: 'label' }, 'Highlighter'), h, slider('Intensity', v.i, 10, 100, x => { v.i = x; draw(); }));
+    const fs = S.shape?.name;
+    P.append(el('button', { class: 'btn ghost small', onclick: () => { if (!fs) { openShape(); return; } v.forShape = v.forShape ? null : fs; rerender(); } }, fs ? (v.forShape ? `✓ Shaped for your ${fs} face` : `Shape it for my ${fs} face`) : 'Find my face shape for custom contour'));
+    tool.sweep = sweeper(CONTOUR_STYLES, () => v.style, n => v.style = n);
+  }
+  if (id === 'contacts') {
+    const v = L.contacts || (L.contacts = DEF.contacts());
+    const g = el('div', { class: 'swatches' }); CONTACTS.forEach(([n, c]) => g.append(swCell('contacts', n, c, v.shade === n, () => { v.shade = n; rerender(); }, true, `<svg viewBox="0 0 40 40"><rect width="40" height="40" fill="#f4f1ee"/><circle cx="20" cy="20" r="13" fill="${c}"/><circle cx="20" cy="20" r="5" fill="#111"/><circle cx="16" cy="15" r="2.5" fill="#fff" opacity=".8"/></svg>`)));
+    P.append(g, slider('Intensity', v.i, 20, 100, x => { v.i = x; draw(); }));
+    if (!S.mesh && !S.live) P.append(el('p', { class: 'tiny muted', style: 'margin:0' }, 'Iris position is estimated on this device, so lenses may sit slightly off.'));
+    P.append(el('p', { class: 'tiny muted', style: 'margin:0' }, 'Wear color contacts only with a prescription and advice from an eye-care professional.'));
+    tool.sweep = sweeper(CONTACTS.map(x => x[0]), () => v.shade, n => v.shade = n);
+  }
+  if (id === 'extras') {
+    const v = L.extras || (L.extras = DEF.extras());
+    P.append(slider('Freckles', v.freckles, 0, 100, x => { v.freckles = x; draw(); }), slider('Glitter', v.glitter, 0, 100, x => { v.glitter = x; draw(); }));
+    P.append(el('p', { class: 'tiny muted', style: 'margin:0' }, 'Set a slider to 0 to remove it. Glitter sits on your lids and cheekbones.'));
   }
   if (id === 'hair') {
     const v = L.hair || (L.hair = DEF.hair());
-    const g = el('div', { class: 'swatches' }); HAIR.slice(0, 5).forEach(([n, c]) => g.append(el('div', { class: 'swl' + (v.shade === n ? ' on' : '') }, swatchBtn(c, v.shade === n, n, () => { v.shade = n; rerender(); }, true, hairBall(c)), n)));
-    const g2 = el('div', { class: 'swatches' }); HAIR.slice(5).forEach(([n, c]) => g2.append(el('div', { class: 'swl' + (v.shade === n ? ' on' : '') }, swatchBtn(c, v.shade === n, n, () => { v.shade = n; rerender(); }, true, hairBall(c)), n)));
-    P.append(g, el('p', { class: 'label' }, 'More Hair Colors'), g2, slider('Intensity', v.i, 10, 100, x => { v.i = x; draw(); }), note(`Hair Color – ${v.shade}`, 19.99));
+    const g = el('div', { class: 'swatches' }); HAIR.slice(0, 5).forEach(([n, c]) => g.append(swCell('hair', n, c, v.shade === n, () => { v.shade = n; rerender(); }, true, hairBall(c))));
+    const g2 = el('div', { class: 'swatches' }); HAIR.slice(5).forEach(([n, c]) => g2.append(swCell('hair', n, c, v.shade === n, () => { v.shade = n; rerender(); }, true, hairBall(c))));
+    P.append(g, el('p', { class: 'label' }, 'More Hair Colors'), g2, slider('Intensity', v.i, 10, 100, x => { v.i = x; draw(); }));
     P.append(el('p', { class: 'tiny muted', style: 'margin:0' }, hairSeg ? 'Hair is detected automatically. Loose strands may tint less evenly.' : hairSegFailed ? 'Hair is found by color here, so backgrounds close to your hair color may tint too.' : 'Loading hair detection…'));
     if (!hairSeg && !hairSegFailed) loadHairSeg().then(() => { if (tool?.id === 'hair') renderPanel(); });
+    tool.sweep = sweeper(HAIR.map(x => x[0]), () => v.shade, n => v.shade = n);
   }
   if (id === 'earrings' || id === 'acc') {
     L.acc = L.acc || {};
     P.append(tabs(Object.keys(ACC), tool.tab, n => { tool.tab = n; rerender(); }));
-    const g = el('div', { class: 'swatches' }); ACC[tool.tab].forEach(([n, pr]) => { const on = L.acc[tool.tab] === n; g.append(el('div', { class: 'swl' + (on ? ' on' : '') }, swatchBtn('#fff', on, n, () => { L.acc[tool.tab] = on ? null : n; rerender(); }, false, `<div style="background:#2a1022;width:100%;height:100%;display:grid;place-items:center">${accIcon(tool.tab, n).replace('<svg ', '<svg style="width:80%;height:80%" ')}</div>`), n)); });
+    const fitsShape = S.shape ? (SHAPE_TIPS[S.shape.name][tool.tab === 'Glasses' ? 'glasses' : 'earrings'] || []) : [];
+    const g = el('div', { class: 'swatches' }); ACC[tool.tab].forEach(([n, pr]) => { const on = L.acc[tool.tab] === n, fit = (tool.tab === 'Earrings' || tool.tab === 'Glasses') && fitsShape.includes(n); g.append(el('div', { class: 'swl' + (fit ? ' suits' : '') + (on ? ' on' : '') }, swatchBtn('#fff', on, n, () => { L.acc[tool.tab] = on ? null : n; rerender(); }, false, `<div style="background:#2a1022;width:100%;height:100%;display:grid;place-items:center">${accIcon(tool.tab, n).replace('<svg ', '<svg style="width:80%;height:80%" ')}</div>`), n)); });
     P.append(g);
-    const cur = L.acc[tool.tab]; if (cur) P.append(note(`${tool.tab} – ${cur}`, ACC[tool.tab].find(x => x[0] === cur)[1]));
     if (tool.tab === 'Earrings') P.append(el('p', { class: 'tiny muted', style: 'margin:0' }, 'Tip: drag an earring on the photo to fit it to your earlobe. Tap a selected item again to remove it.'));
+    const items = ACC[tool.tab].map(x => x[0]); tool.sweep = sweeper(items, () => L.acc[tool.tab] || items[items.length - 1], n => L.acc[tool.tab] = n);
   }
   if (id === 'looks') {
     P.append(el('p', { class: 'sub', style: 'text-align:left' }, 'Pick a complete look, then fine-tune any part of it.'));
-    const g = el('div', { class: 'looks4' }); Object.keys(LOOKS).forEach(n => g.append(el('button', { class: 'lookchip' + (S.lookName === n ? ' on' : ''), onclick: () => { applyLook(n); rerender(); } }, el('i', { style: `background:${LOOK_SWATCH[n]}` }), n)));
-    P.append(g, el('button', { class: 'btn ghost small', onclick: () => { S.look = {}; S.lookName = null; rerender(); } }, 'Start from a clean face'));
+    for (const [grp, names] of Object.entries(LOOK_GROUPS)) {
+      const g = el('div', { class: 'looks4' }); names.forEach(n => g.append(el('button', { class: 'lookchip' + (S.lookName === n ? ' on' : ''), title: LOOK_INFO[n], onclick: () => { applyLook(n); rerender(); } }, el('i', { style: `background:${LOOK_SWATCH[n]}` }), n)));
+      P.append(el('p', { class: 'label' }, grp), g);
+    }
+    if (S.lookName && LOOK_INFO[S.lookName]) P.append(el('p', { class: 'tiny muted', style: 'margin:0' }, `${S.lookName}: ${LOOK_INFO[S.lookName]}`));
+    P.append(el('button', { class: 'btn ghost small', onclick: () => { S.look = {}; S.lookName = null; rerender(); } }, 'Start from a clean face'));
     P.append(el('button', { class: 'btn ghost small', onclick: () => { runAI(); } }, '✨ Recommend a look for my face'));
+    const names = Object.keys(LOOKS); tool.sweep = sweeper(names, () => S.lookName || names[names.length - 1], n => applyLook(n));
   }
   if (id === 'adjust') {
     P.append(slider('Makeup strength', S.adj.strength, 40, 130, x => { S.adj.strength = x; draw(); }));
@@ -1252,7 +1583,18 @@ function renderPanel() {
     P.append(slider('Brightness', S.adj.bright, -20, 20, x => { S.adj.bright = x; draw(); }, ''));
     P.append(el('button', { class: 'btn ghost small', onclick: () => { S.earOff = { L: { x: 0, y: 0 }, R: { x: 0, y: 0 } }; draw(); toast('Earrings reset to auto fit'); } }, 'Reset earring position'));
   }
+  const keys = { lips: ['lips', 'lipliner'], blush: ['blush'], shadow: ['shadow'], liner: [tool.tab === 'Lashes' ? 'lashes' : 'liner'], lashes: [tool.tab === 'Lashes' ? 'lashes' : 'liner'], hair: ['hair'], brows: ['brows'], contour: ['contour'], contacts: ['contacts'], extras: ['extras'] }[id];
+  const prods = keys ? productsOf(Object.fromEntries(keys.filter(k => L[k]).map(k => [k, L[k]]))) : (id === 'earrings' || id === 'acc') && L.acc?.[tool.tab] ? productsOf({ acc: { [tool.tab]: L.acc[tool.tab] } }) : [];
+  prods.forEach(pr => P.append(noteP(pr)));
+  const ch = ['lips', 'blush', 'shadow', 'hair', 'brows', 'contour', 'contacts', 'liner'].includes(id) && colorsHint(); if (ch) P.append(ch);
+  if (tool.sweep) P.append(el('p', { class: 'tiny muted', style: 'margin:0;text-align:center' }, '↔ Swipe across the photo to try the next shade'));
 }
+function noteP(pr) {
+  const own = !!S.kit[pr.id];
+  return el('div', { class: 'prodnote' }, el('span', {}, 'Product: ', el('b', {}, pr.name), ' · ', el('b', {}, money(pr.price))),
+    el('button', { class: 'bagbtn' + (own ? ' on' : ''), 'aria-pressed': own ? 'true' : 'false', title: 'Mark products you already own', onclick: e => { toggleKit(pr); e.currentTarget.replaceWith(noteP(pr).lastChild); } }, own ? '✓ In my bag' : '+ I own this'));
+}
+const browIcon = n => `<svg viewBox="0 0 40 40"><rect width="40" height="40" rx="8" fill="#f3c9b4"/><path d="${{ Natural: 'M6 22q12-9 28-3', 'Soft Arch': 'M6 23q10-14 28-3', Straight: 'M6 20q12-3 28 0', Bold: 'M6 22q12-10 28-3' }[n]}" stroke="#4a3022" stroke-width="${n === 'Bold' ? 6 : 4}" fill="none" stroke-linecap="round"/></svg>`;
 function applyLook(n) { S.look = clone(LOOKS[n]); S.lookName = n; draw(); }
 const placeIcon = n => { const dots = { Cheeks: '<ellipse cx="12" cy="24" rx="5" ry="4"/><ellipse cx="28" cy="24" rx="5" ry="4"/>', Apple: '<circle cx="13" cy="23" r="3.5"/><circle cx="27" cy="23" r="3.5"/>', Lifted: '<ellipse cx="11" cy="20" rx="6" ry="2.6" transform="rotate(-30 11 20)"/><ellipse cx="29" cy="20" rx="6" ry="2.6" transform="rotate(30 29 20)"/>', 'Sun Kissed': '<ellipse cx="12" cy="21" rx="5" ry="3"/><ellipse cx="28" cy="21" rx="5" ry="3"/><ellipse cx="20" cy="20" rx="3" ry="1.6"/>' }[n]; return `<svg viewBox="0 0 40 40"><path d="M10 8q10-8 20 0 4 8 2 18-4 10-12 10T8 26Q6 16 10 8z" fill="#f3c9b4"/><g fill="#ff3d8b" opacity=".75">${dots}</g><path d="M15 16h3M22 16h3" stroke="#3a1a1a"/></svg>`; };
 const eyeIcon = (c, n) => `<svg viewBox="0 0 40 40"><rect width="40" height="40" rx="8" fill="#f3c9b4"/><path d="M6 22q14-${n === 'Natural' ? 8 : n === 'Soft' ? 11 : 14} 28 0" fill="${c}" opacity=".85"/><path d="M8 23q12-8 24 0q-12 7-24 0z" fill="#fff"/><circle cx="20" cy="23" r="3.6" fill="#5a3a2a"/></svg>`;
@@ -1276,9 +1618,16 @@ async function runAI() {
       rec = validateRec(ans);
     }
   } catch (e) { rec = null; }
-  if (!rec) rec = heuristicRec();
-  S.look = { ...S.look, lips: rec.lips, blush: rec.blush, shadow: rec.shadow, liner: rec.liner, lashes: rec.lashes, acc: { ...(S.look.acc || {}), Earrings: rec.earrings } };
-  commit();
+  if (!rec) {
+    try {
+      const C = await ensureColors(), lk = bestLook();
+      S.look = { ...S.look, ...lk, acc: { ...(S.look.acc || {}), ...(lk.acc || {}) } }; commit();
+      rec = { title: `Your ${C.season} look`, reason: `Your skin reads ${C.depth.toLowerCase()} with a ${C.undertone.toLowerCase()} undertone, so we picked shades from your ${C.season} palette. Open My Colors to see why.` };
+    } catch (e) { rec = heuristicRec(); S.look = { ...S.look, lips: rec.lips, blush: rec.blush, shadow: rec.shadow, liner: rec.liner, lashes: rec.lashes, acc: { ...(S.look.acc || {}), Earrings: rec.earrings } }; commit(); }
+  } else {
+    S.look = { ...S.look, lips: rec.lips, blush: rec.blush, shadow: rec.shadow, liner: rec.liner, lashes: rec.lashes, acc: { ...(S.look.acc || {}), Earrings: rec.earrings } };
+    commit();
+  }
   box.innerHTML = ''; box.append(el('h3', {}, '✨ ' + rec.title), el('p', { class: 'muted', style: 'margin:0 0 10px;font-size:14px;line-height:1.45' }, rec.reason), el('button', { class: 'btn ghost small', onclick: () => box.hidden = true }, 'Got it'));
 }
 function validateRec(a) {
@@ -1323,7 +1672,7 @@ onShow.final = () => {
   const b = $('#f-before'); const sc = Math.min(1, 400 / S.W); b.width = Math.round(S.W * sc); b.height = Math.round(S.H * sc); b.getContext('2d').drawImage(S.before || S.src, 0, 0, b.width, b.height);
   const items = productsOf(S.look);
   $('#f-summary').textContent = items.length ? items.map(p => p.name).join(' · ') : 'No makeup applied yet. Go back to the studio to add some.';
-  $('#f-buy').disabled = !items.length;
+  $('#f-buy').disabled = !items.length; renderLightChips();
   if (S.live) { toast('Tip: tap the capture button to freeze a photo you can download'); }
 };
 $('#f-compare').onclick = () => { S.compare = !S.compare; S.splitX = .5; $('#f-compare').style.borderColor = S.compare ? 'var(--pink)' : ''; draw(); if (S.compare) toast('Drag across the photo to compare'); };
@@ -1359,8 +1708,8 @@ $('#f-save').onclick = () => {
 let pick = {};
 onShow.products = () => {
   const items = productsOf(S.look), list = $('#p-list'); list.innerHTML = ''; pick = {};
-  items.forEach(p => { pick[p.id] = true; list.append(el('label', { class: 'pitem' }, el('span', { class: 'pthumb', html: thumbSVG(p) }), el('span', { class: 'grow' }, el('div', { class: 'nm' }, p.name), el('div', { class: 'pr' }, money(p.price))), el('input', { type: 'checkbox', class: 'chk', checked: true, 'aria-label': 'Select ' + p.name, onchange: e => { pick[p.id] = e.target.checked; updPick(items); } }))); });
-  $('#p-all').checked = true; $('#p-all').onchange = e => { list.querySelectorAll('.chk').forEach(c => c.checked = e.target.checked); items.forEach(p => pick[p.id] = e.target.checked); updPick(items); };
+  items.forEach(p => { const own = !!S.kit[p.id]; pick[p.id] = !own; list.append(el('label', { class: 'pitem' }, el('span', { class: 'pthumb', html: thumbSVG(p) }), el('span', { class: 'grow' }, el('div', { class: 'nm' }, p.name), el('div', { class: 'pr' }, money(p.price), ' ', own ? el('span', { class: 'pill' }, 'In your bag') : null)), el('input', { type: 'checkbox', class: 'chk', checked: !own, 'aria-label': 'Select ' + p.name, onchange: e => { pick[p.id] = e.target.checked; updPick(items); } }))); });
+  $('#p-all').onchange = e => { list.querySelectorAll('.chk').forEach(c => c.checked = e.target.checked); items.forEach(p => pick[p.id] = e.target.checked); updPick(items); };
   updPick(items);
 };
 function updPick(items) { const sel = items.filter(p => pick[p.id]); $('#p-total').textContent = `Total: ${money(sel.reduce((s, p) => s + p.price, 0))}`; $('#p-add').textContent = sel.length === items.length ? `Add All to Cart (${sel.length} items)` : `Add to Cart (${sel.length} items)`; $('#p-add').disabled = !sel.length; $('#p-all').checked = sel.length === items.length; $('#p-add').onclick = () => { sel.forEach(p => { const c = S.cart.find(x => x.id === p.id); if (c) c.qty++; else S.cart.push({ ...p, qty: 1 }); }); saveCart(); show('cart'); }; }
@@ -1410,7 +1759,620 @@ $('#d-continue').onclick = () => { S.stack = ['welcome', S.src ? 'studio' : 'met
 /* ---------- method screen ---------- */
 $('#m-live').onclick = () => startLive();
 $('#m-ai').onclick = () => { if (S.src && !S.live && S.pts) { show('studio'); runAI(); } else { S.aiAfter = true; show('upload'); } };
-(() => { const g = $('#m-looks'); Object.keys(LOOKS).forEach(n => g.append(el('button', { class: 'lookchip', onclick: () => { S.pendingLook = n; S.lookName = n; S.look = clone(LOOKS[n]); resetHistory(); show(S.src ? 'studio' : 'upload'); if (!S.src) toast(`${n} look selected. Add your photo to see it.`); } }, el('i', { style: `background:${LOOK_SWATCH[n]}` }), n))); })();
+(() => { const g = $('#m-looks'); LOOK_GROUPS.Styles.forEach(n => g.append(el('button', { class: 'lookchip', onclick: () => { S.pendingLook = n; S.lookName = n; S.look = clone(LOOKS[n]); resetHistory(); show(S.src ? 'studio' : 'upload'); if (!S.src) toast(`${n} look selected. Add your photo to see it.`); } }, el('i', { style: `background:${LOOK_SWATCH[n]}` }), n))); })();
+
+/* ======================================================================
+   Value features: My Colors, face shape, compare looks, tutorials,
+   video clips, share links, outfit match, makeup bag, lighting preview
+   ====================================================================== */
+S.kit = store.get('kit', {}); S.slots = store.get('slots', []); S.light = 'Natural'; S.cmpSel = 0;
+function needStill() {
+  if (S.live) { toast('Tap the round capture button on the camera view first, then try again'); return false; }
+  if (!S.pts) { toast('Add a photo first'); show('upload'); return false; }
+  return true;
+}
+document.addEventListener('click', e => {
+  const a = e.target.closest('[data-act]'); if (!a) return;
+  ({ colors: openColors, shape: openShape, outfit: openOutfit, compare: openCompare, tutorial: openTutorial })[a.dataset.act]?.();
+});
+onShow.tool = () => { if (tool && toolBefore) renderPanel(); };
+
+/* ---------- color science ---------- */
+const srgbLin = v => { v /= 255; return v <= .04045 ? v / 12.92 : Math.pow((v + .055) / 1.055, 2.4); };
+function rgbLab([r, g, b]) {
+  const R = srgbLin(r), G2 = srgbLin(g), B = srgbLin(b), f = t => t > .008856 ? Math.cbrt(t) : 7.787 * t + 16 / 116;
+  const X = f((R * .4124 + G2 * .3576 + B * .1805) / .95047), Y = f(R * .2126 + G2 * .7152 + B * .0722), Z = f((R * .0193 + G2 * .1192 + B * .9505) / 1.08883);
+  return [116 * Y - 16, 500 * (X - Y), 200 * (Y - Z)];
+}
+const hexLab = h => rgbLab(hexRgb(h));
+const toHex = rgb => '#' + rgb.map(v => Math.max(0, Math.min(255, Math.round(v))).toString(16).padStart(2, '0')).join('');
+const lumOf = p => p[0] * .3 + p[1] * .59 + p[2] * .11;
+function rgbHsl([r, g, b]) { r /= 255; g /= 255; b /= 255; const mx = Math.max(r, g, b), mn = Math.min(r, g, b), l = (mx + mn) / 2; if (mx === mn) return [0, 0, l]; const d = mx - mn, s = l > .5 ? d / (2 - mx - mn) : d / (mx + mn); let h = mx === r ? (g - b) / d + (g < b ? 6 : 0) : mx === g ? (b - r) / d + 2 : (r - g) / d + 4; return [h * 60, s, l]; }
+function inPoly(p, poly) { let c = false; for (let i = 0, j = poly.length - 1; i < poly.length; j = i++) { const a = poly[i], b = poly[j]; if ((a.y > p.y) !== (b.y > p.y) && p.x < (b.x - a.x) * (p.y - a.y) / (b.y - a.y) + a.x) c = !c; } return c; }
+function robustMean(arr, lo = .2, hi = .85) {
+  if (!arr.length) return null;
+  const s2 = arr.slice().sort((a, b) => lumOf(a) - lumOf(b)), a0 = Math.floor(s2.length * lo), a1 = Math.max(a0 + 1, Math.ceil(s2.length * hi)), m = s2.slice(a0, a1);
+  return [0, 1, 2].map(i => m.reduce((t, q) => t + q[i], 0) / m.length);
+}
+function photoPixels() {
+  const c = document.createElement('canvas'); c.width = S.W; c.height = S.H; const x = c.getContext('2d', { willReadFrequently: true }); x.drawImage(S.src, 0, 0, S.W, S.H);
+  const d = x.getImageData(0, 0, S.W, S.H).data;
+  return (X, Y) => { X = Math.round(X); Y = Math.round(Y); if (X < 0 || Y < 0 || X >= S.W || Y >= S.H) return null; const o = (Y * S.W + X) * 4; return [d[o], d[o + 1], d[o + 2]]; };
+}
+const SEASONS = {
+  Spring: { desc: 'Warm and light: you glow in clear, warm colors like peach, coral, warm pink and golden tones.', palette: ['#f6a57f', '#f47c68', '#ffd27a', '#e8604f', '#f0b6a0', '#9cd08e', '#5fc1c6', '#c9a04c'], metal: 'Gold' },
+  Summer: { desc: 'Cool and soft: muted roses, mauves, soft berries and dusty blues flatter you most.', palette: ['#d98599', '#b495c0', '#9fb4d8', '#a4627a', '#e6a0a8', '#8fa9a0', '#c98a8f', '#7d7ea8'], metal: 'Silver' },
+  Autumn: { desc: 'Warm and rich: earthy bronzes, brick reds, terracotta, olive and gold suit you.', palette: ['#a0663f', '#b4512a', '#c9a04c', '#6b3424', '#8a6a30', '#d18f84', '#556b2f', '#7b5643'], metal: 'Gold' },
+  Winter: { desc: 'Cool and high-contrast: true reds, deep berries and jewel tones make you shine.', palette: ['#c3112c', '#951c48', '#5c1938', '#2a3350', '#2b5a48', '#e0307a', '#111014', '#b8b5bd'], metal: 'Silver' }
+};
+function analyzeColors() {
+  const P = S.pts, G = geo(P), fw = G.faceW, px = photoPixels();
+  const patch = (ctr, r) => { const out = [], st = Math.max(1, r / 7); for (let dy = -r; dy <= r; dy += st) for (let dx = -r; dx <= r; dx += st) if (dx * dx + dy * dy <= r * r) { const q = px(ctr.x + dx, ctr.y + dy); if (q) out.push(q); } return out; };
+  const [cl, cr] = cheekCenters(P);
+  const skinRaw = robustMean([V.add(G.midBrow, V.mul(G.up, G.faceH * .16)), V.add(cl, V.mul(G.up, fw * .03)), V.add(cr, V.mul(G.up, fw * .03)), V.add(P[8], V.mul(G.up, G.faceH * .1)), V.lerp(P[27], P[28], .5)].flatMap(p => patch(p, fw * .03)));
+  /* white balance from the whites of the eyes */
+  let gains = [1, 1, 1], wb = 'none';
+  const irs = irises(P, G), sclera = [], irisPx = [];
+  for (const ir of irs) {
+    const xs = ir.ring.map(p => p.x), ys = ir.ring.map(p => p.y), st = Math.max(1, (Math.max(...xs) - Math.min(...xs)) / 40);
+    for (let y = Math.min(...ys); y <= Math.max(...ys); y += st) for (let x = Math.min(...xs); x <= Math.max(...xs); x += st) {
+      const p = { x, y }; if (!inPoly(p, ir.ring)) continue; const d = V.dist(p, ir.c), q = px(x, y); if (!q) continue;
+      if (d > ir.r * 1.2) sclera.push(q); else if (d > ir.r * .42 && d < ir.r * .85 && lumOf(q) < 200) irisPx.push(q);
+    }
+  }
+  if (sclera.length > 15) {
+    const top = sclera.sort((a, b) => lumOf(b) - lumOf(a)).slice(0, Math.max(5, Math.round(sclera.length * .35)));
+    const m = [0, 1, 2].map(i => top.reduce((t, q) => t + q[i], 0) / top.length);
+    if (lumOf(m) > 85 && Math.max(...m) - Math.min(...m) < 70) {
+      const avg = (m[0] + m[1] + m[2]) / 3; gains = m.map(v => Math.min(1.25, Math.max(.8, 1 + (avg / v - 1) * .7)));
+      wb = Math.max(...gains.map(g => Math.abs(g - 1))) > .04 ? 'corrected' : 'neutral';
+    }
+  }
+  const corr = p => p && p.map((v, i) => Math.min(255, v * gains[i]));
+  const skin = corr(skinRaw), [L, a, b] = rgbLab(skin), hue = Math.atan2(b, a) * 180 / Math.PI;
+  const warm = Math.max(-1, Math.min(1, (hue - 57) / 9));
+  const depth = L > 72 ? 'Fair' : L > 64 ? 'Light' : L > 57 ? 'Light-medium' : L > 49 ? 'Medium' : L > 41 ? 'Tan' : 'Deep';
+  const undertone = warm > .25 ? 'Warm' : warm < -.25 ? 'Cool' : 'Neutral';
+  /* eyes */
+  let eye = null;
+  const eyeRgb = corr(robustMean(irisPx, .1, .8));
+  if (eyeRgb && irisPx.length > 10) {
+    const [eL, ea, eb] = rgbLab(eyeRgb), eC = Math.hypot(ea, eb), eh = Math.atan2(eb, ea) * 180 / Math.PI;
+    const name = eL < 28 ? 'Dark brown' : eC < 7 ? (eL > 45 ? 'Gray' : 'Dark brown') : (eb < 0 || eh > 160 || eh < -60) ? 'Blue' : ea < -2 ? 'Green' : (eL > 42 && eh > 68) ? 'Hazel' : 'Brown';
+    eye = { name, hex: toHex(eyeRgb) };
+  }
+  /* hair */
+  let hairRgb = null;
+  const hm = hairSeg ? hairMask(S.src, S.W, S.H, P, G) : null;
+  if (hm?.seg) { const d = hm.m.getContext('2d').getImageData(0, 0, hm.w, hm.h).data, arr = []; for (let i = 0; i < d.length; i += 4 * 3) if (d[i + 3] > 200) arr.push([d[i], d[i + 1], d[i + 2]]); hairRgb = robustMean(arr, .15, .8); }
+  if (!hairRgb) { const cand = []; for (const t of [.65, .8, .95]) for (const l of [-.25, 0, .25]) cand.push(...patch(V.add(V.add(G.midBrow, V.mul(G.up, G.faceH * t)), V.mul(G.right, fw * l)), fw * .02)); const far = cand.filter(q => Math.hypot(q[0] - skinRaw[0], q[1] - skinRaw[1], q[2] - skinRaw[2]) > 45); hairRgb = robustMean(far.length > 10 ? far : cand, .1, .7); }
+  hairRgb = corr(hairRgb);
+  const [hL, ha, hb] = rgbLab(hairRgb), hC = Math.hypot(ha, hb), hh = Math.atan2(hb, ha) * 180 / Math.PI;
+  const hairName = hL < 18 ? 'Black' : (hC < 10 && hL > 55) ? 'Gray / silver' : (ha > 12 && hh < 55 && hL > 22) ? 'Red / auburn' : (hL > 52 && hb > 12) ? 'Blonde' : hL < 28 ? 'Dark brown' : hL < 40 ? 'Brown' : 'Light brown';
+  const contrastN = Math.abs(L - hL), contrast = contrastN > 45 ? 'High' : contrastN > 25 ? 'Medium' : 'Low';
+  let season;
+  if (warm > .2) season = L >= 60 ? 'Spring' : 'Autumn';
+  else if (warm < -.2) season = (L < 55 || contrastN > 45) ? 'Winter' : 'Summer';
+  else season = L >= 60 ? (warm >= 0 ? 'Spring' : 'Summer') : (warm >= 0 ? 'Autumn' : 'Winter');
+  const confidence = wb === 'none' || fw < 160 || L > 85 || L < 25 ? 'low' : 'good';
+  return { skin: toHex(skin), L, warm, hue, depth, undertone, eye, hair: { name: hairName, hex: toHex(hairRgb) }, hairL: hL, contrast, season, wb, confidence };
+}
+/* how well a shade suits the user's coloring (0..1) */
+const CONTACT_WARMTH = { Honey: 1, Hazel: .6, Green: .2, Gray: -.6, Blue: -.5, Violet: -.8 };
+function shadeScore(cat, name, hex) {
+  const C = S.colors; if (!C) return 0;
+  const [L, a, b] = hexLab(hex), ch = Math.hypot(a, b), h = Math.atan2(b, a) * 180 / Math.PI;
+  let warmth = ch < 12 ? 0 : Math.max(-1, Math.min(1, (h - 32) / 22));
+  if (cat === 'hair' || cat === 'brows' || cat === 'contour') warmth = ch < 10 ? -.3 : Math.max(-1, Math.min(1, (h - 55) / 15));
+  if (cat === 'highlight') warmth = Math.max(-1, Math.min(1, (h - 60) / 20));
+  if (cat === 'contacts') warmth = CONTACT_WARMTH[name] ?? 0;
+  const tw = 1 - Math.abs(warmth - C.warm) / 2, dL = C.L - L;
+  let td = .8;
+  if (cat === 'lips' || cat === 'lipliner') td = 1 - Math.min(1, Math.abs(dL - (C.L > 60 ? 24 : 16)) / 35);
+  if (cat === 'blush') td = 1 - Math.min(1, Math.abs(dL - 6) / 30);
+  if (cat === 'brows') td = 1 - Math.min(1, Math.abs(L - (C.hairL + 8)) / 30);
+  if (cat === 'contour') td = 1 - Math.min(1, Math.abs(dL - 16) / 20);
+  if (cat === 'hair') td = 1 - Math.min(1, Math.abs(L - C.hairL) / 60) * .5;
+  if (cat === 'highlight') td = 1 - Math.min(1, Math.abs((L - C.L) - 18) / 30);
+  return tw * .65 + td * .35;
+}
+const SUIT_LISTS = { lips: LIP_SHADES, blush: Object.values(BLUSH).flat(), shadow: Object.values(SHADOW).flatMap(v => v.shades), hair: HAIR, brows: BROWS, contour: CONTOUR, highlight: HIGHLIGHT, lipliner: LIPLINER, contacts: CONTACTS, liner: LINER_COLORS };
+let suitCache = null;
+function suitInfo(cat) {
+  if (!S.colors || !SUIT_LISTS[cat]) return null;
+  if (!suitCache || suitCache.c !== S.colors) suitCache = { c: S.colors, m: {} };
+  if (!suitCache.m[cat]) {
+    const sc = SUIT_LISTS[cat].map(([n, h]) => [n, shadeScore(cat, n, h)]).sort((x, y) => y[1] - x[1]);
+    const k = Math.max(1, Math.round(sc.length * .35));
+    suitCache.m[cat] = { set: new Set(sc.slice(0, k).filter(x => x[1] > .5).map(x => x[0])), ranked: sc.map(x => x[0]) };
+  }
+  return suitCache.m[cat];
+}
+function suits(cat, name) { return !!suitInfo(cat)?.set.has(name); }
+function bestOf(cat, n = 0) { return suitInfo(cat)?.ranked[n] || null; }
+const toneOf = shade => (Object.entries(BLUSH).find(([, l]) => l.some(x => x[0] === shade)) || ['Natural'])[0];
+const styleOf = shade => (Object.entries(SHADOW).find(([, v]) => v.shades.some(x => x[0] === shade)) || ['Natural'])[0];
+function bestLook() {
+  const bl = bestOf('blush'), sh = bestOf('shadow');
+  return sanitizeLook({
+    lips: { finish: 'Satin', shade: bestOf('lips'), i: 75 }, blush: { tone: toneOf(bl), shade: bl, place: 'Lifted', i: 55 }, shadow: { style: styleOf(sh), shade: sh, i: 65 },
+    brows: { shade: bestOf('brows'), style: 'Natural', i: 55, full: 25 }, liner: { style: 'Classic', color: bestOf('liner'), t: 50 }, lashes: { style: 'Natural' },
+    contour: { style: 'Soft Sculpt', shade: bestOf('contour'), hl: bestOf('highlight'), i: 50 }, acc: { Earrings: SEASONS[S.colors.season].metal === 'Gold' ? 'Gold Hoop' : 'Pearl Drop' }
+  });
+}
+async function ensureColors() {
+  if (S.colors && S.colorsSrc === S.src) return S.colors;
+  await Promise.race([loadHairSeg(), new Promise(r => setTimeout(r, 8000))]).catch(() => {});
+  S.colors = analyzeColors(); S.colorsSrc = S.src; return S.colors;
+}
+
+/* ---------- sanitize any look that comes from a link or storage ---------- */
+function sanitizeLook(l) {
+  const o = {}; if (!l || typeof l !== 'object') return o;
+  const names = a => a.map(x => x[0]), has = (v, list) => typeof v === 'string' && list.includes(v), num = (v, lo, hi, d) => Number.isFinite(+v) ? Math.min(hi, Math.max(lo, +v)) : d;
+  if (l.lips && has(l.lips.finish, Object.keys(LIP_FINISH)) && has(l.lips.shade, names(LIP_SHADES))) o.lips = { finish: l.lips.finish, shade: l.lips.shade, i: num(l.lips.i, 10, 100, 80) };
+  if (l.lipliner && has(l.lipliner.shade, names(LIPLINER))) o.lipliner = { shade: l.lipliner.shade, over: num(l.lipliner.over, 0, 100, 15) };
+  if (l.blush && has(l.blush.tone, Object.keys(BLUSH)) && has(l.blush.shade, names(BLUSH[l.blush.tone]))) o.blush = { tone: l.blush.tone, shade: l.blush.shade, place: has(l.blush.place, PLACEMENTS) ? l.blush.place : 'Cheeks', i: num(l.blush.i, 10, 100, 65) };
+  if (l.shadow && has(l.shadow.style, Object.keys(SHADOW)) && has(l.shadow.shade, names(SHADOW[l.shadow.style].shades))) o.shadow = { style: l.shadow.style, shade: l.shadow.shade, i: num(l.shadow.i, 10, 100, 70) };
+  if (l.liner && has(l.liner.style, names(LINER_STYLES)) && has(l.liner.color, names(LINER_COLORS))) o.liner = { style: l.liner.style, color: l.liner.color, t: num(l.liner.t, 0, 100, 55) };
+  if (l.lashes && has(l.lashes.style, names(LASHES))) o.lashes = { style: l.lashes.style };
+  if (l.hair && has(l.hair.shade, names(HAIR))) o.hair = { shade: l.hair.shade, i: num(l.hair.i, 10, 100, 85) };
+  if (l.brows && has(l.brows.shade, names(BROWS))) o.brows = { shade: l.brows.shade, style: has(l.brows.style, BROW_STYLES) ? l.brows.style : 'Natural', i: num(l.brows.i, 10, 100, 60), full: num(l.brows.full, 0, 100, 30) };
+  if (l.contour && has(l.contour.shade, names(CONTOUR)) && has(l.contour.hl, names(HIGHLIGHT))) o.contour = { shade: l.contour.shade, hl: l.contour.hl, style: has(l.contour.style, CONTOUR_STYLES) ? l.contour.style : 'Soft Sculpt', i: num(l.contour.i, 10, 100, 60), forShape: has(l.contour.forShape, Object.keys(SHAPE_TIPS)) ? l.contour.forShape : null };
+  if (l.contacts && has(l.contacts.shade, names(CONTACTS))) o.contacts = { shade: l.contacts.shade, i: num(l.contacts.i, 20, 100, 80) };
+  if (l.extras && (+l.extras.freckles || +l.extras.glitter)) o.extras = { freckles: num(l.extras.freckles, 0, 100, 0), glitter: num(l.extras.glitter, 0, 100, 0) };
+  if (l.acc && typeof l.acc === 'object') { const acc = {}; for (const cat of Object.keys(ACC)) if (has(l.acc[cat], names(ACC[cat]))) acc[cat] = l.acc[cat]; if (Object.keys(acc).length) o.acc = acc; }
+  return o;
+}
+
+/* ---------- My Colors screen ---------- */
+async function openColors() {
+  if (!needStill()) return;
+  show('colors');
+  const body = $('#co-body'); body.innerHTML = '';
+  body.append(el('div', { class: 'status busy' }, el('span', { class: 'dot' }), el('span', {}, 'Reading your skin tone, undertone, eyes and hair…')));
+  try { await ensureColors(); } catch (e) { console.warn(e); body.innerHTML = ''; body.append(el('div', { class: 'status bad' }, el('span', { class: 'dot' }), el('span', {}, 'Your colors could not be read from this photo. Try a clear, front-facing photo in daylight.'))); return; }
+  if (curScreen() === 'colors') renderColors();
+}
+function renderColors() {
+  const C = S.colors, body = $('#co-body'), Sea = SEASONS[C.season]; body.innerHTML = '';
+  const swatch = hex => el('span', { class: 'sw0', style: `background:${hex}` });
+  body.append(el('div', { class: 'card' }, el('h3', {}, 'Your coloring'), el('div', { class: 'kv2' },
+    swatch(C.skin), el('div', {}, el('b', {}, `${C.depth} skin · ${C.undertone} undertone`), el('div', { class: 'tiny muted' }, C.undertone === 'Warm' ? 'Golden, peachy or yellow tones' : C.undertone === 'Cool' ? 'Pink, rosy or blue tones' : 'A balance of warm and cool tones')),
+    C.eye ? swatch(C.eye.hex) : el('span'), el('div', {}, el('b', {}, C.eye ? `${C.eye.name} eyes` : 'Eye color not measured')),
+    swatch(C.hair.hex), el('div', {}, el('b', {}, `${C.hair.name} hair`), el('div', { class: 'tiny muted' }, `${C.contrast} contrast between your hair and skin`)))));
+  const pal = el('div', { class: 'pal' }); Sea.palette.forEach(h => pal.append(el('i', { style: `background:${h}`, title: h })));
+  body.append(el('div', { class: 'card' }, el('h3', {}, `Your season: ${C.season}`), el('p', { class: 'muted', style: 'margin:0 0 10px;font-size:14px;line-height:1.45' }, Sea.desc), pal,
+    el('p', { class: 'tiny muted', style: 'margin:10px 0 0' }, `Best jewelry metal: ${Sea.metal}${Sea.metal === 'Gold' ? ' and warm pearls' : ' and white pearls'}.`)));
+  const best = el('div', { class: 'card', style: 'display:grid;gap:10px' }, el('h3', {}, 'Your best shades'));
+  const rows = [['Lipstick', 'lips', LIP_SHADES, (n) => { S.look.lips = { ...(S.look.lips || DEF.lips()), shade: n }; }], ['Blush', 'blush', SUIT_LISTS.blush, n => { S.look.blush = { ...(S.look.blush || DEF.blush()), tone: toneOf(n), shade: n }; }], ['Eyeshadow', 'shadow', SUIT_LISTS.shadow, n => { S.look.shadow = { ...(S.look.shadow || DEF.shadow()), style: styleOf(n), shade: n }; }], ['Brows', 'brows', BROWS, n => { S.look.brows = { ...(S.look.brows || DEF.brows()), shade: n }; }], ['Hair color', 'hair', HAIR, n => { S.look.hair = { ...(S.look.hair || DEF.hair()), shade: n }; if (!hairSeg) loadHairSeg(); }], ['Contour', 'contour', CONTOUR, n => { S.look.contour = { ...(S.look.contour || DEF.contour()), shade: n }; }]];
+  for (const [label, cat, list] of rows) {
+    const row = el('div', { class: 'row wrap', style: 'gap:6px' }, el('span', { class: 'tiny muted', style: 'min-width:72px' }, label));
+    for (let i = 0; i < 3; i++) { const n = bestOf(cat, i); if (!n) continue; const hex = shadeHex(list, n); row.append(el('button', { class: 'chip', style: `display:flex;align-items:center;gap:6px`, onclick: () => { rows.find(r => r[1] === cat)[3](n); commit(); toast(`${n} added to your look`); } }, el('i', { style: `width:14px;height:14px;border-radius:50%;background:${hex};display:inline-block` }), n)); }
+    best.append(row);
+  }
+  best.append(el('p', { class: 'tiny muted', style: 'margin:0' }, 'Tap a shade to add it. Shades that suit you show a ★ Suits you badge in every tool.'));
+  body.append(best);
+  body.append(el('button', { class: 'btn', onclick: () => { const lk = bestLook(); S.look = { ...S.look, ...lk, acc: { ...(S.look.acc || {}), ...(lk.acc || {}) } }; S.lookName = null; commit(); toast('Your best look is applied'); goBack(); } }, 'Apply My Best Look'));
+  body.append(el('div', { class: 'card' }, el('h3', {}, C.confidence === 'good' ? 'How accurate is this?' : 'Lighting may affect this result'),
+    el('p', { class: 'tiny muted', style: 'margin:0;line-height:1.5' }, (C.wb === 'corrected' ? 'We corrected for the color of your lighting using the whites of your eyes. ' : C.wb === 'neutral' ? 'Your lighting looks neutral. ' : 'We couldn’t check your lighting from this photo, so warm or cool light may shift the result. ') + 'For the most accurate reading, use a photo taken facing a window in daylight, without filters or heavy makeup.'),
+    el('button', { class: 'btn ghost small', style: 'margin-top:10px', onclick: () => { S.colors = null; openColorsAgain(); } }, 'Analyze again')));
+}
+async function openColorsAgain() { const body = $('#co-body'); body.innerHTML = ''; await ensureColors(); renderColors(); }
+
+/* ---------- Face shape ---------- */
+const SHAPE_TIPS = {
+  Oval: { desc: 'Balanced proportions with a gently rounded jaw. Most styles suit you.', glasses: ['Cat-Eye Frame', 'Round Gold', 'Rose Tint Aviator'], earrings: ['Pearl Drop', 'Gold Hoop', 'Crystal Drop', 'Diamond Stud'], hair: ['Almost any cut works; long layers and sleek bobs both suit you.', 'Pulled-back styles and middle parts show off your proportions.'], contour: 'Light sculpting under the cheekbones is all you need.' },
+  Round: { desc: 'Width and length are similar, with soft, full cheeks and a rounded jaw.', glasses: ['Cat-Eye Frame', 'Rose Tint Aviator'], earrings: ['Crystal Drop', 'Gold Chandelier', 'Heart Drop'], hair: ['Long layers past the chin lengthen your face.', 'Side parts and volume at the crown add height.'], contour: 'Contour under the cheekbones and at the jaw corners to add definition.' },
+  Square: { desc: 'A strong, wide jaw with forehead and cheekbones of similar width.', glasses: ['Round Gold', 'Cat-Eye Frame'], earrings: ['Gold Hoop', 'Pearl Drop', 'Flower Stud'], hair: ['Soft waves and layers around the jaw soften the angles.', 'Side-swept bangs balance a strong jaw.'], contour: 'Soften the jaw corners with contour and highlight the center of your face.' },
+  Heart: { desc: 'A wider forehead and cheekbones that taper to a narrower chin.', glasses: ['Rose Tint Aviator', 'Round Gold'], earrings: ['Gold Chandelier', 'Heart Drop', 'Pearl Drop'], hair: ['Chin-length bobs and waves add width at the jaw.', 'Curtain or side-swept bangs balance the forehead.'], contour: 'Contour the temples and highlight the chin to balance your face.' },
+  Oblong: { desc: 'Your face is longer than it is wide, with fairly straight sides.', glasses: ['Rose Tint Aviator', 'Round Gold'], earrings: ['Flower Stud', 'Diamond Stud', 'Gold Hoop'], hair: ['Bangs and waves at the sides add width.', 'Avoid very long, flat styles that add length.'], contour: 'Contour along the hairline and under the chin; sweep blush horizontally.' },
+  Diamond: { desc: 'Your cheekbones are the widest point, with a narrower forehead and jaw.', glasses: ['Cat-Eye Frame', 'Round Gold'], earrings: ['Pearl Drop', 'Heart Drop', 'Gold Chandelier'], hair: ['Side-swept bangs widen the forehead.', 'Volume at chin level balances the jaw.'], contour: 'Soften the outer cheekbones and highlight the forehead and chin.' }
+};
+function measureShape(P) {
+  const G = geo(P), fore = V.dist(P[17], P[26]), cheek = V.dist(P[1], P[15]), jaw = V.dist(P[4], P[12]);
+  const len = S.mesh && P === S.pts ? V.dist(S.mesh[10], S.mesh[152]) * 1.05 : G.faceH * 1.45;
+  const r = len / cheek, f = fore / cheek, j = jaw / cheek;
+  const name = r > 1.5 ? 'Oblong' : (f > .93 && j < .78) ? 'Heart' : (f < .82 && j < .82) ? 'Diamond' : (j > .88 && r < 1.35) ? 'Square' : r < 1.22 ? 'Round' : 'Oval';
+  return { name, fore, cheek, jaw, len, r, f, j };
+}
+function shapeOverlay(c, P, G) {
+  const fw = G.faceW, lw = Math.max(2, fw * .006), top = S.mesh && P === S.pts ? S.mesh[10] : V.add(G.midBrow, V.mul(G.up, G.faceH * .45));
+  c.lineWidth = lw; c.strokeStyle = '#ff7ab3'; c.setLineDash([lw * 3, lw * 2]); c.shadowColor = '#000a'; c.shadowBlur = lw * 2;
+  c.beginPath(); curve(c, R(0, 16).map(i => P[i])); c.stroke(); c.setLineDash([]);
+  const line = (a, b, label) => {
+    c.strokeStyle = '#fff'; c.beginPath(); c.moveTo(a.x, a.y); c.lineTo(b.x, b.y); c.stroke();
+    for (const p of [a, b]) { c.fillStyle = '#ff3d8b'; c.beginPath(); c.arc(p.x, p.y, lw * 1.6, 0, 7); c.fill(); }
+    const fs = Math.max(14, fw * .06); c.font = `700 ${fs}px Outfit, system-ui, sans-serif`; const m = V.lerp(a, b, .5), tw = c.measureText(label).width;
+    c.shadowBlur = 0; c.fillStyle = '#1d0a17cc'; c.fillRect(m.x - tw / 2 - fs * .3, m.y - fs * 1.35, tw + fs * .6, fs * 1.15); c.fillStyle = '#fff'; c.textAlign = 'center'; c.fillText(label, m.x, m.y - fs * .45); c.shadowBlur = lw * 2;
+  };
+  const up = V.mul(G.up, G.faceH * .12);
+  line(V.add(P[17], up), V.add(P[26], up), 'Forehead'); line(P[1], P[15], 'Cheekbones'); line(P[4], P[12], 'Jaw');
+  c.strokeStyle = '#ffffff88'; c.setLineDash([lw * 2, lw * 2]); c.beginPath(); c.moveTo(top.x, top.y); c.lineTo(P[8].x, P[8].y); c.stroke(); c.setLineDash([]);
+}
+function openShape() { if (!S.pts) { needStill(); return; } S.shape = measureShape(S.pts); show('shape'); }
+onShow.shape = () => { S.overlay = shapeOverlay; draw(); renderShape(); };
+function renderShape() {
+  const M = S.shape, T = SHAPE_TIPS[M.name], body = $('#sh-body'); body.innerHTML = '';
+  const bar = (label, v) => el('div', { class: 'bar' }, el('span', {}, label), el('span', {}, el('i', { style: `width:${Math.min(100, v * 100).toFixed(0)}%` })), el('span', {}, Math.round(v * 100) + '%'));
+  body.append(el('div', { class: 'card' }, el('h3', {}, `Your face shape: ${M.name}`), el('p', { class: 'muted', style: 'margin:0 0 10px;font-size:14px;line-height:1.45' }, T.desc),
+    el('div', { style: 'display:grid;gap:6px' }, bar('Forehead', M.f), bar('Cheekbones', 1), bar('Jaw', M.j)),
+    el('p', { class: 'tiny muted', style: 'margin:8px 0 0' }, `Widths compared with your cheekbones. Face length is about ${M.r.toFixed(2)}× its width. Faces are rarely a perfect match, so treat this as a guide.`)));
+  const applyRow = (title, cat, names) => {
+    const row = el('div', { class: 'chips', style: 'flex-wrap:wrap' });
+    names.forEach(n => row.append(el('button', { class: 'chip' + (S.look.acc?.[cat] === n ? ' on' : ''), onclick: () => { S.look.acc = { ...(S.look.acc || {}), [cat]: S.look.acc?.[cat] === n ? null : n }; commit(); renderShape(); } }, n)));
+    return el('div', { class: 'card' }, el('h3', {}, title), row, el('p', { class: 'tiny muted', style: 'margin:8px 0 0' }, 'Tap to try on; tap again to remove.'));
+  };
+  body.append(applyRow('Glasses that flatter you', 'Glasses', T.glasses), applyRow('Earrings that flatter you', 'Earrings', T.earrings));
+  body.append(el('div', { class: 'card' }, el('h3', {}, 'Contour for your shape'), el('p', { class: 'muted', style: 'margin:0 0 10px;font-size:14px;line-height:1.45' }, T.contour),
+    el('button', { class: 'btn small', onclick: () => { S.look.contour = { ...(S.look.contour || DEF.contour()), style: 'Defined', forShape: M.name }; commit(); toast('Contour shaped for your face'); } }, 'Apply Contour for My Shape')));
+  const ul = el('ul', { class: 'tiplist' }); T.hair.forEach(t => ul.append(el('li', {}, t)));
+  body.append(el('div', { class: 'card' }, el('h3', {}, 'Hairstyle ideas'), ul));
+}
+
+/* ---------- Compare looks ---------- */
+function openCompare() { if (!needStill()) return; show('compare'); }
+onShow.compare = () => renderCompare();
+function saveSlots() { store.set('slots', S.slots); }
+function renderLookTo(canvas, look, maxW = 420) {
+  const full = document.createElement('canvas'); full.width = S.W; full.height = S.H; renderLook(full.getContext('2d'), S.src, S.W, S.H, S.pts, look);
+  const sc = Math.min(1, maxW / S.W); canvas.width = Math.round(S.W * sc); canvas.height = Math.round(S.H * sc); canvas.getContext('2d').drawImage(full, 0, 0, canvas.width, canvas.height);
+}
+function renderCompare() {
+  const body = $('#cmp-body'); body.innerHTML = '';
+  const hasLook = Object.keys(sanitizeLook(S.look)).length > 0;
+  body.append(el('p', { class: 'sub' }, 'Save up to 4 looks and compare them side by side on your face.'));
+  body.append(el('button', { class: 'btn small', disabled: !hasLook || S.slots.length >= 4, onclick: () => { S.slots.push({ name: S.lookName || `Look ${S.slots.length + 1}`, look: sanitizeLook(S.look) }); S.cmpSel = S.slots.length - 1; saveSlots(); renderCompare(); } }, S.slots.length >= 4 ? 'All 4 slots are full' : '+ Add My Current Look'));
+  const grid = el('div', { class: 'cmpgrid' });
+  for (let i = 0; i < 4; i++) {
+    const sl = S.slots[i];
+    if (!sl) { grid.append(el('div', { class: 'slot2' }, `Empty slot ${i + 1}`)); continue; }
+    const cnv = el('canvas'), b = el('button', { class: 'slot2' + (S.cmpSel === i ? ' on' : ''), 'aria-label': 'Select ' + sl.name, onclick: () => { S.cmpSel = i; renderCompare(); } }, cnv, el('span', { class: 'badge' }, `${i + 1}. ${sl.name}`));
+    grid.append(b); setTimeout(() => renderLookTo(cnv, sl.look), 0);
+  }
+  body.append(grid);
+  const sel = S.slots[S.cmpSel];
+  if (sel) {
+    const items = productsOf(sel.look);
+    body.append(el('div', { class: 'card' }, el('h3', {}, `${S.cmpSel + 1}. ${sel.name}`), el('p', { class: 'tiny muted', style: 'margin:0 0 10px;line-height:1.5' }, items.map(p => p.name).join(' · ') || 'No products'),
+      el('div', { class: 'row' }, el('button', { class: 'btn small grow', onclick: () => { S.look = clone(sel.look); S.lookName = LOOKS[sel.name] ? sel.name : null; commit(); toast(`Now wearing ${sel.name}`); goBack(); } }, 'Wear This Look'),
+        el('button', { class: 'btn ghost small', onclick: () => { S.slots.splice(S.cmpSel, 1); S.cmpSel = Math.max(0, S.cmpSel - 1); saveSlots(); renderCompare(); } }, 'Remove'))));
+  }
+}
+
+/* ---------- shade sweep: swipe across the photo inside a tool ---------- */
+cv.addEventListener('pointerdown', e => { if (!drag && curScreen() === 'tool' && tool?.sweep && !S.compare) S.sw = { x: e.clientX, y: e.clientY }; });
+cv.addEventListener('pointerup', e => {
+  const sw = S.sw; S.sw = null; if (!sw || drag) return;
+  const dx = e.clientX - sw.x, dy = e.clientY - sw.y;
+  if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy) * 1.5) tool.sweep(dx < 0 ? 1 : -1);
+});
+
+/* ---------- Step-by-step tutorial ---------- */
+let tut = { i: 0, steps: [] };
+function openTutorial() {
+  if (!S.pts && !S.live) { needStill(); return; }
+  if (!Object.keys(sanitizeLook(S.look)).length) { toast('Create a look first, then see how to do it'); return; }
+  tut = { i: 0, steps: buildSteps(sanitizeLook(S.look)) }; show('tutorial');
+}
+onShow.tutorial = () => renderStep();
+function zoneStroke(c, G, color = '#ff7ab3') { const lw = Math.max(2, G.faceW * .006); c.lineWidth = lw; c.strokeStyle = color; c.setLineDash([lw * 3, lw * 2]); c.shadowColor = '#000a'; c.shadowBlur = lw * 2; c.lineJoin = 'round'; c.lineCap = 'round'; }
+function ell(c, e) { c.save(); c.translate(e.c.x, e.c.y); c.rotate(e.rot); c.scale(e.rx, e.ry); c.beginPath(); c.arc(0, 0, 1, 0, 7); c.restore(); c.stroke(); }
+const ZONES = {
+  prep: (c, P, G) => { zoneStroke(c, G); c.beginPath(); curve(c, [...faceOutline(P, G, .25), faceOutline(P, G, .25)[0]], true); c.stroke(); },
+  contacts: (c, P, G) => { zoneStroke(c, G); for (const ir of irises(P, G)) { c.beginPath(); c.arc(ir.c.x, ir.c.y, ir.r * 1.15, 0, 7); c.stroke(); } },
+  brows: (c, P, G, lk) => { zoneStroke(c, G); for (const sh of browShape(P, G, lk.brows)) { c.beginPath(); curve(c, [...sh.top, ...sh.bot.slice().reverse(), sh.top[0]], true); c.stroke(); } },
+  shadow: (c, P, G, lk) => { zoneStroke(c, G); const h = SHADOW[lk.shadow.style].h; for (const e of eyeSets(P)) { const lid = e.lid.map(i => P[i]), top = e.lid.slice().reverse().map(i => V.lerp(P[i], P[e.brow[i]], i === e.inner ? h * .6 : h)); c.beginPath(); curve(c, [...lid, ...top, lid[0]], true); c.stroke(); } },
+  liner: (c, P, G, lk) => { zoneStroke(c, G); const st = LINER_STYLES.find(s => s[0] === lk.liner.style); for (const e of eyeSets(P)) { const lid = lidCurve(P, e, 12), out = V.norm(V.sub(P[e.outer], P[e.inner])); c.beginPath(); curve(c, lid); if (st[1]) { const tip = V.add(V.add(P[e.outer], V.mul(out, st[1] * G.faceW)), V.mul(G.up, st[1] * G.faceW * .5 * st[2])); c.lineTo(tip.x, tip.y); } c.stroke(); } },
+  lashes: (c, P, G) => { zoneStroke(c, G); for (const e of eyeSets(P)) { c.beginPath(); curve(c, lidCurve(P, e, 12)); c.stroke(); } },
+  contour: (c, P, G, lk) => { const z = contourZones(P, G, lk.contour); zoneStroke(c, G, '#c99070'); z.shade.forEach(e => ell(c, e)); for (const l of z.line) { c.beginPath(); curve(c, l.pts); c.stroke(); } zoneStroke(c, G, '#fff6d8'); z.hl.forEach(e => ell(c, e)); },
+  blush: (c, P, G, lk) => {
+    zoneStroke(c, G); const fw = G.faceW, [cl, cr] = cheekCenters(P), pl = lk.blush.place;
+    for (const [cc, temple, nose] of [[cl, P[0], P[31]], [cr, P[16], P[35]]]) {
+      if (pl === 'Apple') ell(c, { c: V.lerp(cc, nose, .22), rx: fw * .08, ry: fw * .07, rot: G.ang });
+      else if (pl === 'Lifted') { const d = V.sub(temple, cc); ell(c, { c: V.lerp(cc, temple, .32), rx: fw * .14, ry: fw * .06, rot: Math.atan2(d.y, d.x) }); }
+      else if (pl === 'Sun Kissed') ell(c, { c: V.add(V.lerp(cc, temple, .15), V.mul(G.up, fw * .03)), rx: fw * .12, ry: fw * .06, rot: G.ang });
+      else ell(c, { c: cc, rx: fw * .11, ry: fw * .09, rot: G.ang });
+    }
+    if (pl === 'Sun Kissed') ell(c, { c: V.lerp(P[28], P[29], .6), rx: fw * .06, ry: fw * .03, rot: G.ang });
+  },
+  extras: (c, P, G) => { zoneStroke(c, G); ell(c, { c: V.lerp(P[28], P[29], .5), rx: G.faceW * .3, ry: G.faceW * .1, rot: G.ang }); },
+  lipliner: (c, P, G, lk) => { zoneStroke(c, G); const r = overRing(lipRings(P)[0], lk.lipliner.over); c.beginPath(); curve(c, [...r, r[0]], true); c.stroke(); },
+  lips: (c, P, G) => { zoneStroke(c, G); const r = lipRings(P)[0]; c.beginPath(); curve(c, [...r, r[0]], true); c.stroke(); }
+};
+function buildSteps(look) {
+  const C = S.colors, steps = [], partial = {};
+  steps.push({ key: 'prep', title: 'Prep your skin', products: [], text: `Start with clean, moisturized skin. Apply primer, then a foundation and concealer${C ? ` for ${C.depth.toLowerCase()} skin with a ${C.undertone.toLowerCase()} undertone` : ' that match your skin'}. Blend outward from the center of your face.`, tips: ['Test foundation on your jawline in daylight.', 'Use concealer only where you need it: under the eyes and around the nose.'], partial: {} });
+  const T = {
+    hair: l => ({ title: 'Hair color', text: `Color your hair ${l.hair.shade} a day or two before your look, at a salon or with a box dye.`, tips: ['Always do the strand test and allergy patch test on the box first.'] }),
+    contacts: l => ({ title: 'Color contacts', text: `Put in your ${l.contacts.shade} lenses before any eye makeup, with clean, dry hands.`, tips: ['Only wear colored contacts that come with a prescription and advice from an eye-care professional.', 'Never share lenses.'] }),
+    brows: l => ({ title: 'Brows', text: `Fill in your brows with the ${l.brows.shade} pencil using short, hair-like strokes from the front toward the tail${l.brows.style === 'Soft Arch' ? ', lifting slightly at the arch' : l.brows.style === 'Straight' ? ', keeping the line straight and flat' : l.brows.style === 'Bold' ? ', building a fuller, bolder shape' : ''}.`, tips: ['Start lighter at the front of the brow and build intensity toward the tail.', 'Brush through with a spoolie to soften.'] }),
+    shadow: l => ({ title: 'Eyeshadow', text: { Natural: `Sweep ${l.shadow.shade} across the whole lid up to the crease with a fluffy brush.`, Soft: `Blend ${l.shadow.shade} over the lid and softly above the crease in small circles.`, Glam: `Pack ${l.shadow.shade} onto the center of the lid with a flat brush, then blend the edges toward the crease.`, Smokey: `Apply ${l.shadow.shade} close to the lash line and smudge it upward and outward. Run a little along the lower lash line too.` }[l.shadow.style], tips: ['Tap off extra powder before it touches your lid.', 'Blend the edges until there are no harsh lines.'] }),
+    liner: l => ({ title: l.liner.style === 'Cat Eye' ? 'Eyeliner (cat-eye extender)' : 'Eyeliner', text: { Tightline: `Press the ${l.liner.color.toLowerCase()} liner into your upper lash line, between the lashes.`, Classic: `Draw a thin ${l.liner.color.toLowerCase()} line along the upper lash line, getting slightly thicker at the outer corner.`, Wing: `Line the upper lash line in ${l.liner.color.toLowerCase()}, then flick outward toward the tail of your brow.`, 'Cat Eye': `Draw the wing first, aiming toward the tail of your brow, then connect it back to the lash line and fill in. Use ${l.liner.color.toLowerCase()} liner.` }[l.liner.style], tips: ['Rest your elbow on a table for a steadier hand.', 'Draw short strokes instead of one long line.'] }),
+    lashes: l => ({ title: 'Lashes', text: `Curl your lashes, then apply the ${l.lashes.style} lash extensions as close to your lash line as you can, starting from the outer corner. Hold for 30 seconds.`, tips: ['Trim the strip to fit your eye before applying glue.', 'Wait 30 seconds for the glue to get tacky.'] }),
+    contour: l => ({ title: l.contour.style === 'Glow Only' ? 'Highlight' : 'Contour & highlight', text: `${l.contour.style !== 'Glow Only' ? `Sweep the ${l.contour.shade} contour into the hollows under your cheekbones (brown outlines). ` : ''}Tap the ${l.contour.hl} highlighter on the high points: cheekbones, nose bridge, cupid’s bow and chin (light outlines).${l.contour.forShape ? ' ' + SHAPE_TIPS[l.contour.forShape].contour : ''}`, tips: ['Blend contour upward, never down.', 'Use a light hand with highlighter; build it up slowly.'] }),
+    blush: l => ({ title: 'Blush', text: { Cheeks: `Smile and tap ${l.blush.shade} blush onto the apples of your cheeks, then blend back toward your ears.`, Apple: `Dab ${l.blush.shade} only onto the round apples of your cheeks for a youthful flush.`, Lifted: `Start ${l.blush.shade} on your cheekbones and sweep it up toward your temples.`, 'Sun Kissed': `Lightly sweep ${l.blush.shade} across the tops of your cheeks and over the bridge of your nose.` }[l.blush.place], tips: ['Start with a little; it’s easier to add than remove.'] }),
+    extras: l => ({ title: [l.extras.freckles ? 'Faux freckles' : '', l.extras.glitter ? 'Glitter' : ''].filter(Boolean).join(' & '), text: `${l.extras.freckles ? 'Dot freckles with the pen across your nose and upper cheeks, in a random pattern, then tap each one with a finger to soften. ' : ''}${l.extras.glitter ? 'Press glitter gel onto the center of your lids and the tops of your cheekbones.' : ''}`, tips: ['Vary the size and spacing of freckles so they look natural.'] }),
+    lipliner: l => ({ title: 'Lip liner', text: `Outline your lips with the ${l.lipliner.shade} liner ${l.lipliner.over > 30 ? 'just outside your natural lip line at the center of the top and bottom lip, for fuller-looking lips' : 'along your natural lip line'}. Lightly fill in the lips.`, tips: ['Stay on your natural line at the corners.'] }),
+    lips: l => ({ title: 'Lips', text: { Matte: `Apply ${l.lips.shade} from the center of your lips outward. Blot, then apply a second layer for long wear.`, Satin: `Apply ${l.lips.shade} straight from the bullet, then press your lips together.`, Glossy: `Swipe ${l.lips.shade} gloss over the center of your lips and spread it outward.`, Tint: `Dab ${l.lips.shade} tint on the center of your lips and press them together for a soft stain.` }[l.lips.finish], tips: ['Exfoliate dry lips first for a smoother finish.'] }),
+    acc: l => ({ title: 'Finishing touches', text: `Finish with your ${Object.entries(l.acc).filter(([, v]) => v).map(([k, v]) => `${v}${k === 'Earrings' ? ' earrings' : ''}`).join(', ')}.`, tips: ['Check your look in daylight before you leave.'] })
+  };
+  for (const key of ['hair', 'contacts', 'brows', 'shadow', 'liner', 'lashes', 'contour', 'blush', 'extras', 'lipliner', 'lips', 'acc']) {
+    if (!look[key]) continue;
+    partial[key] = look[key];
+    const t = T[key](look);
+    steps.push({ key, ...t, products: productsOf({ [key]: look[key] }), partial: clone(partial) });
+  }
+  steps.push({ key: 'done', title: 'You’re done!', text: 'That’s the full look. Save it, share it, or shop the products you used.', tips: [], products: [], partial: clone(look) });
+  return steps;
+}
+function renderStep() {
+  const st = tut.steps[tut.i], body = $('#tu-body'), n = tut.steps.length; body.innerHTML = '';
+  S.viewLook = st.partial; S.overlay = ZONES[st.key] ? (c, P, G) => ZONES[st.key](c, P, G, st.partial) : null; draw();
+  const dots = el('div', { class: 'dots' }); tut.steps.forEach((_, i) => dots.append(el('i', { class: i === tut.i ? 'on' : '' })));
+  const card = el('div', { class: 'card step', style: 'display:grid;gap:10px' }, el('div', { class: 'tiny muted' }, `Step ${tut.i + 1} of ${n}`), el('h2', {}, st.title), el('p', {}, st.text));
+  st.products.forEach(p => card.append(el('div', { class: 'pitem', style: 'padding:6px 8px' }, el('span', { class: 'pthumb', html: thumbSVG(p) }), el('span', { class: 'grow' }, el('div', { class: 'nm' }, p.name), el('div', { class: 'pr' }, money(p.price))), S.kit[p.id] ? el('span', { class: 'pill' }, 'In your bag') : null)));
+  if (st.tips.length) { const ul = el('ul', { class: 'tiplist' }); st.tips.forEach(t => ul.append(el('li', {}, t))); card.append(ul); }
+  if (ZONES[st.key]) card.append(el('p', { class: 'tiny muted', style: 'margin:0' }, 'The dashed outline on your photo shows where to apply.'));
+  body.append(dots, card);
+  const nav = el('div', { class: 'row' }, el('button', { class: 'btn ghost small grow', disabled: tut.i === 0, onclick: () => { tut.i--; renderStep(); } }, '‹ Back'));
+  if (st.key === 'done') nav.append(el('button', { class: 'btn small grow', onclick: () => show('products') }, 'Shop This Look'));
+  else nav.append(el('button', { class: 'btn small grow', onclick: () => { tut.i++; renderStep(); } }, 'Next ›'));
+  body.append(nav);
+}
+
+/* ---------- saving files ---------- */
+async function saveBlob(blob, fname) {
+  const dl = await Promise.race([window.claude?.use?.('downloads'), new Promise(r => setTimeout(() => r(undefined), 1500))]).catch(() => null);
+  if (dl) { try { await dl.save({ filename: fname, data: blob }); toast('Saved to your device'); } catch (e) { toast(e?.code === 'declined' ? 'Download cancelled' : 'Saving is not available here'); } return; }
+  const a = el('a', { href: URL.createObjectURL(blob), download: fname }); document.body.append(a); a.click(); a.remove(); toast('Downloading…');
+}
+
+/* ---------- Video clips ---------- */
+function pickMime() { for (const m of ['video/mp4;codecs=avc1.42E01E', 'video/mp4', 'video/webm;codecs=vp9', 'video/webm;codecs=vp8', 'video/webm']) if (window.MediaRecorder?.isTypeSupported?.(m)) return m; return null; }
+function recorderFor(canvas) {
+  const mime = pickMime(); if (!mime || !canvas.captureStream) return null;
+  const rec = new MediaRecorder(canvas.captureStream(30), { mimeType: mime, videoBitsPerSecond: 5e6 }), chunks = [];
+  rec.ondataavailable = e => { if (e.data.size) chunks.push(e.data); };
+  const done = new Promise(r => rec.onstop = () => r(new Blob(chunks, { type: mime.split(';')[0] })));
+  return { rec, done, mime };
+}
+function showClip(blob) {
+  const url = URL.createObjectURL(blob), ext = blob.type.includes('mp4') ? 'mp4' : 'webm', file = new File([blob], `my-makeover.${ext}`, { type: blob.type });
+  openSheet('<h2>Your video</h2><div id="clipbox"></div><button class="btn" id="cl-save">Save Video</button><button class="btn ghost" id="cl-share">Share</button><button class="btn ghost small" id="cl-close">Close</button>');
+  $('#clipbox').append(el('video', { class: 'clip', src: url, controls: true, autoplay: true, muted: true, loop: true, playsinline: true }));
+  $('#cl-save').onclick = () => saveBlob(blob, file.name);
+  const canShare = !!navigator.canShare?.({ files: [file] });
+  $('#cl-share').hidden = !canShare; $('#cl-share').onclick = () => navigator.share({ files: [file], title: 'My Makeover' }).catch(() => {});
+  $('#cl-close').onclick = () => { closeSheet(); URL.revokeObjectURL(url); };
+  if (ext === 'webm') $('#clipbox').append(el('p', { class: 'tiny muted', style: 'margin:6px 0 0' }, 'This browser saves WebM video. Most apps accept it; for Instagram on iPhone, record in Safari to get MP4.'));
+}
+/* live recording */
+$('#recbtn').onclick = () => {
+  if (S.rec) { S.rec.r.rec.stop(); return; }
+  if (!S.live) return;
+  const sc = Math.min(1, 720 / Math.max(S.W, S.H)), c = document.createElement('canvas'); c.width = Math.round(S.W * sc); c.height = Math.round(S.H * sc);
+  const r = recorderFor(c); if (!r) { toast('Video recording isn’t supported in this browser'); return; }
+  S.rec = { c, x: c.getContext('2d'), r, t0: performance.now() }; recFrame(); r.rec.start(250);
+  $('#recbtn').classList.add('recon'); $('#rec-badge').hidden = false;
+  r.done.then(blob => { S.rec = null; $('#recbtn').classList.remove('recon'); $('#rec-badge').hidden = true; showClip(blob); });
+};
+function recFrame() {
+  const R2 = S.rec; if (!R2) return;
+  R2.x.setTransform(-1, 0, 0, 1, R2.c.width, 0); R2.x.drawImage(cv, 0, 0, R2.c.width, R2.c.height);
+  const t = (performance.now() - R2.t0) / 1000; $('#rec-badge').textContent = `● REC ${t.toFixed(0)}s / 15s`;
+  if (t >= 15 || !S.live) { if (R2.r.rec.state === 'recording') R2.r.rec.stop(); return; }
+}
+/* before → after reveal clip from a photo */
+$('#f-video').onclick = async () => {
+  if (!needStill()) return;
+  if (!Object.keys(sanitizeLook(S.look)).length) { toast('Add some makeup first'); return; }
+  const W = 720, H = 1280, c = document.createElement('canvas'); c.width = W; c.height = H; const x = c.getContext('2d');
+  const r = recorderFor(c); if (!r) { toast('Video creation isn’t supported in this browser. Try Chrome or Safari.'); return; }
+  const after = finalCanvas(), before = S.before || S.src, G = geo(S.pts);
+  let ch = Math.min(S.H, G.faceH * 3.4), cw = ch * W / H; if (cw > S.W) { cw = S.W; ch = Math.min(S.H, cw * H / W); }
+  const cx = Math.min(S.W - cw / 2, Math.max(cw / 2, G.midBrow.x)), cy = Math.min(S.H - ch / 2, Math.max(ch / 2, G.midBrow.y + G.faceH * .3));
+  const crop = [cx - cw / 2, cy - ch / 2, cw, ch], k = Math.min(W / cw, H / ch), dw = cw * k, dh = ch * k, dx = (W - dw) / 2, dy = (H - dh) / 2;
+  const items = productsOf(S.look), title = S.lookName ? `${S.lookName} Look` : 'My Makeover', D = 7.2;
+  openSheet('<h2>Creating your video…</h2><div id="clipbox"></div><p class="tiny muted" id="cl-prog" style="margin:0">0%</p>');
+  const prev = el('canvas', { style: 'width:100%;border-radius:12px' }); prev.width = 180; prev.height = 320; $('#clipbox').append(prev); const px2 = prev.getContext('2d');
+  const pill = (t, X, bg) => { x.font = '700 30px Outfit, system-ui, sans-serif'; const w = x.measureText(t).width + 36; x.fillStyle = bg; x.beginPath(); x.roundRect(X, 40, w, 52, 26); x.fill(); x.fillStyle = '#fff'; x.textAlign = 'left'; x.textBaseline = 'middle'; x.fillText(t, X + 18, 67); };
+  const frame = t => {
+    x.save(); x.fillStyle = '#1d0a17'; x.fillRect(0, 0, W, H); x.filter = 'blur(28px) brightness(.55)'; x.drawImage(after, 0, 0, S.W, S.H, -40, -40, W + 80, H + 80); x.restore();
+    const zoom = t > 2.8 ? 1 + Math.min(1, (t - 2.8) / 4) * .05 : 1, zw = dw * zoom, zh = dh * zoom, zx = (W - zw) / 2, zy = (H - zh) / 2;
+    const wipe = t < 1.2 ? 0 : t < 2.8 ? (1 - Math.cos(Math.PI * (t - 1.2) / 1.6)) / 2 : 1;
+    x.drawImage(before, ...crop, zx, zy, zw, zh);
+    if (wipe > 0) { const sx = zx + zw * wipe; x.save(); x.beginPath(); x.rect(zx, zy, sx - zx, zh); x.clip(); x.drawImage(after, ...crop, zx, zy, zw, zh); x.restore(); if (wipe < 1) { x.fillStyle = '#fff'; x.shadowColor = '#ff3d8b'; x.shadowBlur = 24; x.fillRect(sx - 3, zy, 6, zh); x.shadowBlur = 0; } }
+    if (wipe < .5) pill('BEFORE', 40, '#1d0a17cc'); else pill('AFTER', 40, '#ff3d8b');
+    if (t > 4.8) {
+      const a = Math.min(1, (t - 4.8) / .6); x.globalAlpha = a;
+      const g = x.createLinearGradient(0, H * .5, 0, H); g.addColorStop(0, 'rgba(29,10,23,0)'); g.addColorStop(.35, 'rgba(29,10,23,.85)'); g.addColorStop(1, 'rgba(29,10,23,.95)'); x.fillStyle = g; x.fillRect(0, H * .5, W, H * .5);
+      x.textAlign = 'left'; x.textBaseline = 'alphabetic'; x.fillStyle = '#fff'; x.font = '800 54px Outfit, system-ui, sans-serif'; x.fillText(title, 48, H * .74);
+      x.font = '500 28px Outfit, system-ui, sans-serif'; x.fillStyle = '#f5d3e4'; items.slice(0, 5).forEach((p, i) => x.fillText('• ' + p.name, 48, H * .74 + 54 + i * 40));
+      if (items.length > 5) x.fillText(`+ ${items.length - 5} more`, 48, H * .74 + 54 + 5 * 40);
+      x.fillStyle = '#ff7ab3'; x.font = '700 30px Outfit, system-ui, sans-serif'; x.fillText('Virtual Makeup & Shop', 48, H - 60); x.globalAlpha = 1;
+    }
+  };
+  frame(0); r.rec.start(250); const t0 = performance.now();
+  await new Promise(res => { const step = () => { const t = (performance.now() - t0) / 1000; frame(Math.min(t, D)); px2.drawImage(c, 0, 0, 180, 320); const pr = $('#cl-prog'); if (pr) pr.textContent = Math.min(100, Math.round(t / D * 100)) + '%'; if (t < D) requestAnimationFrame(step); else res(); }; requestAnimationFrame(step); });
+  r.rec.stop(); const blob = await r.done; showClip(blob);
+};
+
+/* ---------- Share a look by link ---------- */
+const SITE = 'https://etsyride.github.io/virtual-makeup-shop/';
+const b64u = str => btoa(unescape(encodeURIComponent(str))).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+const unb64u = s => { s = s.replace(/-/g, '+').replace(/_/g, '/'); while (s.length % 4) s += '='; return decodeURIComponent(escape(atob(s))); };
+function lookLink() {
+  let framed = false; try { framed = window.top !== window.self; } catch { framed = true; }
+  const base = framed || !/^https?:$/.test(location.protocol) ? SITE : location.origin + location.pathname;
+  return base + '#look=' + b64u(JSON.stringify({ v: 1, n: LOOKS[S.lookName] ? S.lookName : '', l: sanitizeLook(S.look) }));
+}
+$('#f-link').onclick = () => {
+  if (!Object.keys(sanitizeLook(S.look)).length) { toast('Add some makeup first'); return; }
+  const url = lookLink();
+  openSheet('<h2>Share this look</h2><p class="muted" style="margin:0;line-height:1.5">Anyone who opens this link can try the same look on their own face.</p><input id="sl-url" readonly style="width:100%;border:1px solid var(--line);background:var(--surface2);border-radius:12px;padding:11px 12px"><button class="btn" id="sl-copy">Copy Link</button><button class="btn ghost" id="sl-share">Share…</button><button class="btn ghost small" id="sl-close">Close</button>');
+  $('#sl-url').value = url;
+  $('#sl-copy').onclick = () => navigator.clipboard?.writeText(url).then(() => toast('Link copied'), () => { $('#sl-url').select(); toast('Select the link and copy it'); });
+  $('#sl-share').hidden = !navigator.share; $('#sl-share').onclick = () => navigator.share({ title: 'Try my makeup look', text: 'Try this makeup look on your own face:', url }).catch(() => {});
+  $('#sl-close').onclick = closeSheet;
+};
+function readSharedLook() {
+  const m = location.hash.match(/^#look=([A-Za-z0-9_-]+)/); if (!m) return;
+  let data = null; try { data = JSON.parse(unb64u(m[1])); } catch {}
+  try { history.replaceState({ vms: 1 }, '', location.pathname + location.search); } catch {}
+  const look = sanitizeLook(data?.l); if (!Object.keys(look).length) return;
+  const name = typeof data.n === 'string' && LOOKS[data.n] ? data.n : null;
+  openSheet('<h2>A friend shared a look with you</h2><p class="muted" style="margin:0">Try it on your own face:</p><div class="plist" id="sl-list"></div><button class="btn" id="sl-try">Try It On</button><button class="btn ghost small" id="sl-no">Not Now</button>');
+  productsOf(look).forEach(p => $('#sl-list').append(el('div', { class: 'pitem', style: 'padding:6px 8px' }, el('span', { class: 'pthumb', html: thumbSVG(p) }), el('span', { class: 'grow nm' }, p.name))));
+  $('#sl-try').onclick = () => { closeSheet(); S.look = look; S.lookName = name; resetHistory(); if (S.src) show('studio'); else { show('method'); toast('Add your photo or start the camera to see the look'); } };
+  $('#sl-no').onclick = closeSheet;
+}
+
+/* ---------- Match my outfit ---------- */
+const OUTFIT = {
+  black: { label: 'Black', lips: ['Classic Red', 'Berry Crush'], shadow: ['Smokey', 'Charcoal'], blush: 'Rose Petal', why: 'Black is the perfect backdrop for a statement red or berry lip and a smoky eye.' },
+  white: { label: 'White', lips: ['Coral Kiss', 'Rose Pink'], shadow: ['Glam', 'Rose Gold'], blush: 'Peach Glow', why: 'Crisp white loves fresh, glowing color: a bright lip and a light shimmer.' },
+  gray: { label: 'Gray', lips: ['Mauve', 'Berry Crush'], shadow: ['Soft', 'Lilac'], blush: 'Dusty Rose', why: 'Gray pairs beautifully with muted rose and mauve tones.' },
+  beige: { label: 'Beige / camel', lips: ['Nude Petal', 'Mauve'], shadow: ['Natural', 'Latte'], blush: 'Apricot', why: 'Neutral, earthy outfits look best with warm nudes and soft bronze eyes.' },
+  brown: { label: 'Brown', lips: ['Nude Petal', 'Classic Red'], shadow: ['Glam', 'Bronze'], blush: 'Toasted', why: 'Brown is flattered by bronze eyes and a warm nude or brick-red lip.' },
+  red: { label: 'Red', lips: ['Classic Red', 'Nude Petal'], shadow: ['Natural', 'Champagne'], blush: 'Soft Nude', why: 'Echo your red outfit on your lips and keep eyes neutral so the color stays the star.' },
+  orange: { label: 'Orange / coral', lips: ['Coral Kiss', 'Nude Petal'], shadow: ['Glam', 'Gold Dust'], blush: 'Peach Glow', why: 'Coral lips and golden eyes repeat the warmth of orange.' },
+  yellow: { label: 'Yellow', lips: ['Coral Kiss', 'Rose Pink'], shadow: ['Natural', 'Latte'], blush: 'Peach Fizz', why: 'Yellow is bright on its own; pair it with soft coral and neutral eyes.' },
+  green: { label: 'Green', lips: ['Mauve', 'Berry Crush'], shadow: ['Glam', 'Bronze'], blush: 'Rose Petal', why: 'Rose and berry sit opposite green on the color wheel, so they make green look richer. Bronze eyes tie it together.' },
+  teal: { label: 'Teal', lips: ['Coral Kiss', 'Rose Pink'], shadow: ['Glam', 'Gold Dust'], blush: 'Apricot', why: 'Coral and gold are the opposites of teal, for a fresh, vibrant contrast.' },
+  blue: { label: 'Blue / navy', lips: ['Coral Kiss', 'Rose Pink'], shadow: ['Smokey', 'Midnight'], blush: 'Peach Glow', why: 'Warm coral contrasts beautifully with blue, and a navy smoky eye ties the look together.' },
+  purple: { label: 'Purple', lips: ['Plum Noir', 'Berry Crush'], shadow: ['Soft', 'Lilac'], blush: 'Blushing', why: 'Plum and berry lips with lilac eyes harmonize with purple.' },
+  pink: { label: 'Pink', lips: ['Rose Pink', 'Hot Pink'], shadow: ['Soft', 'Peony'], blush: 'Pink Petal', why: 'Tonal pinks from outfit to cheeks to lips look polished and intentional.' }
+};
+const WARM_FAMILIES = ['red', 'orange', 'yellow', 'brown', 'beige', 'green'];
+function colorFamily(rgb) {
+  const [h, s, l] = rgbHsl(rgb);
+  if (s < .18 || l < .1 || l > .92) return l < .22 ? 'black' : l > .78 ? 'white' : (h > 15 && h < 50 && s > .08) ? 'beige' : 'gray';
+  if (h < 15 || h >= 345) return l < .3 ? 'brown' : 'red';
+  if (h < 40) return l < .38 ? 'brown' : 'orange';
+  if (h < 68) return l < .35 ? 'brown' : 'yellow';
+  if (h < 165) return 'green'; if (h < 200) return 'teal'; if (h < 255) return 'blue'; if (h < 290) return 'purple'; return 'pink';
+}
+function kmeans(pxs, k = 4) {
+  const srt = pxs.slice().sort((a, b) => lumOf(a) - lumOf(b)); let cent = Array.from({ length: k }, (_, i) => srt[Math.floor((i + .5) / k * srt.length)].slice()), asg = new Array(pxs.length).fill(0);
+  for (let it = 0; it < 10; it++) {
+    for (let i = 0; i < pxs.length; i++) { let bi = 0, bd = 1e9; for (let j = 0; j < k; j++) { const d = (pxs[i][0] - cent[j][0]) ** 2 + (pxs[i][1] - cent[j][1]) ** 2 + (pxs[i][2] - cent[j][2]) ** 2; if (d < bd) { bd = d; bi = j; } } asg[i] = bi; }
+    cent = cent.map((c, j) => { const m = pxs.filter((_, i) => asg[i] === j); return m.length ? [0, 1, 2].map(q => m.reduce((t, p) => t + p[q], 0) / m.length) : c; });
+  }
+  return cent.map((c, j) => ({ rgb: c, share: asg.filter(a => a === j).length / pxs.length })).filter(c => c.share > .02).sort((a, b) => b.share - a.share);
+}
+function outfitFrom(src, rect, skin) {
+  const sc = Math.min(1, 160 / Math.max(rect.w, rect.h)), w = Math.max(4, Math.round(rect.w * sc)), h = Math.max(4, Math.round(rect.h * sc));
+  const c = document.createElement('canvas'); c.width = w; c.height = h; const x = c.getContext('2d', { willReadFrequently: true }); x.drawImage(src, rect.x, rect.y, rect.w, rect.h, 0, 0, w, h);
+  const d = x.getImageData(0, 0, w, h).data, pxs = [];
+  for (let i = 0; i < d.length; i += 4) { const p = [d[i], d[i + 1], d[i + 2]]; if (skin && Math.hypot(p[0] - skin[0], p[1] - skin[1], p[2] - skin[2]) < 38) continue; pxs.push(p); }
+  if (pxs.length < 40) return null;
+  return kmeans(pxs, 4);
+}
+function openOutfit() { show('outfit'); }
+onShow.outfit = () => renderOutfit(S.outfit || null);
+async function outfitFromPhoto() {
+  if (!needStill()) return;
+  const G = geo(S.pts), top = S.pts[8].y + G.faceH * .3, bottom = Math.min(S.H, S.pts[8].y + G.faceH * 1.9);
+  if (bottom - top < G.faceH * .45) { S.outfit = { error: 'Your outfit isn’t visible in this photo. Upload a photo of the outfit instead.' }; renderOutfit(S.outfit); return; }
+  const x0 = Math.max(0, S.pts[8].x - G.faceW * 1.1), x1 = Math.min(S.W, S.pts[8].x + G.faceW * 1.1);
+  const skin = S.colors ? hexRgb(S.colors.skin) : null;
+  const cl = outfitFrom(S.src, { x: x0, y: top, w: x1 - x0, h: bottom - top }, skin);
+  S.outfit = cl ? { clusters: cl, from: 'photo' } : { error: 'We couldn’t read your outfit colors. Try uploading a photo of it.' }; renderOutfit(S.outfit);
+}
+$('#of-file').onchange = async e => {
+  const f = e.target.files[0]; e.target.value = ''; if (!f) return;
+  try { const img = await loadImage(f); const cl = outfitFrom(img, { x: img.width * .2, y: img.height * .15, w: img.width * .6, h: img.height * .7 }, null); S.outfit = cl ? { clusters: cl, from: 'upload' } : { error: 'We couldn’t read colors from that photo.' }; }
+  catch { S.outfit = { error: 'That photo could not be opened. Try a JPG or PNG.' }; }
+  renderOutfit(S.outfit);
+};
+function renderOutfit(O) {
+  const body = $('#of-body'); body.innerHTML = '';
+  body.append(el('p', { class: 'sub' }, 'Get makeup colors that go with what you’re wearing.'));
+  body.append(el('div', { class: 'row' }, el('button', { class: 'btn small grow', disabled: !S.pts || S.live, onclick: outfitFromPhoto }, 'Use My Photo'), el('label', { class: 'btn ghost small grow', for: 'of-file' }, 'Upload Outfit Photo')));
+  if (!O) { body.append(el('p', { class: 'tiny muted', style: 'margin:0' }, S.pts && !S.live ? '“Use my photo” reads the clothes below your chin. For a full outfit, upload a mirror selfie or a photo of the clothes.' : 'Upload a photo of your outfit, or add a portrait that shows your clothes.')); return; }
+  if (O.error) { body.append(el('div', { class: 'status bad' }, el('span', { class: 'dot' }), el('span', {}, O.error))); return; }
+  const main = O.clusters[0], fam = colorFamily(main.rgb), rec = OUTFIT[fam];
+  const pal = el('div', { class: 'pal' }); O.clusters.forEach(c => pal.append(el('i', { style: `background:${toHex(c.rgb)}`, title: `${Math.round(c.share * 100)}%` })));
+  const cool = S.colors ? S.colors.warm < -.2 : false, lip = cool && rec.lips[1] ? rec.lips[1] : rec.lips[0], alt = lip === rec.lips[0] ? rec.lips[1] : rec.lips[0];
+  const metal = WARM_FAMILIES.includes(fam) ? 'Gold Hoop' : 'Pearl Drop';
+  const parts = { lips: { finish: 'Satin', shade: lip, i: 80 }, shadow: { style: rec.shadow[0], shade: rec.shadow[1], i: 70 }, blush: { tone: toneOf(rec.blush), shade: rec.blush, place: 'Lifted', i: 55 } };
+  body.append(el('div', { class: 'card' }, el('h3', {}, `Main color: ${rec.label}`), pal, el('p', { class: 'muted', style: 'margin:10px 0 0;font-size:14px;line-height:1.45' }, rec.why)));
+  const list = el('div', { class: 'plist' }); productsOf({ ...parts, acc: { Earrings: metal } }).forEach(p => list.append(el('div', { class: 'pitem', style: 'padding:6px 8px' }, el('span', { class: 'pthumb', html: thumbSVG(p) }), el('span', { class: 'grow nm' }, p.name))));
+  body.append(el('div', { class: 'card', style: 'display:grid;gap:10px' }, el('h3', {}, 'Your matching makeup'), list,
+    el('button', { class: 'btn small', disabled: !S.pts, onclick: () => { S.look = { ...S.look, ...parts, acc: { ...(S.look.acc || {}), Earrings: metal } }; S.lookName = null; commit(); toast('Outfit look applied'); goBack(); } }, 'Apply This Look'),
+    alt ? el('button', { class: 'btn ghost small', disabled: !S.pts, onclick: () => { S.look = { ...S.look, ...parts, lips: { ...parts.lips, shade: alt }, acc: { ...(S.look.acc || {}), Earrings: metal } }; commit(); toast(`Applied with ${alt} lips`); goBack(); } }, `Try with ${alt} lips instead`) : null));
+  if (!S.pts) body.append(el('p', { class: 'tiny muted', style: 'margin:0' }, 'Add a portrait to try these colors on your face.'));
+}
+
+/* ---------- My Makeup Bag ---------- */
+function toggleKit(p) {
+  if (S.kit[p.id]) delete S.kit[p.id]; else S.kit[p.id] = { id: p.id, kind: p.kind, name: p.name, price: p.price, color: p.color, color2: p.color2, colors: p.colors, cat: p.cat, style: p.style };
+  store.set('kit', S.kit); toast(S.kit[p.id] ? 'Added to My Makeup Bag' : 'Removed from My Makeup Bag');
+}
+function lookFromKit() {
+  const o = {}, acc = {};
+  for (const id of Object.keys(S.kit)) {
+    const [k, a, b] = id.split('|');
+    if (k === 'lip' && !o.lips) o.lips = { finish: a, shade: b, i: 80 };
+    else if (k === 'blush' && !o.blush) o.blush = { tone: toneOf(a), shade: a, place: 'Cheeks', i: 60 };
+    else if (k === 'shadow' && !o.shadow && SHADOW[a]) o.shadow = { style: a, shade: (S.colors && SHADOW[a].shades.map(x => x[0]).find(n => suits('shadow', n))) || SHADOW[a].shades[0][0], i: 70 };
+    else if (k === 'liner' && !o.liner) o.liner = { style: 'Classic', color: a, t: 55 };
+    else if (k === 'lash' && !o.lashes) o.lashes = { style: a };
+    else if (k === 'hair' && !o.hair) o.hair = { shade: a, i: 85 };
+    else if (k === 'brow' && !o.brows) o.brows = { shade: a, style: 'Natural', i: 60, full: 30 };
+    else if (k === 'contour' && !o.contour) o.contour = { shade: a, hl: b, style: 'Soft Sculpt', i: 55 };
+    else if (k === 'lipliner' && !o.lipliner) o.lipliner = { shade: a, over: 15 };
+    else if (k === 'contacts' && !o.contacts) o.contacts = { shade: a, i: 80 };
+    else if (k === 'extra') { o.extras = o.extras || { freckles: 0, glitter: 0 }; o.extras[a] = 55; }
+    else if (k === 'acc' && !acc[a]) acc[a] = b;
+  }
+  if (Object.keys(acc).length) o.acc = acc;
+  return sanitizeLook(o);
+}
+function catalogAll() {
+  return {
+    Lipstick: LIP_SHADES.flatMap(([n]) => Object.keys(LIP_FINISH).map(f => productsOf({ lips: { finish: f, shade: n } })[0])),
+    'Lip Liner': LIPLINER.map(([n]) => productsOf({ lipliner: { shade: n } })[0]),
+    Blush: SUIT_LISTS.blush.map(([n]) => productsOf({ blush: { tone: toneOf(n), shade: n } })[0]),
+    Eyeshadow: Object.keys(SHADOW).map(st => productsOf({ shadow: { style: st, shade: SHADOW[st].shades[0][0] } })[0]),
+    Eyeliner: LINER_COLORS.map(([n]) => productsOf({ liner: { style: 'Classic', color: n } })[0]),
+    Lashes: LASHES.map(([n]) => productsOf({ lashes: { style: n } })[0]),
+    Brows: BROWS.map(([n]) => productsOf({ brows: { shade: n } })[0]),
+    Contour: CONTOUR.flatMap(([n]) => HIGHLIGHT.map(([h]) => productsOf({ contour: { shade: n, hl: h } })[0])),
+    'Hair Color': HAIR.map(([n]) => productsOf({ hair: { shade: n } })[0]),
+    Contacts: CONTACTS.map(([n]) => productsOf({ contacts: { shade: n } })[0]),
+    Extras: productsOf({ extras: { freckles: 1, glitter: 1 } }),
+    Accessories: Object.entries(ACC).flatMap(([cat, l]) => l.map(([n]) => productsOf({ acc: { [cat]: n } })[0]))
+  };
+}
+onShow.bag = () => renderBag();
+function renderBag() {
+  const body = $('#bag-body'), items = Object.values(S.kit); body.innerHTML = '';
+  body.append(el('p', { class: 'sub' }, 'Keep track of the makeup you already own. We’ll build looks from it and skip it when you shop.'));
+  if (!items.length) body.append(el('div', { class: 'card', style: 'text-align:center' }, el('p', { class: 'muted', style: 'margin:0' }, 'Your bag is empty. Add products you own from the catalog, or tap “+ I own this” in any makeup tool.')));
+  const list = el('div', { class: 'plist' });
+  items.forEach(p => list.append(el('div', { class: 'pitem' }, el('span', { class: 'pthumb', html: thumbSVG(p) }), el('span', { class: 'grow' }, el('div', { class: 'nm' }, p.name)), el('button', { class: 'del', 'aria-label': 'Remove ' + p.name, onclick: () => { toggleKit(p); renderBag(); }, html: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 7h14M10 7V5h4v2M7 7l1 13h8l1-13"/></svg>' }))));
+  body.append(list);
+  body.append(el('button', { class: 'btn ghost', onclick: kitPicker }, '+ Add Products I Own'));
+  if (items.length) body.append(el('button', { class: 'btn', onclick: () => { const lk = lookFromKit(); if (!Object.keys(lk).length) { toast('Add some makeup products first'); return; } S.look = lk; S.lookName = null; resetHistory(); if (S.src) { show('studio'); toast('Look created from your bag'); } else { show('method'); toast('Add your photo to see the look from your bag'); } } }, 'Create a Look From My Bag'));
+}
+function kitPicker() {
+  const cat = catalogAll(); let cur = 'Lipstick';
+  openSheet('<h2>Add products you own</h2><div id="kp-tabs"></div><div class="plist" id="kp-list" style="max-height:48vh;overflow:auto"></div><button class="btn" id="kp-done">Done</button>');
+  const draw2 = () => {
+    $('#kp-tabs').replaceChildren(tabs(Object.keys(cat), cur, n => { cur = n; draw2(); }));
+    const L2 = $('#kp-list'); L2.innerHTML = '';
+    cat[cur].forEach(p => { const own = !!S.kit[p.id]; L2.append(el('div', { class: 'pitem', style: 'padding:6px 8px' }, el('span', { class: 'pthumb', html: thumbSVG(p) }), el('span', { class: 'grow nm' }, p.name), el('button', { class: 'bagbtn' + (own ? ' on' : ''), onclick: () => { toggleKit(p); draw2(); } }, own ? '✓ Owned' : '+ Own'))); });
+  };
+  draw2(); $('#kp-done').onclick = () => { closeSheet(); if (curScreen() === 'bag') renderBag(); };
+}
+
+/* ---------- lighting chips on the final screen ---------- */
+function renderLightChips() {
+  const box = $('#f-light'); box.innerHTML = '';
+  Object.keys(LIGHTS).forEach(n => box.append(el('button', { class: 'chip' + (S.light === n ? ' on' : ''), 'aria-pressed': S.light === n ? 'true' : 'false', onclick: () => { S.light = n; renderLightChips(); draw(); } }, n)));
+}
 
 /* ---------- account + my looks (stored on this device) ---------- */
 function openSheet(html) { $('#sheet-body').innerHTML = html; $('#sheet').hidden = false; }
@@ -1439,6 +2401,7 @@ $('#w-looks').onclick = () => {
 hello();
 resetHistory();
 try { history.replaceState({ vms: 1 }, ''); } catch {}
+readSharedLook();
 loadModels().catch(() => {});
 </script>
 
