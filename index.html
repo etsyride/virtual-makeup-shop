@@ -291,6 +291,15 @@ video.clip{width:100%;border-radius:14px;background:#000;max-height:60vh}
 html.nofx *,html.nofx *::before,html.nofx *::after{animation:none!important;transition:none!important}
 html.nofx .bigcheck svg path{stroke-dashoffset:0}
 @media (prefers-reduced-motion:reduce){.bigcheck svg path{stroke-dashoffset:0}}
+.buyrow{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}
+.shopbtn{display:inline-flex;align-items:center;gap:6px;border-radius:999px;padding:6px 11px;font-size:12px;font-weight:700;text-decoration:none;color:var(--ink);background:var(--surface2);border:1px solid var(--line)}
+.shopbtn i{width:9px;height:9px;border-radius:50%;display:block;flex:none}
+.shopbtn.linked{background:#fff;color:#1d0a17;border-color:#fff}
+.shopbtn:active{transform:scale(.95)}
+.pitem.col{flex-wrap:wrap}
+.pitem.col .grow{min-width:0}
+.realname{font-size:12px;color:var(--muted);margin-top:1px}
+.disclose{font-size:11px;color:var(--muted);text-align:center;margin:0;line-height:1.45}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 
@@ -322,7 +331,7 @@ html.nofx .bigcheck svg path{stroke-dashoffset:0}
     <div class="funrow"><button class="surprise" data-fun="quiz"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 114 2c-1 .6-1.5 1.2-1.5 2.2"/><circle cx="12" cy="17" r=".9" fill="currentColor"/></svg>Style Quiz</button><button class="surprise" data-fun="lotd"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="4" y="4" width="16" height="16" rx="4"/><circle cx="9" cy="9" r="1.3" fill="currentColor"/><circle cx="15" cy="15" r="1.3" fill="currentColor"/><circle cx="15" cy="9" r="1.3" fill="currentColor"/><circle cx="9" cy="15" r="1.3" fill="currentColor"/><circle cx="12" cy="12" r="1.3" fill="currentColor"/></svg>Look of the Day</button></div>
     <div class="feat3">
       <button data-go="method"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/></svg>Virtual Makeup</button>
-      <button id="w-cart"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 8h14l-1 12H6z"/><path d="M9 8a3 3 0 016 0"/></svg>Shop Products</button>
+      <button id="w-cart"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 8h14l-1 12H6z"/><path d="M9 8a3 3 0 016 0"/></svg>Shopping List</button>
       <button id="w-looks"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 20s-7-4.4-7-10a4 4 0 017-2.6A4 4 0 0119 10c0 5.6-7 10-7 10z"/></svg>My Looks</button>
       <button data-go="bag"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="4" y="8" width="16" height="12" rx="3"/><path d="M9 8V6a3 3 0 016 0v2"/><path d="M4 13h16"/></svg>My Bag</button>
     </div>
@@ -428,7 +437,7 @@ html.nofx .bigcheck svg path{stroke-dashoffset:0}
     <div><p class="label" style="margin-bottom:6px">Lighting preview</p><div class="chips" id="f-light"></div><p class="tiny muted" style="margin:6px 0 0">See how your look reads in different light. Downloads always use your original light.</p></div>
     <div class="card"><h3>In this look</h3><div id="f-summary" class="muted" style="font-size:14px;line-height:1.5"></div></div>
     <button class="btn ghost small" id="f-adjust">Make final adjustments</button>
-    <div class="sticky"><button class="btn" id="f-buy" style="width:100%">Buy All Used Products <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 4h2l2 11h11l2-8H6"/><circle cx="9" cy="19" r="1.5"/><circle cx="17" cy="19" r="1.5"/></svg></button></div>
+    <div class="sticky"><button class="btn" id="f-buy" style="width:100%">Shop This Look <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 4h2l2 11h11l2-8H6"/><circle cx="9" cy="19" r="1.5"/><circle cx="17" cy="19" r="1.5"/></svg></button></div>
   </div>
 </section>
 
@@ -436,20 +445,20 @@ html.nofx .bigcheck svg path{stroke-dashoffset:0}
 <section class="screen" id="s-products" hidden>
   <div class="top"><button class="iconbtn back" aria-label="Back"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M15 5l-7 7 7 7"/></svg></button><h1>Products Used in Your Look</h1><span class="spacer"></span></div>
   <div class="body">
-    <p class="sub">Here are the makeup products you used. Pick what you want and add them to your cart.</p>
+    <p class="sub">Here are the products in your look. Tap a store to buy, or save them to your shopping list for later.</p>
     <div class="plist" id="p-list"></div>
-    <div class="row" style="justify-content:space-between"><label class="row" style="gap:8px;font-size:14px"><input type="checkbox" class="chk" id="p-all" checked> Select all</label><b id="p-total" style="font-variant-numeric:tabular-nums"></b></div>
-    <div class="sticky"><button class="btn" id="p-add" style="width:100%">Add All to Cart</button></div>
+    <p class="disclose">Prices and delivery are set by each store. We may earn a commission when you buy through these links, at no extra cost to you.</p>
+    <div class="sticky"><button class="btn" id="p-add" style="width:100%">Save to My Shopping List</button></div>
   </div>
 </section>
 
 <!-- 13 Cart -->
 <section class="screen" id="s-cart" hidden>
-  <div class="top"><button class="iconbtn back" aria-label="Back"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M15 5l-7 7 7 7"/></svg></button><h1 id="c-title">Your Cart</h1><span class="spacer"></span></div>
+  <div class="top"><button class="iconbtn back" aria-label="Back"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M15 5l-7 7 7 7"/></svg></button><h1 id="c-title">My Shopping List</h1><span class="spacer"></span></div>
   <div class="body">
     <div class="plist" id="c-list"></div>
-    <div class="card totals" id="c-totals"></div>
-    <div class="sticky"><button class="btn" id="c-checkout" style="width:100%">Proceed to Checkout <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></div>
+    <p class="disclose" id="c-disclose">Prices and delivery are set by each store. We may earn a commission when you buy through these links, at no extra cost to you.</p>
+    <div class="sticky"><button class="btn ghost" id="c-more" style="width:100%">Try More Looks</button></div>
   </div>
 </section>
 
@@ -671,6 +680,30 @@ function accIcon(cat, nm) {
   if (cat === 'Hairpin') return `<svg viewBox="0 0 48 48">${g}${/Bow/.test(nm) ? `<path d="M24 24L10 14v20zM24 24l14-10v20z" fill="${gold}"/><circle cx="24" cy="24" r="3" fill="#b8862c"/>` : /Crystal/.test(nm) ? `<rect x="8" y="18" width="32" height="12" rx="6" fill="#e8f4ff" stroke="#9fc4e8"/>` : [12, 20, 28, 36].map(x => `<circle cx="${x}" cy="24" r="4" fill="url(#pg)"/>`).join('')}</svg>`;
   if (cat === 'Headband') return `<svg viewBox="0 0 48 48">${g}<path d="M8 36Q8 8 24 8t16 28" fill="none" stroke="${/Pink/.test(nm) ? '#e0307a' : /Pearl/.test(nm) ? '#e9e2da' : '#151515'}" stroke-width="${/Pearl/.test(nm) ? 4 : 6}" ${/Pearl/.test(nm) ? 'stroke-dasharray="1 3.5" stroke-linecap="round"' : ''}/></svg>`;
   return `<svg viewBox="0 0 48 48"><g fill="${/Rose/.test(nm) ? '#ff9cc588' : 'none'}" stroke="${/Gold/.test(nm) ? gold : '#222'}" stroke-width="2.4">${/Cat/.test(nm) ? '<path d="M4 20q8-4 18 0l-2 9q-8 4-14-2zM44 20q-8-4-18 0l2 9q8 4 14-2z"/>' : '<circle cx="14" cy="25" r="8"/><circle cx="34" cy="25" r="8"/>'}<path d="M22 22q2-2 4 0" fill="none"/></g></svg>`;
+}
+
+/* ---------- stores & affiliate links ----------
+   Product links live in products.json. Empty links fall back to a store search for that shade. */
+const SHOP_DOMAINS = {
+  ph: { shopee: 'shopee.ph', lazada: 'www.lazada.com.ph' }, my: { shopee: 'shopee.com.my', lazada: 'www.lazada.com.my' }, sg: { shopee: 'shopee.sg', lazada: 'www.lazada.sg' },
+  id: { shopee: 'shopee.co.id', lazada: 'www.lazada.co.id' }, th: { shopee: 'shopee.co.th', lazada: 'www.lazada.co.th' }, vn: { shopee: 'shopee.vn', lazada: 'www.lazada.vn' }
+};
+const SHOPS = [['shopee', 'Shopee', '#ee4d2d'], ['lazada', 'Lazada', '#0f146d'], ['tiktok', 'TikTok Shop', '#25f4ee']];
+let AFF = { country: 'ph', products: {} };
+fetch('products.json', { cache: 'no-cache' }).then(r => r.ok ? r.json() : null).then(j => { if (j && typeof j === 'object') { AFF = { country: SHOP_DOMAINS[j.country] ? j.country : 'ph', products: j.products || {} }; const cur = typeof curScreen === 'function' && curScreen(); if (cur && onShow[cur] && ['products', 'cart', 'tool'].includes(cur)) onShow[cur](); } }).catch(() => {});
+const SEARCH_TERMS = { lashes: n => n.replace('Eyelash Extender – ', '') + ' false eyelashes', contour: () => 'contour highlight palette', contacts: n => n.replace(/Color Contacts \(monthly\) – /, '') + ' color contact lens', extras: n => /glitter/i.test(n) ? 'face glitter gel' : 'freckle pen' };
+function searchTerm(p) { return (SEARCH_TERMS[p.kind] ? SEARCH_TERMS[p.kind](p.name) : p.name.replace(' – ', ' ')).toLowerCase(); }
+const okUrl = u => typeof u === 'string' && /^https:\/\/[^\s"'<>]+$/.test(u);
+function linkInfo(id) { const e = AFF.products[id]; if (!e || typeof e !== 'object') return null; const t = v => typeof v === 'string' ? v.trim().slice(0, 80) : ''; return { name: t(e.name), brand: t(e.brand), price: t(e.price), shopee: okUrl(e.shopee) ? e.shopee : '', lazada: okUrl(e.lazada) ? e.lazada : '', tiktok: okUrl(e.tiktok) ? e.tiktok : '' }; }
+function shopUrl(p, shop) {
+  const lk = linkInfo(p.id); if (lk?.[shop]) return { url: lk[shop], linked: true };
+  const q = encodeURIComponent([lk?.brand, lk?.name].filter(Boolean).join(' ') || searchTerm(p)), d = SHOP_DOMAINS[AFF.country] || SHOP_DOMAINS.ph;
+  return { url: shop === 'shopee' ? `https://${d.shopee}/search?keyword=${q}` : shop === 'lazada' ? `https://${d.lazada}/catalog/?q=${q}` : `https://www.tiktok.com/search?q=${q}`, linked: false };
+}
+function buyRow(p) {
+  const row = el('div', { class: 'buyrow' });
+  for (const [k, label, color] of SHOPS) { const { url, linked } = shopUrl(p, k); row.append(el('a', { class: 'shopbtn' + (linked ? ' linked' : ''), href: url, target: '_blank', rel: 'noopener sponsored nofollow', title: linked ? `Buy on ${label}` : `Search ${label} for this product` }, el('i', { style: `background:${color}` }), `${linked ? 'Buy on' : 'Find on'} ${label}`)); }
+  return row;
 }
 
 /* ---------- state ---------- */
@@ -1666,8 +1699,8 @@ function renderPanel() {
 }
 function noteP(pr) {
   const own = !!S.kit[pr.id];
-  return el('div', { class: 'prodnote' }, el('span', {}, 'Product: ', el('b', {}, pr.name), ' · ', el('b', {}, money(pr.price))),
-    el('button', { class: 'bagbtn' + (own ? ' on' : ''), 'aria-pressed': own ? 'true' : 'false', title: 'Mark products you already own', onclick: e => { toggleKit(pr); e.currentTarget.replaceWith(noteP(pr).lastChild); } }, own ? '✓ In my bag' : '+ I own this'));
+  const lk = linkInfo(pr.id), bag = () => el('button', { class: 'bagbtn' + (S.kit[pr.id] ? ' on' : ''), 'aria-pressed': S.kit[pr.id] ? 'true' : 'false', title: 'Mark products you already own', onclick: e => { toggleKit(pr); e.currentTarget.replaceWith(bag()); } }, S.kit[pr.id] ? '✓ In my bag' : '+ I own this');
+  return el('div', { style: 'display:grid;gap:2px' }, el('div', { class: 'prodnote' }, el('span', {}, 'Product: ', el('b', {}, pr.name), lk?.price ? ' · ' + lk.price : ''), bag()), buyRow(pr));
 }
 const browIcon = n => `<svg viewBox="0 0 40 40"><rect width="40" height="40" rx="8" fill="#f3c9b4"/><path d="${{ Natural: 'M6 22q12-9 28-3', 'Soft Arch': 'M6 23q10-14 28-3', Straight: 'M6 20q12-3 28 0', Bold: 'M6 22q12-10 28-3' }[n]}" stroke="#4a3022" stroke-width="${n === 'Bold' ? 6 : 4}" fill="none" stroke-linecap="round"/></svg>`;
 function applyLook(n) { S.look = clone(LOOKS[n]); S.lookName = n; draw(); }
@@ -1779,30 +1812,34 @@ $('#f-save').onclick = () => {
   S.saved.unshift(entry); S.saved = S.saved.slice(0, 12); store.set('saved', S.saved); toast('Look saved to My Looks');
 };
 
-/* ---------- products used ---------- */
-let pick = {};
+/* ---------- products used (affiliate) ---------- */
+function productRow(p, extra) {
+  const lk = linkInfo(p.id), own = !!S.kit[p.id];
+  return el('div', { class: 'pitem col' }, el('span', { class: 'pthumb', html: thumbSVG(p) }),
+    el('div', { class: 'grow' }, el('div', { class: 'nm' }, p.name), lk?.brand || lk?.name ? el('div', { class: 'realname' }, [lk.brand, lk.name].filter(Boolean).join(' · ')) : null,
+      el('div', { class: 'pr' }, lk?.price || '', ' ', own ? el('span', { class: 'pill' }, 'In your bag') : null), buyRow(p)), extra || null);
+}
 onShow.products = () => {
-  const items = productsOf(S.look), list = $('#p-list'); list.innerHTML = ''; pick = {};
-  items.forEach(p => { const own = !!S.kit[p.id]; pick[p.id] = !own; list.append(el('label', { class: 'pitem' }, el('span', { class: 'pthumb', html: thumbSVG(p) }), el('span', { class: 'grow' }, el('div', { class: 'nm' }, p.name), el('div', { class: 'pr' }, money(p.price), ' ', own ? el('span', { class: 'pill' }, 'In your bag') : null)), el('input', { type: 'checkbox', class: 'chk', checked: !own, 'aria-label': 'Select ' + p.name, onchange: e => { pick[p.id] = e.target.checked; updPick(items); } }))); });
-  $('#p-all').onchange = e => { list.querySelectorAll('.chk').forEach(c => c.checked = e.target.checked); items.forEach(p => pick[p.id] = e.target.checked); updPick(items); };
-  updPick(items);
+  const items = productsOf(S.look), list = $('#p-list'); list.innerHTML = '';
+  items.forEach(p => list.append(productRow(p)));
+  const toSave = items.filter(p => !S.kit[p.id]);
+  $('#p-add').disabled = !toSave.length;
+  $('#p-add').textContent = toSave.length ? `Save to My Shopping List (${toSave.length})` : 'You own everything in this look';
+  $('#p-add').onclick = () => { toSave.forEach(p => { if (!S.cart.find(x => x.id === p.id)) S.cart.push({ id: p.id, kind: p.kind, name: p.name, color: p.color, color2: p.color2, colors: p.colors, cat: p.cat, style: p.style }); }); saveCart(); show('cart'); };
 };
-function updPick(items) { const sel = items.filter(p => pick[p.id]); $('#p-total').textContent = `Total: ${money(sel.reduce((s, p) => s + p.price, 0))}`; $('#p-add').textContent = sel.length === items.length ? `Add All to Cart (${sel.length} items)` : `Add to Cart (${sel.length} items)`; $('#p-add').disabled = !sel.length; $('#p-all').checked = sel.length === items.length; $('#p-add').onclick = () => { sel.forEach(p => { const c = S.cart.find(x => x.id === p.id); if (c) c.qty++; else S.cart.push({ ...p, qty: 1 }); }); saveCart(); show('cart'); }; }
 function saveCart() { store.set('cart', S.cart); }
 
-/* ---------- cart ---------- */
-const sub = () => S.cart.reduce((s, p) => s + p.price * p.qty, 0), count = () => S.cart.reduce((s, p) => s + p.qty, 0);
+/* ---------- shopping list ---------- */
+const count = () => S.cart.length, sub = () => 0;
 onShow.cart = () => {
   const list = $('#c-list'); list.innerHTML = '';
-  $('#c-title').textContent = `Your Cart (${count()} items)`;
-  if (!S.cart.length) list.append(el('div', { class: 'card', style: 'text-align:center' }, el('p', { class: 'muted', style: 'margin:0 0 10px' }, 'Your cart is empty. Try on a look and add the products you used.'), el('button', { class: 'btn small', onclick: () => show(S.src ? 'studio' : 'method') }, 'Try on makeup')));
-  S.cart.forEach(p => list.append(el('div', { class: 'pitem' }, el('span', { class: 'pthumb', html: thumbSVG(p) }), el('span', { class: 'grow' }, el('div', { class: 'nm' }, p.name), el('div', { class: 'pr' }, money(p.price))),
-    el('div', { class: 'qty' }, el('button', { 'aria-label': 'Decrease', onclick: () => { p.qty = Math.max(1, p.qty - 1); saveCart(); onShow.cart(); } }, '−'), el('span', {}, String(p.qty)), el('button', { 'aria-label': 'Increase', onclick: () => { p.qty++; saveCart(); onShow.cart(); } }, '+')),
-    el('button', { class: 'del', 'aria-label': 'Remove ' + p.name, onclick: () => { S.cart = S.cart.filter(x => x !== p); saveCart(); onShow.cart(); }, html: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 7h14M10 7V5h4v2M7 7l1 13h8l1-13"/></svg>' }))));
-  totals($('#c-totals'), 0); $('#c-checkout').disabled = !S.cart.length; $('#c-totals').hidden = !S.cart.length;
+  $('#c-title').textContent = S.cart.length ? `My Shopping List (${S.cart.length})` : 'My Shopping List';
+  if (!S.cart.length) list.append(el('div', { class: 'card', style: 'text-align:center' }, el('p', { class: 'muted', style: 'margin:0' }, 'Your shopping list is empty. Try on a look and save the products you like.')));
+  S.cart.forEach(p => list.append(productRow(p, el('button', { class: 'del', 'aria-label': 'Remove ' + p.name, onclick: () => { S.cart = S.cart.filter(x => x !== p); saveCart(); onShow.cart(); }, html: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 7h14M10 7V5h4v2M7 7l1 13h8l1-13"/></svg>' }))));
+  $('#c-disclose').hidden = !S.cart.length;
 };
+$('#c-more').onclick = () => show(S.src ? 'studio' : 'method');
 function totals(box, ship) { box.innerHTML = ''; box.append(el('div', {}, el('span', {}, `Subtotal (${count()} items)`), el('span', {}, money(sub()))), el('div', {}, el('span', {}, 'Shipping'), el('span', {}, ship ? money(ship) : 'Free')), el('div', { class: 't' }, el('span', {}, 'Total'), el('span', {}, money(sub() + ship)))); }
-$('#c-checkout').onclick = () => show('checkout');
 $('#w-cart').onclick = () => show('cart');
 
 /* ---------- checkout ---------- */
@@ -2187,7 +2224,7 @@ function renderStep() {
   S.viewLook = st.partial; S.overlay = ZONES[st.key] ? (c, P, G) => ZONES[st.key](c, P, G, st.partial) : null; draw();
   const dots = el('div', { class: 'dots' }); tut.steps.forEach((_, i) => dots.append(el('i', { class: i === tut.i ? 'on' : '' })));
   const card = el('div', { class: 'card step', style: 'display:grid;gap:10px' }, el('div', { class: 'tiny muted' }, `Step ${tut.i + 1} of ${n}`), el('h2', {}, st.title), el('p', {}, st.text));
-  st.products.forEach(p => card.append(el('div', { class: 'pitem', style: 'padding:6px 8px' }, el('span', { class: 'pthumb', html: thumbSVG(p) }), el('span', { class: 'grow' }, el('div', { class: 'nm' }, p.name), el('div', { class: 'pr' }, money(p.price))), S.kit[p.id] ? el('span', { class: 'pill' }, 'In your bag') : null)));
+  st.products.forEach(p => card.append(el('div', { class: 'pitem', style: 'padding:6px 8px' }, el('span', { class: 'pthumb', html: thumbSVG(p) }), el('span', { class: 'grow' }, el('div', { class: 'nm' }, p.name), el('div', { class: 'pr' }, linkInfo(p.id)?.price || '')), S.kit[p.id] ? el('span', { class: 'pill' }, 'In your bag') : null)));
   if (st.tips.length) { const ul = el('ul', { class: 'tiplist' }); st.tips.forEach(t => ul.append(el('li', {}, t))); card.append(ul); }
   if (ZONES[st.key]) card.append(el('p', { class: 'tiny muted', style: 'margin:0' }, 'The dashed outline on your photo shows where to apply.'));
   body.append(dots, card);

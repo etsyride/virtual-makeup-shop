@@ -16,8 +16,33 @@ Try on makeup on a photo or live with your camera, then buy every product used i
 - **My Makeup Bag**: mark what you own, build looks from it, skip it at checkout
 - Lively design: screen transitions, sparkle and confetti moments, animated welcome, tap feedback and vibration (with an on/off switch; follows the phone's Reduce Motion setting)
 - Lighting preview (daylight, office, golden hour, evening, flash)
-- "Buy all used products" → cart → checkout → order confirmation (demo store, no payment taken)
+- **Shop this look**: every product has Buy buttons for Shopee, Lazada and TikTok Shop (affiliate links), plus a saved Shopping List
 
 Open the app: https://etsyride.github.io/virtual-makeup-shop/
 
 Face tracking: [MediaPipe Face Landmarker](https://ai.google.dev/edge/mediapipe/solutions/vision/face_landmarker) (Apache 2.0), with [face-api](https://github.com/vladmandic/face-api) (MIT) as a fallback. Hair detection: MediaPipe hair segmenter (Apache 2.0). All processing happens on the device.
+
+## Adding your affiliate links
+
+All store links live in [`products.json`](products.json). Each entry is one product in the app:
+
+```json
+"lip|Matte|Rose Pink": {
+  "app_product": "Matte Lipstick – Rose Pink",
+  "brand": "Brand X",
+  "name": "Velvet Lip 05 Rose",
+  "price": "₱299",
+  "shopee": "https://s.shopee.ph/your-affiliate-link",
+  "lazada": "https://c.lazada.com.ph/your-affiliate-link",
+  "tiktok": ""
+}
+```
+
+- Paste the **affiliate link** you create in each store's affiliate dashboard. Links must start with `https://`.
+- Leave a link empty and the app shows a **"Find on …"** button that searches the store for that shade instead (no commission).
+- `brand`, `name` and `price` are optional and shown under the product.
+- `country` (`ph`, `my`, `sg`, `id`, `th`, `vn`) picks which Shopee/Lazada site searches use.
+- Edit the file on GitHub (pencil icon) and commit; the live app picks it up within a few minutes.
+
+The app shows an affiliate disclosure on the product and shopping-list screens. Track clicks and sales in each store's affiliate dashboard.
+

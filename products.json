@@ -1,0 +1,1302 @@
+{
+  "_how_to_use": [
+    "Each entry is one product shown in the app. Fill in the real product you want to recommend for it.",
+    "shopee / lazada / tiktok: paste your AFFILIATE link for that product (it must start with https://). Leave empty to show a search button instead.",
+    "brand, name, price: optional, shown under the product (e.g. \"Brand X\", \"Velvet Lip 05 Rose\", \"₱299\"). Prices change, so keep them approximate or leave them empty.",
+    "country: ph, my, sg, id, th or vn. It sets which Shopee and Lazada site the search buttons use.",
+    "Do not change the keys on the left (like \"lip|Matte|Rose Pink\"); the app uses them to find each product."
+  ],
+  "country": "ph",
+  "products": {
+    "lip|Matte|Rose Pink": {
+      "app_product": "Matte Lipstick – Rose Pink",
+      "category": "Lipstick",
+      "brand": "",
+      "name": "",
+      "price": "",
+      "shopee": "",
+      "lazada": "",
+      "tiktok": ""
+    },
+    "lip|Satin|Rose Pink": {
+      "app_product": "Satin Lipstick – Rose Pink",
+      "category": "Lipstick",
+      "brand": "",
+      "name": "",
+      "price": "",
+      "shopee": "",
+      "lazada": "",
+      "tiktok": ""
+    },
+    "lip|Glossy|Rose Pink": {
+      "app_product": "Lip Gloss – Rose Pink",
+      "category": "Lipstick",
+      "brand": "",
+      "name": "",
+      "price": "",
+      "shopee": "",
+      "lazada": "",
+      "tiktok": ""
+    },
+    "lip|Tint|Rose Pink": {
+      "app_product": "Lip Tint – Rose Pink",
+      "category": "Lipstick",
+      "brand": "",
+      "name": "",
+      "price": "",
+      "shopee": "",
+      "lazada": "",
+      "tiktok": ""
+    },
+    "lip|Matte|Coral Kiss": {
+      "app_product": "Matte Lipstick – Coral Kiss",
+      "category": "Lipstick",
+      "brand": "",
+      "name": "",
+      "price": "",
+      "shopee": "",
+      "lazada": "",
+      "tiktok": ""
+    },
+    "lip|Satin|Coral Kiss": {
+      "app_product": "Satin Lipstick – Coral Kiss",
+      "category": "Lipstick",
+      "brand": "",
+      "name": "",
+      "price": "",
+      "shopee": "",
+      "lazada": "",
+      "tiktok": ""
+    },
+    "lip|Glossy|Coral Kiss": {
+      "app_product": "Lip Gloss – Coral Kiss",
+      "category": "Lipstick",
+      "brand": "",
+      "name": "",
+      "price": "",
+      "shopee": "",
+      "lazada": "",
+      "tiktok": ""
+    },
+    "lip|Tint|Coral Kiss": {
+      "app_product": "Lip Tint – Coral Kiss",
+      "category": "Lipstick",
+      "brand": "",
+      "name": "",
+      "price": "",
+      "shopee": "",
+      "lazada": "",
+      "tiktok": ""
+    },
+    "lip|Matte|Classic Red": {
+      "app_product": "Matte Lipstick – Classic Red",
+      "category": "Lipstick",
+      "brand": "",
+      "name": "",
+      "price": "",
+      "shopee": "",
+      "lazada": "",
+      "tiktok": ""
+    },
+    "lip|Satin|Classic Red": {
+      "app_product": "Satin Lipstick – Classic Red",
+      "category": "Lipstick",
+      "brand": "",
+      "name": "",
+      "price": "",
+      "shopee": "",
+      "lazada": "",
+      "tiktok": ""
+    },
+    "lip|Glossy|Classic Red": {
+      "app_product": "Lip Gloss – Classic Red",
+      "category": "Lipstick",
+      "brand": "",
+      "name": "",
+      "price": "",
+      "shopee": "",
+      "lazada": "",
+      "tiktok": ""
+    },
+    "lip|Tint|Classic Red": {
+      "app_product": "Lip Tint – Classic Red",
+      "category": "Lipstick",
+      "brand": "",
+      "name": "",
+      "price": "",
+      "shopee": "",
+      "lazada": "",
+      "tiktok": ""
+    },
+    "lip|Matte|Berry Crush": {
+      "app_product": "Matte Lipstick – Berry Crush",
+      "category": "Lipstick",
+      "brand": "",
+      "name": "",
+      "price": "",
+      "shopee": "",
+      "lazada": "",
+      "tiktok": ""
+    },
+    "lip|Satin|Berry Crush": {
+      "app_product": "Satin Lipstick – Berry Crush",
+      "category": "Lipstick",
+      "brand": "",
+      "name": "",
+      "price": "",
+      "shopee": "",
+      "lazada": "",
+      "tiktok": ""
+    },
+    "lip|Glossy|Berry Crush": {
+      "app_product": "Lip Gloss – Berry Crush",
+      "category": "Lipstick",
+      "brand": "",
+      "name": "",
+      "price": "",
+      "shopee": "",
+      "lazada": "",
+      "tiktok": ""
+    },
+    "lip|Tint|Berry Crush": {
+      "app_product": "Lip Tint – Berry Crush",
+      "category": "Lipstick",
+      "brand": "",
+      "name": "",
+      "price": "",
+      "shopee": "",
+      "lazada": "",
+      "tiktok": ""
+    },
+    "lip|Matte|Nude Petal": {
+      "app_product": "Matte Lipstick – Nude Petal",
+      "category": "Lipstick",
+      "brand": "",
+      "name": "",
+      "price": "",
+      "shopee": "",
+      "lazada": "",
+      "tiktok": ""
+    },
+    "lip|Satin|Nude Petal": {
+      "app_product": "Satin Lipstick – Nude Petal",
+      "category": "Lipstick",
+      "brand": "",
+      "name": "",
+      "price": "",
+      "shopee": "",
+      "lazada": "",
+      "tiktok": ""
+    },
+    "lip|Glossy|Nude Petal": {
+      "app_product": "Lip Gloss – Nude Petal",
+      "category": "Lipstick",
+      "brand": "",
+      "name": "",
+      "price": "",
+      "shopee": "",
+      "lazada": "",
+      "tiktok": ""
+    },
+    "lip|Tint|Nude Petal": {
+      "app_product": "Lip Tint – Nude Petal",
+      "category": "Lipstick",
+      "brand": "",
+      "name": "",
+      "price": "",
+      "shopee": "",
+      "lazada": "",
+      "tiktok": ""
+    },
+    "lip|Matte|Mauve": {
+      "app_product": "Matte Lipstick – Mauve",
+      "category": "Lipstick",
+      "brand": "",
+      "name": "",
+      "price": "",
+      "shopee": "",
+      "lazada": "",
+      "tiktok": ""
+    },
+    "lip|Satin|Mauve": {
+      "app_product": "Satin Lipstick – Mauve",
+      "category": "Lipstick",
+      "brand": "",
+      "name": "",
+      "price": "",
+      "shopee": "",
+      "lazada": "",
+      "tiktok": ""
+    },
+    "lip|Glossy|Mauve": {
+      "app_product": "Lip Gloss – Mauve",
+      "category": "Lipstick",
+      "brand": "",
+      "name": "",
+      "price": "",
+      "shopee": "",
+      "lazada": "",
+      "tiktok": ""
+    },
+    "lip|Tint|Mauve": {
+      "app_product": "Lip Tint – Mauve",
+      "category": "Lipstick",
+      "brand": "",
+      "name": "",
+      "price": "",
+      "shopee": "",
+      "lazada": "",
+      "tiktok": ""
+    },
+    "lip|Matte|Plum Noir": {
+      "app_product": "Matte Lipstick – Plum Noir",
+      "category": "Lipstick",
+      "brand": "",
+      "name": "",
+      "price": "",
+      "shopee": "",
+      "lazada": "",
+      "tiktok": ""
+    },
+    "lip|Satin|Plum Noir": {
+      "app_product": "Satin Lipstick – Plum Noir",
+      "category": "Lipstick",
+      "brand": "",
+      "name": "",
+      "price": "",
+      "shopee": "",
+      "lazada": "",
+      "tiktok": ""
+    },
+    "lip|Glossy|Plum Noir": {
+      "app_product": "Lip Gloss – Plum Noir",
+      "category": "Lipstick",
+      "brand": "",
+      "name": "",
+      "price": "",
+      "shopee": "",
+      "lazada": "",
+      "tiktok": ""
+    },
+    "lip|Tint|Plum Noir": {
+      "app_product": "Lip Tint – Plum Noir",
+      "category": "Lipstick",
+      "brand": "",
+      "name": "",
+      "price": "",
+      "shopee": "",
+      "lazada": "",
+      "tiktok": ""
+    },
+    "lip|Matte|Hot Pink": {
+      "app_product": "Matte Lipstick – Hot Pink",
+      "category": "Lipstick",
+      "brand": "",
+      "name": "",
+      "price": "",
+      "shopee": "",
+      "lazada": "",
+      "tiktok": ""
+    },
+    "lip|Satin|Hot Pink": {
+      "app_product": "Satin Lipstick – Hot Pink",
+      "category": "Lipstick",
+      "brand": "",
+      "name": "",
+      "price": "",
+      "shopee": "",
+      "lazada": "",
+      "tiktok": ""
+    },
+    "lip|Glossy|Hot Pink": {
+      "app_product": "Lip Gloss – Hot Pink",
+      "category": "Lipstick",
+      "brand": "",
+      "name": "",
+      "price": "",
+      "shopee": "",
+      "lazada": "",
+      "tiktok": ""
+    },
+    "lip|Tint|Hot Pink": {
+      "app_product": "Lip Tint – Hot Pink",
+      "category": "Lipstick",
+      "brand": "",
+      "name": "",
+      "price": "",
+      "shopee": "",
+      "lazada": "",
+      "tiktok": ""
+    },
+    "lipliner|Nude": {
+      "app_product": "Lip Liner – Nude",
+      "category": "Lip Liner",
+      "brand": "",
+      "name": "",
+      "price": "",
+      "shopee": "",
+      "lazada": "",
+      "tiktok": ""
+    },
+    "lipliner|Rose": {
+      "app_product": "Lip Liner – Rose",
+      "category": "Lip Liner",
+      "brand": "",
+      "name": "",
+      "price": "",
+      "shopee": "",
+      "lazada": "",
+      "tiktok": ""
+    },
+    "lipliner|Red": {
+      "app_product": "Lip Liner – Red",
+      "category": "Lip Liner",
+      "brand": "",
+      "name": "",
+      "price": "",
+      "shopee": "",
+      "lazada": "",
+      "tiktok": ""
+    },
+    "lipliner|Berry": {
+      "app_product": "Lip Liner – Berry",
+      "category": "Lip Liner",
+      "brand": "",
+      "name": "",
+      "price": "",
+      "shopee": "",
+      "lazada": "",
+      "tiktok": ""
+    },
+    "lipliner|Brown": {
+      "app_product": "Lip Liner – Brown",
+      "category": "Lip Liner",
+      "brand": "",
+      "name": "",
+      "price": "",
+      "shopee": "",
+      "lazada": "",
+      "tiktok": ""
+    },
+    "blush|Soft Nude": {
+      "app_product": "Blush On – Soft Nude",
+      "category": "Blush",
+      "brand": "",
+      "name": "",
+      "price": "",
+      "shopee": "",
+      "lazada": "",
+      "tiktok": ""
+    },
+    "blush|Warm Beige": {
+      "app_product": "Blush On – Warm Beige",
+      "category": "Blush",
+      "brand": "",
+      "name": "",
+      "price": "",
+      "shopee": "",
+      "lazada": "",
+      "tiktok": ""
+    },
+    "blush|Barely There": {
+      "app_product": "Blush On – Barely There",
+      "category": "Blush",
+      "brand": "",
+      "name": "",
+      "price": "",
+      "shopee": "",
+      "lazada": "",
+      "tiktok": ""
+    },
+    "blush|Toasted": {
+      "app_product": "Blush On – Toasted",
+      "category": "Blush",
+      "brand": "",
+      "name": "",
+      "price": "",
+      "shopee": "",
+      "lazada": "",
+      "tiktok": ""
+    },
+    "blush|Peach Glow": {
+      "app_product": "Blush On – Peach Glow",
+      "category": "Blush",
+      "brand": "",
+      "name": "",
+      "price": "",
+      "shopee": "",
+      "lazada": "",
+      "tiktok": ""
+    },
+    "blush|Apricot": {
+      "app_product": "Blush On – Apricot",
+      "category": "Blush",
+      "brand": "",
+      "name": "",
+      "price": "",
+      "shopee": "",
+      "lazada": "",
+      "tiktok": ""
+    },
+    "blush|Peach Fizz": {
+      "app_product": "Blush On – Peach Fizz",
+      "category": "Blush",
+      "brand": "",
+      "name": "",
+      "price": "",
+      "shopee": "",
+      "lazada": "",
+      "tiktok": ""
+    },
+    "blush|Melon": {
+      "app_product": "Blush On – Melon",
+      "category": "Blush",
+      "brand": "",
+      "name": "",
+      "price": "",
+      "shopee": "",
+      "lazada": "",
+      "tiktok": ""
+    },
+    "blush|Rose Petal": {
+      "app_product": "Blush On – Rose Petal",
+      "category": "Blush",
+      "brand": "",
+      "name": "",
+      "price": "",
+      "shopee": "",
+      "lazada": "",
+      "tiktok": ""
+    },
+    "blush|Dusty Rose": {
+      "app_product": "Blush On – Dusty Rose",
+      "category": "Blush",
+      "brand": "",
+      "name": "",
+      "price": "",
+      "shopee": "",
+      "lazada": "",
+      "tiktok": ""
+    },
+    "blush|Rosewood": {
+      "app_product": "Blush On – Rosewood",
+      "category": "Blush",
+      "brand": "",
+      "name": "",
+      "price": "",
+      "shopee": "",
+      "lazada": "",
+      "tiktok": ""
+    },
+    "blush|Blushing": {
+      "app_product": "Blush On – Blushing",
+      "category": "Blush",
+      "brand": "",
+      "name": "",
+      "price": "",
+      "shopee": "",
+      "lazada": "",
+      "tiktok": ""
+    },
+    "blush|Pink Petal": {
+      "app_product": "Blush On – Pink Petal",
+      "category": "Blush",
+      "brand": "",
+      "name": "",
+      "price": "",
+      "shopee": "",
+      "lazada": "",
+      "tiktok": ""
+    },
+    "blush|Baby Pink": {
+      "app_product": "Blush On – Baby Pink",
+      "category": "Blush",
+      "brand": "",
+      "name": "",
+      "price": "",
+      "shopee": "",
+      "lazada": "",
+      "tiktok": ""
+    },
+    "blush|Fuchsia Flush": {
+      "app_product": "Blush On – Fuchsia Flush",
+      "category": "Blush",
+      "brand": "",
+      "name": "",
+      "price": "",
+      "shopee": "",
+      "lazada": "",
+      "tiktok": ""
+    },
+    "blush|Candy": {
+      "app_product": "Blush On – Candy",
+      "category": "Blush",
+      "brand": "",
+      "name": "",
+      "price": "",
+      "shopee": "",
+      "lazada": "",
+      "tiktok": ""
+    },
+    "blush|Coral Pop": {
+      "app_product": "Blush On – Coral Pop",
+      "category": "Blush",
+      "brand": "",
+      "name": "",
+      "price": "",
+      "shopee": "",
+      "lazada": "",
+      "tiktok": ""
+    },
+    "blush|Sunset Coral": {
+      "app_product": "Blush On – Sunset Coral",
+      "category": "Blush",
+      "brand": "",
+      "name": "",
+      "price": "",
+      "shopee": "",
+      "lazada": "",
+      "tiktok": ""
+    },
+    "blush|Tropical": {
+      "app_product": "Blush On – Tropical",
+      "category": "Blush",
+      "brand": "",
+      "name": "",
+      "price": "",
+      "shopee": "",
+      "lazada": "",
+      "tiktok": ""
+    },
+    "blush|Papaya": {
+      "app_product": "Blush On – Papaya",
+      "category": "Blush",
+      "brand": "",
+      "name": "",
+      "price": "",
+      "shopee": "",
+      "lazada": "",
+      "tiktok": ""
+    },
+    "shadow|Natural": {
+      "app_product": "Eyeshadow Palette – Natural",
+      "category": "Eyeshadow",
+      "brand": "",
+      "name": "",
+      "price": "",
+      "shopee": "",
+      "lazada": "",
+      "tiktok": ""
+    },
+    "shadow|Soft": {
+      "app_product": "Eyeshadow Palette – Soft",
+      "category": "Eyeshadow",
+      "brand": "",
+      "name": "",
+      "price": "",
+      "shopee": "",
+      "lazada": "",
+      "tiktok": ""
+    },
+    "shadow|Glam": {
+      "app_product": "Eyeshadow Palette – Glam",
+      "category": "Eyeshadow",
+      "brand": "",
+      "name": "",
+      "price": "",
+      "shopee": "",
+      "lazada": "",
+      "tiktok": ""
+    },
+    "shadow|Smokey": {
+      "app_product": "Eyeshadow Palette – Smokey",
+      "category": "Eyeshadow",
+      "brand": "",
+      "name": "",
+      "price": "",
+      "shopee": "",
+      "lazada": "",
+      "tiktok": ""
+    },
+    "liner|Black": {
+      "app_product": "Eyeliner – Black",
+      "category": "Eyeliner",
+      "brand": "",
+      "name": "",
+      "price": "",
+      "shopee": "",
+      "lazada": "",
+      "tiktok": ""
+    },
+    "liner|Brown": {
+      "app_product": "Eyeliner – Brown",
+      "category": "Eyeliner",
+      "brand": "",
+      "name": "",
+      "price": "",
+      "shopee": "",
+      "lazada": "",
+      "tiktok": ""
+    },
+    "liner|Burgundy": {
+      "app_product": "Eyeliner – Burgundy",
+      "category": "Eyeliner",
+      "brand": "",
+      "name": "",
+      "price": "",
+      "shopee": "",
+      "lazada": "",
+      "tiktok": ""
+    },
+    "liner|Navy": {
+      "app_product": "Eyeliner – Navy",
+      "category": "Eyeliner",
+      "brand": "",
+      "name": "",
+      "price": "",
+      "shopee": "",
+      "lazada": "",
+      "tiktok": ""
+    },
+    "liner|Purple": {
+      "app_product": "Eyeliner – Purple",
+      "category": "Eyeliner",
+      "brand": "",
+      "name": "",
+      "price": "",
+      "shopee": "",
+      "lazada": "",
+      "tiktok": ""
+    },
+    "lash|Natural": {
+      "app_product": "Eyelash Extender – Natural",
+      "category": "Lashes",
+      "brand": "",
+      "name": "",
+      "price": "",
+      "shopee": "",
+      "lazada": "",
+      "tiktok": ""
+    },
+    "lash|Volume": {
+      "app_product": "Eyelash Extender – Volume",
+      "category": "Lashes",
+      "brand": "",
+      "name": "",
+      "price": "",
+      "shopee": "",
+      "lazada": "",
+      "tiktok": ""
+    },
+    "lash|Cat Eye": {
+      "app_product": "Eyelash Extender – Cat Eye",
+      "category": "Lashes",
+      "brand": "",
+      "name": "",
+      "price": "",
+      "shopee": "",
+      "lazada": "",
+      "tiktok": ""
+    },
+    "lash|Dramatic": {
+      "app_product": "Eyelash Extender – Dramatic",
+      "category": "Lashes",
+      "brand": "",
+      "name": "",
+      "price": "",
+      "shopee": "",
+      "lazada": "",
+      "tiktok": ""
+    },
+    "brow|Blonde": {
+      "app_product": "Brow Pencil – Blonde",
+      "category": "Brows",
+      "brand": "",
+      "name": "",
+      "price": "",
+      "shopee": "",
+      "lazada": "",
+      "tiktok": ""
+    },
+    "brow|Taupe": {
+      "app_product": "Brow Pencil – Taupe",
+      "category": "Brows",
+      "brand": "",
+      "name": "",
+      "price": "",
+      "shopee": "",
+      "lazada": "",
+      "tiktok": ""
+    },
+    "brow|Soft Brown": {
+      "app_product": "Brow Pencil – Soft Brown",
+      "category": "Brows",
+      "brand": "",
+      "name": "",
+      "price": "",
+      "shopee": "",
+      "lazada": "",
+      "tiktok": ""
+    },
+    "brow|Dark Brown": {
+      "app_product": "Brow Pencil – Dark Brown",
+      "category": "Brows",
+      "brand": "",
+      "name": "",
+      "price": "",
+      "shopee": "",
+      "lazada": "",
+      "tiktok": ""
+    },
+    "brow|Ebony": {
+      "app_product": "Brow Pencil – Ebony",
+      "category": "Brows",
+      "brand": "",
+      "name": "",
+      "price": "",
+      "shopee": "",
+      "lazada": "",
+      "tiktok": ""
+    },
+    "brow|Auburn": {
+      "app_product": "Brow Pencil – Auburn",
+      "category": "Brows",
+      "brand": "",
+      "name": "",
+      "price": "",
+      "shopee": "",
+      "lazada": "",
+      "tiktok": ""
+    },
+    "contour|Light|Pearl": {
+      "app_product": "Contour & Highlight Duo – Light / Pearl",
+      "category": "Contour",
+      "brand": "",
+      "name": "",
+      "price": "",
+      "shopee": "",
+      "lazada": "",
+      "tiktok": ""
+    },
+    "contour|Light|Champagne": {
+      "app_product": "Contour & Highlight Duo – Light / Champagne",
+      "category": "Contour",
+      "brand": "",
+      "name": "",
+      "price": "",
+      "shopee": "",
+      "lazada": "",
+      "tiktok": ""
+    },
+    "contour|Light|Rose Gold": {
+      "app_product": "Contour & Highlight Duo – Light / Rose Gold",
+      "category": "Contour",
+      "brand": "",
+      "name": "",
+      "price": "",
+      "shopee": "",
+      "lazada": "",
+      "tiktok": ""
+    },
+    "contour|Light|Bronze Glow": {
+      "app_product": "Contour & Highlight Duo – Light / Bronze Glow",
+      "category": "Contour",
+      "brand": "",
+      "name": "",
+      "price": "",
+      "shopee": "",
+      "lazada": "",
+      "tiktok": ""
+    },
+    "contour|Medium|Pearl": {
+      "app_product": "Contour & Highlight Duo – Medium / Pearl",
+      "category": "Contour",
+      "brand": "",
+      "name": "",
+      "price": "",
+      "shopee": "",
+      "lazada": "",
+      "tiktok": ""
+    },
+    "contour|Medium|Champagne": {
+      "app_product": "Contour & Highlight Duo – Medium / Champagne",
+      "category": "Contour",
+      "brand": "",
+      "name": "",
+      "price": "",
+      "shopee": "",
+      "lazada": "",
+      "tiktok": ""
+    },
+    "contour|Medium|Rose Gold": {
+      "app_product": "Contour & Highlight Duo – Medium / Rose Gold",
+      "category": "Contour",
+      "brand": "",
+      "name": "",
+      "price": "",
+      "shopee": "",
+      "lazada": "",
+      "tiktok": ""
+    },
+    "contour|Medium|Bronze Glow": {
+      "app_product": "Contour & Highlight Duo – Medium / Bronze Glow",
+      "category": "Contour",
+      "brand": "",
+      "name": "",
+      "price": "",
+      "shopee": "",
+      "lazada": "",
+      "tiktok": ""
+    },
+    "contour|Deep|Pearl": {
+      "app_product": "Contour & Highlight Duo – Deep / Pearl",
+      "category": "Contour",
+      "brand": "",
+      "name": "",
+      "price": "",
+      "shopee": "",
+      "lazada": "",
+      "tiktok": ""
+    },
+    "contour|Deep|Champagne": {
+      "app_product": "Contour & Highlight Duo – Deep / Champagne",
+      "category": "Contour",
+      "brand": "",
+      "name": "",
+      "price": "",
+      "shopee": "",
+      "lazada": "",
+      "tiktok": ""
+    },
+    "contour|Deep|Rose Gold": {
+      "app_product": "Contour & Highlight Duo – Deep / Rose Gold",
+      "category": "Contour",
+      "brand": "",
+      "name": "",
+      "price": "",
+      "shopee": "",
+      "lazada": "",
+      "tiktok": ""
+    },
+    "contour|Deep|Bronze Glow": {
+      "app_product": "Contour & Highlight Duo – Deep / Bronze Glow",
+      "category": "Contour",
+      "brand": "",
+      "name": "",
+      "price": "",
+      "shopee": "",
+      "lazada": "",
+      "tiktok": ""
+    },
+    "hair|Natural Black": {
+      "app_product": "Hair Color – Natural Black",
+      "category": "Hair Color",
+      "brand": "",
+      "name": "",
+      "price": "",
+      "shopee": "",
+      "lazada": "",
+      "tiktok": ""
+    },
+    "hair|Dark Brown": {
+      "app_product": "Hair Color – Dark Brown",
+      "category": "Hair Color",
+      "brand": "",
+      "name": "",
+      "price": "",
+      "shopee": "",
+      "lazada": "",
+      "tiktok": ""
+    },
+    "hair|Chocolate Brown": {
+      "app_product": "Hair Color – Chocolate Brown",
+      "category": "Hair Color",
+      "brand": "",
+      "name": "",
+      "price": "",
+      "shopee": "",
+      "lazada": "",
+      "tiktok": ""
+    },
+    "hair|Ash Brown": {
+      "app_product": "Hair Color – Ash Brown",
+      "category": "Hair Color",
+      "brand": "",
+      "name": "",
+      "price": "",
+      "shopee": "",
+      "lazada": "",
+      "tiktok": ""
+    },
+    "hair|Honey Blonde": {
+      "app_product": "Hair Color – Honey Blonde",
+      "category": "Hair Color",
+      "brand": "",
+      "name": "",
+      "price": "",
+      "shopee": "",
+      "lazada": "",
+      "tiktok": ""
+    },
+    "hair|Burgundy": {
+      "app_product": "Hair Color – Burgundy",
+      "category": "Hair Color",
+      "brand": "",
+      "name": "",
+      "price": "",
+      "shopee": "",
+      "lazada": "",
+      "tiktok": ""
+    },
+    "hair|Copper Red": {
+      "app_product": "Hair Color – Copper Red",
+      "category": "Hair Color",
+      "brand": "",
+      "name": "",
+      "price": "",
+      "shopee": "",
+      "lazada": "",
+      "tiktok": ""
+    },
+    "hair|Rose Gold": {
+      "app_product": "Hair Color – Rose Gold",
+      "category": "Hair Color",
+      "brand": "",
+      "name": "",
+      "price": "",
+      "shopee": "",
+      "lazada": "",
+      "tiktok": ""
+    },
+    "hair|Silver Ash": {
+      "app_product": "Hair Color – Silver Ash",
+      "category": "Hair Color",
+      "brand": "",
+      "name": "",
+      "price": "",
+      "shopee": "",
+      "lazada": "",
+      "tiktok": ""
+    },
+    "hair|Pastel Pink": {
+      "app_product": "Hair Color – Pastel Pink",
+      "category": "Hair Color",
+      "brand": "",
+      "name": "",
+      "price": "",
+      "shopee": "",
+      "lazada": "",
+      "tiktok": ""
+    },
+    "hair|Lavender": {
+      "app_product": "Hair Color – Lavender",
+      "category": "Hair Color",
+      "brand": "",
+      "name": "",
+      "price": "",
+      "shopee": "",
+      "lazada": "",
+      "tiktok": ""
+    },
+    "hair|Ocean Blue": {
+      "app_product": "Hair Color – Ocean Blue",
+      "category": "Hair Color",
+      "brand": "",
+      "name": "",
+      "price": "",
+      "shopee": "",
+      "lazada": "",
+      "tiktok": ""
+    },
+    "contacts|Honey": {
+      "app_product": "Color Contacts (monthly) – Honey",
+      "category": "Contacts",
+      "brand": "",
+      "name": "",
+      "price": "",
+      "shopee": "",
+      "lazada": "",
+      "tiktok": ""
+    },
+    "contacts|Hazel": {
+      "app_product": "Color Contacts (monthly) – Hazel",
+      "category": "Contacts",
+      "brand": "",
+      "name": "",
+      "price": "",
+      "shopee": "",
+      "lazada": "",
+      "tiktok": ""
+    },
+    "contacts|Gray": {
+      "app_product": "Color Contacts (monthly) – Gray",
+      "category": "Contacts",
+      "brand": "",
+      "name": "",
+      "price": "",
+      "shopee": "",
+      "lazada": "",
+      "tiktok": ""
+    },
+    "contacts|Blue": {
+      "app_product": "Color Contacts (monthly) – Blue",
+      "category": "Contacts",
+      "brand": "",
+      "name": "",
+      "price": "",
+      "shopee": "",
+      "lazada": "",
+      "tiktok": ""
+    },
+    "contacts|Green": {
+      "app_product": "Color Contacts (monthly) – Green",
+      "category": "Contacts",
+      "brand": "",
+      "name": "",
+      "price": "",
+      "shopee": "",
+      "lazada": "",
+      "tiktok": ""
+    },
+    "contacts|Violet": {
+      "app_product": "Color Contacts (monthly) – Violet",
+      "category": "Contacts",
+      "brand": "",
+      "name": "",
+      "price": "",
+      "shopee": "",
+      "lazada": "",
+      "tiktok": ""
+    },
+    "extra|freckles": {
+      "app_product": "Faux Freckle Pen",
+      "category": "Extras",
+      "brand": "",
+      "name": "",
+      "price": "",
+      "shopee": "",
+      "lazada": "",
+      "tiktok": ""
+    },
+    "extra|glitter": {
+      "app_product": "Face Glitter Gel",
+      "category": "Extras",
+      "brand": "",
+      "name": "",
+      "price": "",
+      "shopee": "",
+      "lazada": "",
+      "tiktok": ""
+    },
+    "acc|Earrings|Pearl Drop": {
+      "app_product": "Earrings – Pearl Drop",
+      "category": "Accessories",
+      "brand": "",
+      "name": "",
+      "price": "",
+      "shopee": "",
+      "lazada": "",
+      "tiktok": ""
+    },
+    "acc|Earrings|Crystal Drop": {
+      "app_product": "Earrings – Crystal Drop",
+      "category": "Accessories",
+      "brand": "",
+      "name": "",
+      "price": "",
+      "shopee": "",
+      "lazada": "",
+      "tiktok": ""
+    },
+    "acc|Earrings|Gold Hoop": {
+      "app_product": "Earrings – Gold Hoop",
+      "category": "Accessories",
+      "brand": "",
+      "name": "",
+      "price": "",
+      "shopee": "",
+      "lazada": "",
+      "tiktok": ""
+    },
+    "acc|Earrings|Flower Stud": {
+      "app_product": "Earrings – Flower Stud",
+      "category": "Accessories",
+      "brand": "",
+      "name": "",
+      "price": "",
+      "shopee": "",
+      "lazada": "",
+      "tiktok": ""
+    },
+    "acc|Earrings|Gold Chandelier": {
+      "app_product": "Earrings – Gold Chandelier",
+      "category": "Accessories",
+      "brand": "",
+      "name": "",
+      "price": "",
+      "shopee": "",
+      "lazada": "",
+      "tiktok": ""
+    },
+    "acc|Earrings|Heart Drop": {
+      "app_product": "Earrings – Heart Drop",
+      "category": "Accessories",
+      "brand": "",
+      "name": "",
+      "price": "",
+      "shopee": "",
+      "lazada": "",
+      "tiktok": ""
+    },
+    "acc|Earrings|Silver Hoop": {
+      "app_product": "Earrings – Silver Hoop",
+      "category": "Accessories",
+      "brand": "",
+      "name": "",
+      "price": "",
+      "shopee": "",
+      "lazada": "",
+      "tiktok": ""
+    },
+    "acc|Earrings|Diamond Stud": {
+      "app_product": "Earrings – Diamond Stud",
+      "category": "Accessories",
+      "brand": "",
+      "name": "",
+      "price": "",
+      "shopee": "",
+      "lazada": "",
+      "tiktok": ""
+    },
+    "acc|Necklace|Pearl Strand": {
+      "app_product": "Necklace – Pearl Strand",
+      "category": "Accessories",
+      "brand": "",
+      "name": "",
+      "price": "",
+      "shopee": "",
+      "lazada": "",
+      "tiktok": ""
+    },
+    "acc|Necklace|Gold Chain": {
+      "app_product": "Necklace – Gold Chain",
+      "category": "Accessories",
+      "brand": "",
+      "name": "",
+      "price": "",
+      "shopee": "",
+      "lazada": "",
+      "tiktok": ""
+    },
+    "acc|Necklace|Heart Pendant": {
+      "app_product": "Necklace – Heart Pendant",
+      "category": "Accessories",
+      "brand": "",
+      "name": "",
+      "price": "",
+      "shopee": "",
+      "lazada": "",
+      "tiktok": ""
+    },
+    "acc|Necklace|Velvet Choker": {
+      "app_product": "Necklace – Velvet Choker",
+      "category": "Accessories",
+      "brand": "",
+      "name": "",
+      "price": "",
+      "shopee": "",
+      "lazada": "",
+      "tiktok": ""
+    },
+    "acc|Hairpin|Pearl Clip": {
+      "app_product": "Hairpin – Pearl Clip",
+      "category": "Accessories",
+      "brand": "",
+      "name": "",
+      "price": "",
+      "shopee": "",
+      "lazada": "",
+      "tiktok": ""
+    },
+    "acc|Hairpin|Crystal Barrette": {
+      "app_product": "Hairpin – Crystal Barrette",
+      "category": "Accessories",
+      "brand": "",
+      "name": "",
+      "price": "",
+      "shopee": "",
+      "lazada": "",
+      "tiktok": ""
+    },
+    "acc|Hairpin|Gold Bow": {
+      "app_product": "Hairpin – Gold Bow",
+      "category": "Accessories",
+      "brand": "",
+      "name": "",
+      "price": "",
+      "shopee": "",
+      "lazada": "",
+      "tiktok": ""
+    },
+    "acc|Headband|Velvet Pink": {
+      "app_product": "Headband – Velvet Pink",
+      "category": "Accessories",
+      "brand": "",
+      "name": "",
+      "price": "",
+      "shopee": "",
+      "lazada": "",
+      "tiktok": ""
+    },
+    "acc|Headband|Pearl Band": {
+      "app_product": "Headband – Pearl Band",
+      "category": "Accessories",
+      "brand": "",
+      "name": "",
+      "price": "",
+      "shopee": "",
+      "lazada": "",
+      "tiktok": ""
+    },
+    "acc|Headband|Black Satin": {
+      "app_product": "Headband – Black Satin",
+      "category": "Accessories",
+      "brand": "",
+      "name": "",
+      "price": "",
+      "shopee": "",
+      "lazada": "",
+      "tiktok": ""
+    },
+    "acc|Glasses|Cat-Eye Frame": {
+      "app_product": "Glasses – Cat-Eye Frame",
+      "category": "Accessories",
+      "brand": "",
+      "name": "",
+      "price": "",
+      "shopee": "",
+      "lazada": "",
+      "tiktok": ""
+    },
+    "acc|Glasses|Round Gold": {
+      "app_product": "Glasses – Round Gold",
+      "category": "Accessories",
+      "brand": "",
+      "name": "",
+      "price": "",
+      "shopee": "",
+      "lazada": "",
+      "tiktok": ""
+    },
+    "acc|Glasses|Rose Tint Aviator": {
+      "app_product": "Glasses – Rose Tint Aviator",
+      "category": "Accessories",
+      "brand": "",
+      "name": "",
+      "price": "",
+      "shopee": "",
+      "lazada": "",
+      "tiktok": ""
+    }
+  }
+}
