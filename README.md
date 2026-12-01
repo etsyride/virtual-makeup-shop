@@ -9,4 +9,4 @@ Try on makeup on a photo or live with your camera, then buy every product used i
 
 Open the app: https://etsyride.github.io/virtual-makeup-shop/
 
-Face tracking: [face-api](https://github.com/vladmandic/face-api) (MIT). Hair detection: MediaPipe hair segmenter (Apache 2.0).
+Face tracking: [MediaPipe Face Landmarker](https://ai.google.dev/edge/mediapipe/solutions/vision/face_landmarker) (Apache 2.0), with [face-api](https://github.com/vladmandic/face-api) (MIT) as a fallback. Hair detection: MediaPipe hair segmenter (Apache 2.0). All processing happens on the device.
