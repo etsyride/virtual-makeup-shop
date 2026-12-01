@@ -247,6 +247,48 @@ video.clip{width:100%;border-radius:14px;background:#000;max-height:60vh}
 .qopt{text-align:left;border:1px solid var(--line);background:var(--surface);border-radius:16px;padding:15px 16px;font-size:16px;font-weight:600}
 .qopt:hover,.qopt.on{border-color:var(--pink);background:var(--surface2)}
 .more{grid-template-columns:repeat(2,1fr)!important}
+/* ---- motion ---- */
+@keyframes inFwd{from{opacity:0;transform:translateX(26px)}}
+@keyframes inBack{from{opacity:0;transform:translateX(-26px)}}
+@keyframes rise{from{opacity:0;transform:translateY(16px)}}
+@keyframes float{50%{transform:translateY(-8px)}}
+@keyframes shimmer{0%,55%{background-position:160% 0}100%{background-position:-60% 0}}
+@keyframes twinkle{0%,100%{opacity:0;transform:scale(.3) rotate(0)}50%{opacity:1;transform:scale(1) rotate(45deg)}}
+@keyframes pop{0%{transform:scale(.82)}60%{transform:scale(1.08)}100%{transform:scale(1)}}
+@keyframes ctaPulse{0%,100%{box-shadow:0 8px 24px -8px var(--pink),inset 0 1px 0 #ffffff55}50%{box-shadow:0 8px 34px -4px var(--pink),0 0 0 6px #ff3d8b22,inset 0 1px 0 #ffffff55}}
+@keyframes stageGlow{0%{box-shadow:0 0 0 0 #ff3d8b00}30%{box-shadow:0 0 0 3px #ff3d8b,0 0 44px 8px #ff3d8b88}100%{box-shadow:0 0 0 0 #ff3d8b00}}
+@keyframes toastIn{from{opacity:0;transform:translate(-50%,18px) scale(.95)}}
+@keyframes sheetUp{from{transform:translateY(40px);opacity:.2}}
+@keyframes fadeIn{from{opacity:0}}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes bounceIn{0%{transform:scale(.3);opacity:0}60%{transform:scale(1.12);opacity:1}100%{transform:scale(1)}}
+.app[data-nav=fwd] .screen:not([hidden]){animation:inFwd .34s cubic-bezier(.2,.8,.2,1) both}
+.app[data-nav=back] .screen:not([hidden]){animation:inBack .3s cubic-bezier(.2,.8,.2,1) both}
+#s-welcome .hero>*{animation:rise .6s cubic-bezier(.2,.8,.2,1) both}
+#s-welcome .hero>:nth-child(2){animation-delay:.08s}#s-welcome .hero>:nth-child(3){animation-delay:.16s}#s-welcome .hero>:nth-child(4){animation-delay:.22s}#s-welcome .hero>:nth-child(5){animation-delay:.28s}#s-welcome .hero>:nth-child(6){animation-delay:.34s}#s-welcome .hero>:nth-child(7){animation-delay:.4s}
+.mirror{animation:float 6s ease-in-out infinite}
+.mirror::after{content:"";position:absolute;inset:0;border-radius:inherit;background:linear-gradient(115deg,transparent 35%,#ffffff55 48%,transparent 62%);background-size:250% 100%;animation:shimmer 5.5s ease-in-out infinite;pointer-events:none}
+.spark{position:absolute;width:16px;height:16px;background:#fff;clip-path:polygon(50% 0,62% 38%,100% 50%,62% 62%,50% 100%,38% 62%,0 50%,38% 38%);animation:twinkle 2.6s ease-in-out infinite;pointer-events:none;filter:drop-shadow(0 0 6px #ff9cc5)}
+.spark.s1{top:8%;left:-6%}.spark.s2{top:22%;right:-8%;animation-delay:.7s;width:12px;height:12px}.spark.s3{bottom:18%;left:-4%;animation-delay:1.3s;width:10px;height:10px}.spark.s4{bottom:6%;right:2%;animation-delay:1.9s}.spark.s5{top:-4%;right:24%;animation-delay:1s;width:9px;height:9px;background:#ffd27a}
+.cta-pulse{animation:ctaPulse 2.6s ease-in-out infinite}
+.btn,.tool,.chip,.sw,.opt,.qopt,.method,.more button,.acts button,.surprise,.fab,.feat3 button,.lookchip,.iconbtn,.qty button,.bagbtn,.slot2{transition:transform .14s cubic-bezier(.2,.8,.2,1),box-shadow .2s,background-color .2s,border-color .2s}
+.btn:active,.tool:active,.chip:active,.sw:active,.opt:active,.qopt:active,.method:active,.more button:active,.acts button:active,.surprise:active,.fab:active,.feat3 button:active,.lookchip:active,.iconbtn:active,.qty button:active,.bagbtn:active,.slot2:active{transform:scale(.95)}
+@media (hover:hover){.tool:hover,.more button:hover,.acts button:hover,.feat3 button:hover,.method:hover,.qopt:hover{transform:translateY(-2px)}}
+.sw.on,.opt.on,.lookchip.on,.qopt.on{animation:pop .32s cubic-bezier(.2,.8,.2,1)}
+.tool.used::after{animation:bounceIn .4s}
+.stage.glow{animation:stageGlow .9s ease}
+.toast{animation:toastIn .3s cubic-bezier(.2,.9,.3,1.25)}
+.sheet{animation:fadeIn .2s}
+.sheet>div{animation:sheetUp .32s cubic-bezier(.2,.8,.2,1)}
+.surprise.spinning svg{animation:spin .5s linear infinite}
+.bigcheck{animation:bounceIn .6s cubic-bezier(.2,.8,.2,1) .1s both}
+.bigcheck svg path{stroke-dasharray:30;stroke-dashoffset:30;animation:draw .5s ease .5s forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+#fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:60}
+.fxbtn{border:0;background:none;color:var(--muted);font-size:12px;padding:4px 8px;border-radius:999px}
+html.nofx *,html.nofx *::before,html.nofx *::after{animation:none!important;transition:none!important}
+html.nofx .bigcheck svg path{stroke-dashoffset:0}
+@media (prefers-reduced-motion:reduce){.bigcheck svg path{stroke-dashoffset:0}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 
@@ -262,6 +304,7 @@ video.clip{width:100%;border-radius:14px;background:#000;max-height:60vh}
       <div><b>Virtual</b><span>Makeup &amp; Shop</span></div>
     </div>
     <div class="mirror" aria-hidden="true">
+      <span class="spark s1"></span><span class="spark s2"></span><span class="spark s3"></span><span class="spark s4"></span><span class="spark s5"></span>
       <svg viewBox="0 0 200 240"><g fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".92">
         <path d="M60 70c0-34 80-34 80 0v46c0 34-20 58-40 58s-40-24-40-58z"/>
         <path d="M74 98q10-6 20 0M106 98q10-6 20 0"/><path d="M78 108q6 4 12 0M110 108q6 4 12 0"/>
@@ -282,9 +325,10 @@ video.clip{width:100%;border-radius:14px;background:#000;max-height:60vh}
       <button data-go="bag"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="4" y="8" width="16" height="12" rx="3"/><path d="M9 8V6a3 3 0 016 0v2"/><path d="M4 13h16"/></svg>My Bag</button>
     </div>
     <div class="stack">
-      <button class="btn" data-go="method">Start Your Makeover <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+      <button class="btn cta-pulse" data-go="method">Start Your Makeover <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
       <div class="row"><button class="btn ghost small grow" id="w-create">Create Account</button><button class="btn ghost small grow" id="w-login">Log In</button></div>
       <p class="demo" id="w-hello"></p>
+      <button class="fxbtn" id="w-fx" aria-pressed="true">✨ Effects &amp; vibration: On</button>
     </div>
   </div>
 </section>
@@ -643,6 +687,7 @@ let skipPop = 0;
 const inHist = () => !!(history.state && history.state.vms);
 const curScreen = () => S.stack[S.stack.length - 1];
 function show(name, push = true) {
+  $('#app').dataset.nav = push ? 'fwd' : 'back';
   document.querySelectorAll('.screen').forEach(s => s.hidden = s.id !== 's-' + name);
   S.overlay = null; S.viewLook = null; if (name !== 'final') S.compare = false;
   if (push && S.stack[S.stack.length - 1] !== name) { S.stack.push(name); try { history.pushState({ vms: S.stack.length }, ''); } catch {} }
@@ -1408,7 +1453,7 @@ cv.addEventListener('pointerup', () => { if (drag?.moved && tool?.id !== 'earrin
 const snap = () => clone({ look: S.look, adj: S.adj, ear: S.earOff });
 function restore(h) { S.look = clone(h.look); S.adj = { ...h.adj }; S.earOff = clone(h.ear); }
 function resetHistory() { S.hist = [{ look: {}, adj: S.adj, ear: S.earOff }].map(clone); if (Object.keys(S.look).length) S.hist.push(snap()); S.hi = S.hist.length - 1; }
-function commit() { S.hist = S.hist.slice(0, S.hi + 1); S.hist.push(snap()); S.hi++; draw(); renderTools(); }
+function commit() { S.hist = S.hist.slice(0, S.hi + 1); S.hist.push(snap()); S.hi++; draw(); renderTools(); glowStage?.(); }
 $('#undo').onclick = () => { if (S.hi > 0) { S.hi--; restore(S.hist[S.hi]); draw(); renderTools(); } };
 $('#redo').onclick = () => { if (S.hi < S.hist.length - 1) { S.hi++; restore(S.hist[S.hi]); draw(); renderTools(); } };
 
@@ -1982,6 +2027,7 @@ function renderColors() {
   best.append(el('p', { class: 'tiny muted', style: 'margin:0' }, 'Tap a shade to add it. Shades that suit you show a ★ Suits you badge in every tool.'));
   body.append(best);
   body.append(el('button', { class: 'btn', onclick: () => { const lk = bestLook(); S.look = { ...S.look, ...lk, acc: { ...(S.look.acc || {}), ...(lk.acc || {}) } }; S.lookName = null; commit(); toast('Your best look is applied'); goBack(); } }, 'Apply My Best Look'));
+  body.lastChild.addEventListener('click', e => { burstAt(e.currentTarget, { n: 26 }); buzz(12); }, true);
   body.append(el('div', { class: 'card' }, el('h3', {}, C.confidence === 'good' ? 'How accurate is this?' : 'Lighting may affect this result'),
     el('p', { class: 'tiny muted', style: 'margin:0;line-height:1.5' }, (C.wb === 'corrected' ? 'We corrected for the color of your lighting using the whites of your eyes. ' : C.wb === 'neutral' ? 'Your lighting looks neutral. ' : 'We couldn’t check your lighting from this photo, so warm or cool light may shift the result. ') + 'For the most accurate reading, use a photo taken facing a window in daylight, without filters or heavy makeup.'),
     el('button', { class: 'btn ghost small', style: 'margin-top:10px', onclick: () => { S.colors = null; openColorsAgain(); } }, 'Analyze again')));
@@ -2441,7 +2487,7 @@ async function surpriseMe() {
   if (spinning) return; spinning = true;
   if (curScreen() !== 'studio') show('studio');
   const keepHair = S.look.hair, btns = document.querySelectorAll('.surprise-btn'), box = $('#st-ai');
-  btns.forEach(b => b.disabled = true); box.hidden = true;
+  btns.forEach(b => { b.disabled = true; b.classList.add('spinning'); }); box.hidden = true;
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches, frames = reduce ? 1 : 10;
   let res;
   for (let i = 0; i < frames; i++) {
@@ -2450,7 +2496,8 @@ async function surpriseMe() {
     navigator.vibrate?.(8);
     await new Promise(r => setTimeout(r, 70 + i * i * 5));
   }
-  S.lookName = null; commit(); spinning = false; btns.forEach(b => b.disabled = false);
+  S.lookName = null; commit(); spinning = false; btns.forEach(b => { b.disabled = false; b.classList.remove('spinning'); });
+  burstAt($('#stage'), { n: 34, speed: 6, shapes: ['star', 'dot', 'heart'] }); buzz([10, 30, 14]);
   box.hidden = false; box.innerHTML = '';
   box.append(el('h3', {}, '🎲 ' + res.name), el('p', { class: 'muted', style: 'margin:0 0 10px;font-size:13px;line-height:1.5' }, productsOf(res.look).map(p => p.name).join(' · ')),
     el('div', { class: 'row' }, el('button', { class: 'btn small grow surprise-btn', onclick: surpriseMe, html: DICE + ' Spin Again' }), el('button', { class: 'btn ghost small', onclick: () => box.hidden = true }, 'Keep It')),
@@ -2501,6 +2548,7 @@ function renderQuiz() {
     return;
   }
   const m = MOODS[quiz.ans[2]], look = quizLook(quiz.ans), title = `${m.persona} ${FOCUS[quiz.ans[1]]}`;
+  setTimeout(() => { confettiRain(110); buzz([12, 40, 18]); }, 120);
   const pal = el('div', { class: 'pal' }); productsOf(look).filter(p => p.kind !== 'acc' && p.kind !== 'lashes').forEach(p => pal.append(el('i', { style: `background:${p.color}`, title: p.name })));
   body.append(el('div', { class: 'card airec', style: 'display:grid;gap:10px;text-align:center;justify-items:center' },
     el('div', { class: 'tiny muted' }, 'YOUR BEAUTY PERSONA'), el('h2', { class: 'qtitle', style: 'margin:0' }, title), el('p', { class: 'muted', style: 'margin:0;line-height:1.5' }, m.desc), pal));
@@ -2527,6 +2575,66 @@ function renderLotd() {
 onShow.welcome = () => renderLotd();
 document.addEventListener('click', e => { const a = e.target.closest('[data-fun]'); if (!a) return; if (a.dataset.fun === 'quiz') openQuiz(); else if (a.dataset.fun === 'surprise') { if (curScreen() === 'tool') { toolBefore = null; dropScreen(); show('studio', false); } surpriseMe(); } else if (a.dataset.fun === 'lotd') tryNamedLook(lookOfDay()); });
 renderLotd();
+
+
+/* ======================================================================
+   Livelier design: confetti & sparkles, stage glow, haptics, effects switch
+   ====================================================================== */
+S.fx = store.get('fx', true);
+const fxOn = () => S.fx && !matchMedia('(prefers-reduced-motion: reduce)').matches;
+function buzz(p) { if (S.fx) try { navigator.vibrate?.(p); } catch {} }
+const FX = { c: null, x: null, parts: [], raf: 0 };
+function fxCanvas() {
+  if (!FX.c) { FX.c = el('canvas', { id: 'fx', 'aria-hidden': 'true' }); document.body.append(FX.c); FX.x = FX.c.getContext('2d'); }
+  const d = Math.min(2, devicePixelRatio || 1), w = Math.round(innerWidth * d), h = Math.round(innerHeight * d);
+  if (FX.c.width !== w || FX.c.height !== h) { FX.c.width = w; FX.c.height = h; }
+  FX.x.setTransform(d, 0, 0, d, 0, 0);
+}
+const FX_COLORS = ['#ff3d8b', '#ff9cc5', '#ffd27a', '#ffffff', '#c2185b', '#f6b26b'];
+function burst(x, y, o = {}) {
+  if (!fxOn()) return; fxCanvas();
+  const n = o.n || 24, shapes = o.shapes || ['star', 'heart', 'dot'], colors = o.colors || FX_COLORS;
+  for (let i = 0; i < n; i++) {
+    const a = (o.dir ?? -Math.PI / 2) + (Math.random() - .5) * (o.spread ?? Math.PI * 2), sp = (o.speed || 6) * (.45 + Math.random() * .8);
+    FX.parts.push({ x: x + (o.w ? (Math.random() - .5) * o.w : 0), y, vx: Math.cos(a) * sp, vy: Math.sin(a) * sp, g: o.g ?? .2, drag: o.drag ?? .97, life: 0, max: (o.life || 55) * (.7 + Math.random() * .6), s: (o.size || 6) * (.6 + Math.random() * .8), rot: Math.random() * 6.28, vr: (Math.random() - .5) * .3, c: colors[Math.floor(Math.random() * colors.length)], sh: shapes[Math.floor(Math.random() * shapes.length)] });
+  }
+  if (!FX.raf) FX.raf = requestAnimationFrame(fxTick);
+}
+function burstAt(elm, o = {}) { if (!elm) return; const r = elm.getBoundingClientRect(); burst(r.left + r.width / 2, r.top + r.height * (o.at ?? .5), o); }
+function confettiRain(n = 140) { if (!fxOn()) return; burst(innerWidth / 2, -10, { n, w: innerWidth, dir: Math.PI / 2, spread: .9, speed: 4, g: .09, drag: .99, life: 150, size: 8, shapes: ['rect', 'rect', 'heart', 'star'] }); }
+function fxShape(x, p) {
+  const s = p.s; x.fillStyle = p.c;
+  if (p.sh === 'dot') { x.beginPath(); x.arc(0, 0, s * .45, 0, 7); x.fill(); }
+  else if (p.sh === 'rect') { x.fillRect(-s * .6, -s * .25, s * 1.2, s * .5); }
+  else if (p.sh === 'heart') { x.beginPath(); x.moveTo(0, s * .5); x.bezierCurveTo(-s, -s * .1, -s * .4, -s * .9, 0, -s * .3); x.bezierCurveTo(s * .4, -s * .9, s, -s * .1, 0, s * .5); x.fill(); }
+  else { x.beginPath(); for (let i = 0; i < 8; i++) { const r = i % 2 ? s * .25 : s * .8, a = i * Math.PI / 4; x.lineTo(Math.cos(a) * r, Math.sin(a) * r); } x.closePath(); x.fill(); }
+}
+function fxTick() {
+  const x = FX.x; x.clearRect(0, 0, innerWidth, innerHeight);
+  FX.parts = FX.parts.filter(p => ++p.life < p.max);
+  for (const p of FX.parts) {
+    p.vx *= p.drag; p.vy = p.vy * p.drag + p.g; p.x += p.vx; p.y += p.vy; p.rot += p.vr;
+    x.save(); x.globalAlpha = Math.min(1, (1 - p.life / p.max) * 1.6); x.translate(p.x, p.y); x.rotate(p.rot); fxShape(x, p); x.restore();
+  }
+  FX.raf = FX.parts.length ? requestAnimationFrame(fxTick) : 0;
+  if (!FX.raf) x.clearRect(0, 0, innerWidth, innerHeight);
+}
+function glowStage() { const st = $('#stage'); if (!st || st.hidden || !fxOn()) return; st.classList.remove('glow'); void st.offsetWidth; st.classList.add('glow'); clearTimeout(glowStage.t); glowStage.t = setTimeout(() => st.classList.remove('glow'), 950); }
+function setFx(on) { S.fx = on; store.set('fx', on); document.documentElement.classList.toggle('nofx', !on); const b = $('#w-fx'); if (b) { b.textContent = on ? '✨ Effects & vibration: On' : 'Effects & vibration: Off'; b.setAttribute('aria-pressed', on ? 'true' : 'false'); } }
+$('#w-fx').onclick = () => { setFx(!S.fx); if (S.fx) { burstAt($('#w-fx'), { n: 16, speed: 4 }); buzz(10); } };
+setFx(S.fx);
+/* light tap feedback on interactive controls */
+document.addEventListener('click', e => { if (e.target.closest('.sw,.opt,.qopt,.tool,.chip,.lookchip,.method,.surprise,.more button,.acts button')) buzz(5); }, true);
+
+/* celebration moments */
+{
+  const applyBtn = $('#t-apply'), oldApply = applyBtn.onclick;
+  applyBtn.onclick = e => { oldApply(e); burstAt($('#stage'), { n: 26, speed: 5.5, at: .55 }); buzz(12); };
+  const oldDone = onShow.done; onShow.done = () => { oldDone(); setTimeout(() => { confettiRain(170); burstAt(document.querySelector('#s-done .bigcheck'), { n: 36, speed: 7 }); buzz([15, 50, 25]); }, 150); };
+  const oldSave = $('#f-save').onclick; $('#f-save').onclick = e => { oldSave(e); burstAt($('#f-save'), { n: 18, shapes: ['heart'], speed: 4.5, spread: Math.PI }); buzz(10); };
+  const oldClip = showClip; showClip = blob => { oldClip(blob); setTimeout(() => burstAt($('#clipbox'), { n: 30, at: .1 }), 80); buzz([10, 40, 10]); };
+  const pAdd = $('#p-add'); pAdd.addEventListener('click', () => { const r = pAdd.getBoundingClientRect(); setTimeout(() => burst(r.left + r.width / 2, r.top, { n: 24, shapes: ['star', 'dot'], spread: Math.PI * .8 }), 50); buzz(12); }, true);
+}
 
 /* ---------- account + my looks (stored on this device) ---------- */
 function openSheet(html) { $('#sheet-body').innerHTML = html; $('#sheet').hidden = false; }

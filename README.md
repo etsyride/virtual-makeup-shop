@@ -14,6 +14,7 @@ Try on makeup on a photo or live with your camera, then buy every product used i
 - **Surprise Me** random look spinner, a 6-question **Style Quiz** with a beauty persona, and a **Look of the Day**
 - **Occasion looks** (everyday, interview, wedding guest, graduation, date night, festival)
 - **My Makeup Bag**: mark what you own, build looks from it, skip it at checkout
+- Lively design: screen transitions, sparkle and confetti moments, animated welcome, tap feedback and vibration (with an on/off switch; follows the phone's Reduce Motion setting)
 - Lighting preview (daylight, office, golden hour, evening, flash)
 - "Buy all used products" → cart → checkout → order confirmation (demo store, no payment taken)
 
