@@ -4,7 +4,8 @@
     "shopee / lazada / tiktok: paste your AFFILIATE link for that product (it must start with https://). Leave empty to show a search button instead.",
     "brand, name, price: optional, shown under the product (e.g. \"Brand X\", \"Velvet Lip 05 Rose\", \"₱299\"). Prices change, so keep them approximate or leave them empty.",
     "country: ph, my, sg, id, th or vn. It sets which Shopee and Lazada site the search buttons use.",
-    "Do not change the keys on the left (like \"lip|Matte|Rose Pink\"); the app uses them to find each product."
+    "Do not change the keys on the left (like \"lip|Matte|Rose Pink\"); the app uses them to find each product.",
+    "Shade matching (optional): \"hex\" is the real product's color as a hex code like \"#b0303a\"; the try-on then shows that color. Contour uses \"hex\" for the contour and \"hex2\" for the highlighter; eyeshadow palettes use \"hexes\", a list of up to 5 colors. One lipstick shade is shared by all finishes, so give its hex once. Send swatch photos to Claude if you want help picking the codes."
   ],
   "country": "ph",
   "products": {
@@ -16,7 +17,8 @@
       "price": "",
       "shopee": "",
       "lazada": "",
-      "tiktok": ""
+      "tiktok": "",
+      "hex": ""
     },
     "lip|Satin|Rose Pink": {
       "app_product": "Satin Lipstick – Rose Pink",
@@ -26,7 +28,8 @@
       "price": "",
       "shopee": "",
       "lazada": "",
-      "tiktok": ""
+      "tiktok": "",
+      "hex": ""
     },
     "lip|Glossy|Rose Pink": {
       "app_product": "Lip Gloss – Rose Pink",
@@ -36,7 +39,8 @@
       "price": "",
       "shopee": "",
       "lazada": "",
-      "tiktok": ""
+      "tiktok": "",
+      "hex": ""
     },
     "lip|Tint|Rose Pink": {
       "app_product": "Lip Tint – Rose Pink",
@@ -46,7 +50,8 @@
       "price": "",
       "shopee": "",
       "lazada": "",
-      "tiktok": ""
+      "tiktok": "",
+      "hex": ""
     },
     "lip|Matte|Coral Kiss": {
       "app_product": "Matte Lipstick – Coral Kiss",
@@ -56,7 +61,8 @@
       "price": "",
       "shopee": "",
       "lazada": "",
-      "tiktok": ""
+      "tiktok": "",
+      "hex": ""
     },
     "lip|Satin|Coral Kiss": {
       "app_product": "Satin Lipstick – Coral Kiss",
@@ -66,7 +72,8 @@
       "price": "",
       "shopee": "",
       "lazada": "",
-      "tiktok": ""
+      "tiktok": "",
+      "hex": ""
     },
     "lip|Glossy|Coral Kiss": {
       "app_product": "Lip Gloss – Coral Kiss",
@@ -76,7 +83,8 @@
       "price": "",
       "shopee": "",
       "lazada": "",
-      "tiktok": ""
+      "tiktok": "",
+      "hex": ""
     },
     "lip|Tint|Coral Kiss": {
       "app_product": "Lip Tint – Coral Kiss",
@@ -86,7 +94,8 @@
       "price": "",
       "shopee": "",
       "lazada": "",
-      "tiktok": ""
+      "tiktok": "",
+      "hex": ""
     },
     "lip|Matte|Classic Red": {
       "app_product": "Matte Lipstick – Classic Red",
@@ -96,7 +105,8 @@
       "price": "",
       "shopee": "",
       "lazada": "",
-      "tiktok": ""
+      "tiktok": "",
+      "hex": ""
     },
     "lip|Satin|Classic Red": {
       "app_product": "Satin Lipstick – Classic Red",
@@ -106,7 +116,8 @@
       "price": "",
       "shopee": "",
       "lazada": "",
-      "tiktok": ""
+      "tiktok": "",
+      "hex": ""
     },
     "lip|Glossy|Classic Red": {
       "app_product": "Lip Gloss – Classic Red",
@@ -116,7 +127,8 @@
       "price": "",
       "shopee": "",
       "lazada": "",
-      "tiktok": ""
+      "tiktok": "",
+      "hex": ""
     },
     "lip|Tint|Classic Red": {
       "app_product": "Lip Tint – Classic Red",
@@ -126,7 +138,8 @@
       "price": "",
       "shopee": "",
       "lazada": "",
-      "tiktok": ""
+      "tiktok": "",
+      "hex": ""
     },
     "lip|Matte|Berry Crush": {
       "app_product": "Matte Lipstick – Berry Crush",
@@ -136,7 +149,8 @@
       "price": "",
       "shopee": "",
       "lazada": "",
-      "tiktok": ""
+      "tiktok": "",
+      "hex": ""
     },
     "lip|Satin|Berry Crush": {
       "app_product": "Satin Lipstick – Berry Crush",
@@ -146,7 +160,8 @@
       "price": "",
       "shopee": "",
       "lazada": "",
-      "tiktok": ""
+      "tiktok": "",
+      "hex": ""
     },
     "lip|Glossy|Berry Crush": {
       "app_product": "Lip Gloss – Berry Crush",
@@ -156,7 +171,8 @@
       "price": "",
       "shopee": "",
       "lazada": "",
-      "tiktok": ""
+      "tiktok": "",
+      "hex": ""
     },
     "lip|Tint|Berry Crush": {
       "app_product": "Lip Tint – Berry Crush",
@@ -166,7 +182,8 @@
       "price": "",
       "shopee": "",
       "lazada": "",
-      "tiktok": ""
+      "tiktok": "",
+      "hex": ""
     },
     "lip|Matte|Nude Petal": {
       "app_product": "Matte Lipstick – Nude Petal",
@@ -176,7 +193,8 @@
       "price": "",
       "shopee": "",
       "lazada": "",
-      "tiktok": ""
+      "tiktok": "",
+      "hex": ""
     },
     "lip|Satin|Nude Petal": {
       "app_product": "Satin Lipstick – Nude Petal",
@@ -186,7 +204,8 @@
       "price": "",
       "shopee": "",
       "lazada": "",
-      "tiktok": ""
+      "tiktok": "",
+      "hex": ""
     },
     "lip|Glossy|Nude Petal": {
       "app_product": "Lip Gloss – Nude Petal",
@@ -196,7 +215,8 @@
       "price": "",
       "shopee": "",
       "lazada": "",
-      "tiktok": ""
+      "tiktok": "",
+      "hex": ""
     },
     "lip|Tint|Nude Petal": {
       "app_product": "Lip Tint – Nude Petal",
@@ -206,7 +226,8 @@
       "price": "",
       "shopee": "",
       "lazada": "",
-      "tiktok": ""
+      "tiktok": "",
+      "hex": ""
     },
     "lip|Matte|Mauve": {
       "app_product": "Matte Lipstick – Mauve",
@@ -216,7 +237,8 @@
       "price": "",
       "shopee": "",
       "lazada": "",
-      "tiktok": ""
+      "tiktok": "",
+      "hex": ""
     },
     "lip|Satin|Mauve": {
       "app_product": "Satin Lipstick – Mauve",
@@ -226,7 +248,8 @@
       "price": "",
       "shopee": "",
       "lazada": "",
-      "tiktok": ""
+      "tiktok": "",
+      "hex": ""
     },
     "lip|Glossy|Mauve": {
       "app_product": "Lip Gloss – Mauve",
@@ -236,7 +259,8 @@
       "price": "",
       "shopee": "",
       "lazada": "",
-      "tiktok": ""
+      "tiktok": "",
+      "hex": ""
     },
     "lip|Tint|Mauve": {
       "app_product": "Lip Tint – Mauve",
@@ -246,7 +270,8 @@
       "price": "",
       "shopee": "",
       "lazada": "",
-      "tiktok": ""
+      "tiktok": "",
+      "hex": ""
     },
     "lip|Matte|Plum Noir": {
       "app_product": "Matte Lipstick – Plum Noir",
@@ -256,7 +281,8 @@
       "price": "",
       "shopee": "",
       "lazada": "",
-      "tiktok": ""
+      "tiktok": "",
+      "hex": ""
     },
     "lip|Satin|Plum Noir": {
       "app_product": "Satin Lipstick – Plum Noir",
@@ -266,7 +292,8 @@
       "price": "",
       "shopee": "",
       "lazada": "",
-      "tiktok": ""
+      "tiktok": "",
+      "hex": ""
     },
     "lip|Glossy|Plum Noir": {
       "app_product": "Lip Gloss – Plum Noir",
@@ -276,7 +303,8 @@
       "price": "",
       "shopee": "",
       "lazada": "",
-      "tiktok": ""
+      "tiktok": "",
+      "hex": ""
     },
     "lip|Tint|Plum Noir": {
       "app_product": "Lip Tint – Plum Noir",
@@ -286,7 +314,8 @@
       "price": "",
       "shopee": "",
       "lazada": "",
-      "tiktok": ""
+      "tiktok": "",
+      "hex": ""
     },
     "lip|Matte|Hot Pink": {
       "app_product": "Matte Lipstick – Hot Pink",
@@ -296,7 +325,8 @@
       "price": "",
       "shopee": "",
       "lazada": "",
-      "tiktok": ""
+      "tiktok": "",
+      "hex": ""
     },
     "lip|Satin|Hot Pink": {
       "app_product": "Satin Lipstick – Hot Pink",
@@ -306,7 +336,8 @@
       "price": "",
       "shopee": "",
       "lazada": "",
-      "tiktok": ""
+      "tiktok": "",
+      "hex": ""
     },
     "lip|Glossy|Hot Pink": {
       "app_product": "Lip Gloss – Hot Pink",
@@ -316,7 +347,8 @@
       "price": "",
       "shopee": "",
       "lazada": "",
-      "tiktok": ""
+      "tiktok": "",
+      "hex": ""
     },
     "lip|Tint|Hot Pink": {
       "app_product": "Lip Tint – Hot Pink",
@@ -326,7 +358,8 @@
       "price": "",
       "shopee": "",
       "lazada": "",
-      "tiktok": ""
+      "tiktok": "",
+      "hex": ""
     },
     "lipliner|Nude": {
       "app_product": "Lip Liner – Nude",
@@ -336,7 +369,8 @@
       "price": "",
       "shopee": "",
       "lazada": "",
-      "tiktok": ""
+      "tiktok": "",
+      "hex": ""
     },
     "lipliner|Rose": {
       "app_product": "Lip Liner – Rose",
@@ -346,7 +380,8 @@
       "price": "",
       "shopee": "",
       "lazada": "",
-      "tiktok": ""
+      "tiktok": "",
+      "hex": ""
     },
     "lipliner|Red": {
       "app_product": "Lip Liner – Red",
@@ -356,7 +391,8 @@
       "price": "",
       "shopee": "",
       "lazada": "",
-      "tiktok": ""
+      "tiktok": "",
+      "hex": ""
     },
     "lipliner|Berry": {
       "app_product": "Lip Liner – Berry",
@@ -366,7 +402,8 @@
       "price": "",
       "shopee": "",
       "lazada": "",
-      "tiktok": ""
+      "tiktok": "",
+      "hex": ""
     },
     "lipliner|Brown": {
       "app_product": "Lip Liner – Brown",
@@ -376,7 +413,8 @@
       "price": "",
       "shopee": "",
       "lazada": "",
-      "tiktok": ""
+      "tiktok": "",
+      "hex": ""
     },
     "blush|Soft Nude": {
       "app_product": "Blush On – Soft Nude",
@@ -386,7 +424,8 @@
       "price": "",
       "shopee": "",
       "lazada": "",
-      "tiktok": ""
+      "tiktok": "",
+      "hex": ""
     },
     "blush|Warm Beige": {
       "app_product": "Blush On – Warm Beige",
@@ -396,7 +435,8 @@
       "price": "",
       "shopee": "",
       "lazada": "",
-      "tiktok": ""
+      "tiktok": "",
+      "hex": ""
     },
     "blush|Barely There": {
       "app_product": "Blush On – Barely There",
@@ -406,7 +446,8 @@
       "price": "",
       "shopee": "",
       "lazada": "",
-      "tiktok": ""
+      "tiktok": "",
+      "hex": ""
     },
     "blush|Toasted": {
       "app_product": "Blush On – Toasted",
@@ -416,7 +457,8 @@
       "price": "",
       "shopee": "",
       "lazada": "",
-      "tiktok": ""
+      "tiktok": "",
+      "hex": ""
     },
     "blush|Peach Glow": {
       "app_product": "Blush On – Peach Glow",
@@ -426,7 +468,8 @@
       "price": "",
       "shopee": "",
       "lazada": "",
-      "tiktok": ""
+      "tiktok": "",
+      "hex": ""
     },
     "blush|Apricot": {
       "app_product": "Blush On – Apricot",
@@ -436,7 +479,8 @@
       "price": "",
       "shopee": "",
       "lazada": "",
-      "tiktok": ""
+      "tiktok": "",
+      "hex": ""
     },
     "blush|Peach Fizz": {
       "app_product": "Blush On – Peach Fizz",
@@ -446,7 +490,8 @@
       "price": "",
       "shopee": "",
       "lazada": "",
-      "tiktok": ""
+      "tiktok": "",
+      "hex": ""
     },
     "blush|Melon": {
       "app_product": "Blush On – Melon",
@@ -456,7 +501,8 @@
       "price": "",
       "shopee": "",
       "lazada": "",
-      "tiktok": ""
+      "tiktok": "",
+      "hex": ""
     },
     "blush|Rose Petal": {
       "app_product": "Blush On – Rose Petal",
@@ -466,7 +512,8 @@
       "price": "",
       "shopee": "",
       "lazada": "",
-      "tiktok": ""
+      "tiktok": "",
+      "hex": ""
     },
     "blush|Dusty Rose": {
       "app_product": "Blush On – Dusty Rose",
@@ -476,7 +523,8 @@
       "price": "",
       "shopee": "",
       "lazada": "",
-      "tiktok": ""
+      "tiktok": "",
+      "hex": ""
     },
     "blush|Rosewood": {
       "app_product": "Blush On – Rosewood",
@@ -486,7 +534,8 @@
       "price": "",
       "shopee": "",
       "lazada": "",
-      "tiktok": ""
+      "tiktok": "",
+      "hex": ""
     },
     "blush|Blushing": {
       "app_product": "Blush On – Blushing",
@@ -496,7 +545,8 @@
       "price": "",
       "shopee": "",
       "lazada": "",
-      "tiktok": ""
+      "tiktok": "",
+      "hex": ""
     },
     "blush|Pink Petal": {
       "app_product": "Blush On – Pink Petal",
@@ -506,7 +556,8 @@
       "price": "",
       "shopee": "",
       "lazada": "",
-      "tiktok": ""
+      "tiktok": "",
+      "hex": ""
     },
     "blush|Baby Pink": {
       "app_product": "Blush On – Baby Pink",
@@ -516,7 +567,8 @@
       "price": "",
       "shopee": "",
       "lazada": "",
-      "tiktok": ""
+      "tiktok": "",
+      "hex": ""
     },
     "blush|Fuchsia Flush": {
       "app_product": "Blush On – Fuchsia Flush",
@@ -526,7 +578,8 @@
       "price": "",
       "shopee": "",
       "lazada": "",
-      "tiktok": ""
+      "tiktok": "",
+      "hex": ""
     },
     "blush|Candy": {
       "app_product": "Blush On – Candy",
@@ -536,7 +589,8 @@
       "price": "",
       "shopee": "",
       "lazada": "",
-      "tiktok": ""
+      "tiktok": "",
+      "hex": ""
     },
     "blush|Coral Pop": {
       "app_product": "Blush On – Coral Pop",
@@ -546,7 +600,8 @@
       "price": "",
       "shopee": "",
       "lazada": "",
-      "tiktok": ""
+      "tiktok": "",
+      "hex": ""
     },
     "blush|Sunset Coral": {
       "app_product": "Blush On – Sunset Coral",
@@ -556,7 +611,8 @@
       "price": "",
       "shopee": "",
       "lazada": "",
-      "tiktok": ""
+      "tiktok": "",
+      "hex": ""
     },
     "blush|Tropical": {
       "app_product": "Blush On – Tropical",
@@ -566,7 +622,8 @@
       "price": "",
       "shopee": "",
       "lazada": "",
-      "tiktok": ""
+      "tiktok": "",
+      "hex": ""
     },
     "blush|Papaya": {
       "app_product": "Blush On – Papaya",
@@ -576,7 +633,8 @@
       "price": "",
       "shopee": "",
       "lazada": "",
-      "tiktok": ""
+      "tiktok": "",
+      "hex": ""
     },
     "shadow|Natural": {
       "app_product": "Eyeshadow Palette – Natural",
@@ -586,7 +644,8 @@
       "price": "",
       "shopee": "",
       "lazada": "",
-      "tiktok": ""
+      "tiktok": "",
+      "hexes": []
     },
     "shadow|Soft": {
       "app_product": "Eyeshadow Palette – Soft",
@@ -596,7 +655,8 @@
       "price": "",
       "shopee": "",
       "lazada": "",
-      "tiktok": ""
+      "tiktok": "",
+      "hexes": []
     },
     "shadow|Glam": {
       "app_product": "Eyeshadow Palette – Glam",
@@ -606,7 +666,8 @@
       "price": "",
       "shopee": "",
       "lazada": "",
-      "tiktok": ""
+      "tiktok": "",
+      "hexes": []
     },
     "shadow|Smokey": {
       "app_product": "Eyeshadow Palette – Smokey",
@@ -616,7 +677,8 @@
       "price": "",
       "shopee": "",
       "lazada": "",
-      "tiktok": ""
+      "tiktok": "",
+      "hexes": []
     },
     "liner|Black": {
       "app_product": "Eyeliner – Black",
@@ -626,7 +688,8 @@
       "price": "",
       "shopee": "",
       "lazada": "",
-      "tiktok": ""
+      "tiktok": "",
+      "hex": ""
     },
     "liner|Brown": {
       "app_product": "Eyeliner – Brown",
@@ -636,7 +699,8 @@
       "price": "",
       "shopee": "",
       "lazada": "",
-      "tiktok": ""
+      "tiktok": "",
+      "hex": ""
     },
     "liner|Burgundy": {
       "app_product": "Eyeliner – Burgundy",
@@ -646,7 +710,8 @@
       "price": "",
       "shopee": "",
       "lazada": "",
-      "tiktok": ""
+      "tiktok": "",
+      "hex": ""
     },
     "liner|Navy": {
       "app_product": "Eyeliner – Navy",
@@ -656,7 +721,8 @@
       "price": "",
       "shopee": "",
       "lazada": "",
-      "tiktok": ""
+      "tiktok": "",
+      "hex": ""
     },
     "liner|Purple": {
       "app_product": "Eyeliner – Purple",
@@ -666,7 +732,8 @@
       "price": "",
       "shopee": "",
       "lazada": "",
-      "tiktok": ""
+      "tiktok": "",
+      "hex": ""
     },
     "lash|Natural": {
       "app_product": "Eyelash Extender – Natural",
@@ -716,7 +783,8 @@
       "price": "",
       "shopee": "",
       "lazada": "",
-      "tiktok": ""
+      "tiktok": "",
+      "hex": ""
     },
     "brow|Taupe": {
       "app_product": "Brow Pencil – Taupe",
@@ -726,7 +794,8 @@
       "price": "",
       "shopee": "",
       "lazada": "",
-      "tiktok": ""
+      "tiktok": "",
+      "hex": ""
     },
     "brow|Soft Brown": {
       "app_product": "Brow Pencil – Soft Brown",
@@ -736,7 +805,8 @@
       "price": "",
       "shopee": "",
       "lazada": "",
-      "tiktok": ""
+      "tiktok": "",
+      "hex": ""
     },
     "brow|Dark Brown": {
       "app_product": "Brow Pencil – Dark Brown",
@@ -746,7 +816,8 @@
       "price": "",
       "shopee": "",
       "lazada": "",
-      "tiktok": ""
+      "tiktok": "",
+      "hex": ""
     },
     "brow|Ebony": {
       "app_product": "Brow Pencil – Ebony",
@@ -756,7 +827,8 @@
       "price": "",
       "shopee": "",
       "lazada": "",
-      "tiktok": ""
+      "tiktok": "",
+      "hex": ""
     },
     "brow|Auburn": {
       "app_product": "Brow Pencil – Auburn",
@@ -766,7 +838,8 @@
       "price": "",
       "shopee": "",
       "lazada": "",
-      "tiktok": ""
+      "tiktok": "",
+      "hex": ""
     },
     "contour|Light|Pearl": {
       "app_product": "Contour & Highlight Duo – Light / Pearl",
@@ -776,7 +849,9 @@
       "price": "",
       "shopee": "",
       "lazada": "",
-      "tiktok": ""
+      "tiktok": "",
+      "hex": "",
+      "hex2": ""
     },
     "contour|Light|Champagne": {
       "app_product": "Contour & Highlight Duo – Light / Champagne",
@@ -786,7 +861,9 @@
       "price": "",
       "shopee": "",
       "lazada": "",
-      "tiktok": ""
+      "tiktok": "",
+      "hex": "",
+      "hex2": ""
     },
     "contour|Light|Rose Gold": {
       "app_product": "Contour & Highlight Duo – Light / Rose Gold",
@@ -796,7 +873,9 @@
       "price": "",
       "shopee": "",
       "lazada": "",
-      "tiktok": ""
+      "tiktok": "",
+      "hex": "",
+      "hex2": ""
     },
     "contour|Light|Bronze Glow": {
       "app_product": "Contour & Highlight Duo – Light / Bronze Glow",
@@ -806,7 +885,9 @@
       "price": "",
       "shopee": "",
       "lazada": "",
-      "tiktok": ""
+      "tiktok": "",
+      "hex": "",
+      "hex2": ""
     },
     "contour|Medium|Pearl": {
       "app_product": "Contour & Highlight Duo – Medium / Pearl",
@@ -816,7 +897,9 @@
       "price": "",
       "shopee": "",
       "lazada": "",
-      "tiktok": ""
+      "tiktok": "",
+      "hex": "",
+      "hex2": ""
     },
     "contour|Medium|Champagne": {
       "app_product": "Contour & Highlight Duo – Medium / Champagne",
@@ -826,7 +909,9 @@
       "price": "",
       "shopee": "",
       "lazada": "",
-      "tiktok": ""
+      "tiktok": "",
+      "hex": "",
+      "hex2": ""
     },
     "contour|Medium|Rose Gold": {
       "app_product": "Contour & Highlight Duo – Medium / Rose Gold",
@@ -836,7 +921,9 @@
       "price": "",
       "shopee": "",
       "lazada": "",
-      "tiktok": ""
+      "tiktok": "",
+      "hex": "",
+      "hex2": ""
     },
     "contour|Medium|Bronze Glow": {
       "app_product": "Contour & Highlight Duo – Medium / Bronze Glow",
@@ -846,7 +933,9 @@
       "price": "",
       "shopee": "",
       "lazada": "",
-      "tiktok": ""
+      "tiktok": "",
+      "hex": "",
+      "hex2": ""
     },
     "contour|Deep|Pearl": {
       "app_product": "Contour & Highlight Duo – Deep / Pearl",
@@ -856,7 +945,9 @@
       "price": "",
       "shopee": "",
       "lazada": "",
-      "tiktok": ""
+      "tiktok": "",
+      "hex": "",
+      "hex2": ""
     },
     "contour|Deep|Champagne": {
       "app_product": "Contour & Highlight Duo – Deep / Champagne",
@@ -866,7 +957,9 @@
       "price": "",
       "shopee": "",
       "lazada": "",
-      "tiktok": ""
+      "tiktok": "",
+      "hex": "",
+      "hex2": ""
     },
     "contour|Deep|Rose Gold": {
       "app_product": "Contour & Highlight Duo – Deep / Rose Gold",
@@ -876,7 +969,9 @@
       "price": "",
       "shopee": "",
       "lazada": "",
-      "tiktok": ""
+      "tiktok": "",
+      "hex": "",
+      "hex2": ""
     },
     "contour|Deep|Bronze Glow": {
       "app_product": "Contour & Highlight Duo – Deep / Bronze Glow",
@@ -886,7 +981,9 @@
       "price": "",
       "shopee": "",
       "lazada": "",
-      "tiktok": ""
+      "tiktok": "",
+      "hex": "",
+      "hex2": ""
     },
     "hair|Natural Black": {
       "app_product": "Hair Color – Natural Black",
@@ -896,7 +993,8 @@
       "price": "",
       "shopee": "",
       "lazada": "",
-      "tiktok": ""
+      "tiktok": "",
+      "hex": ""
     },
     "hair|Dark Brown": {
       "app_product": "Hair Color – Dark Brown",
@@ -906,7 +1004,8 @@
       "price": "",
       "shopee": "",
       "lazada": "",
-      "tiktok": ""
+      "tiktok": "",
+      "hex": ""
     },
     "hair|Chocolate Brown": {
       "app_product": "Hair Color – Chocolate Brown",
@@ -916,7 +1015,8 @@
       "price": "",
       "shopee": "",
       "lazada": "",
-      "tiktok": ""
+      "tiktok": "",
+      "hex": ""
     },
     "hair|Ash Brown": {
       "app_product": "Hair Color – Ash Brown",
@@ -926,7 +1026,8 @@
       "price": "",
       "shopee": "",
       "lazada": "",
-      "tiktok": ""
+      "tiktok": "",
+      "hex": ""
     },
     "hair|Honey Blonde": {
       "app_product": "Hair Color – Honey Blonde",
@@ -936,7 +1037,8 @@
       "price": "",
       "shopee": "",
       "lazada": "",
-      "tiktok": ""
+      "tiktok": "",
+      "hex": ""
     },
     "hair|Burgundy": {
       "app_product": "Hair Color – Burgundy",
@@ -946,7 +1048,8 @@
       "price": "",
       "shopee": "",
       "lazada": "",
-      "tiktok": ""
+      "tiktok": "",
+      "hex": ""
     },
     "hair|Copper Red": {
       "app_product": "Hair Color – Copper Red",
@@ -956,7 +1059,8 @@
       "price": "",
       "shopee": "",
       "lazada": "",
-      "tiktok": ""
+      "tiktok": "",
+      "hex": ""
     },
     "hair|Rose Gold": {
       "app_product": "Hair Color – Rose Gold",
@@ -966,7 +1070,8 @@
       "price": "",
       "shopee": "",
       "lazada": "",
-      "tiktok": ""
+      "tiktok": "",
+      "hex": ""
     },
     "hair|Silver Ash": {
       "app_product": "Hair Color – Silver Ash",
@@ -976,7 +1081,8 @@
       "price": "",
       "shopee": "",
       "lazada": "",
-      "tiktok": ""
+      "tiktok": "",
+      "hex": ""
     },
     "hair|Pastel Pink": {
       "app_product": "Hair Color – Pastel Pink",
@@ -986,7 +1092,8 @@
       "price": "",
       "shopee": "",
       "lazada": "",
-      "tiktok": ""
+      "tiktok": "",
+      "hex": ""
     },
     "hair|Lavender": {
       "app_product": "Hair Color – Lavender",
@@ -996,7 +1103,8 @@
       "price": "",
       "shopee": "",
       "lazada": "",
-      "tiktok": ""
+      "tiktok": "",
+      "hex": ""
     },
     "hair|Ocean Blue": {
       "app_product": "Hair Color – Ocean Blue",
@@ -1006,7 +1114,8 @@
       "price": "",
       "shopee": "",
       "lazada": "",
-      "tiktok": ""
+      "tiktok": "",
+      "hex": ""
     },
     "contacts|Honey": {
       "app_product": "Color Contacts (monthly) – Honey",
@@ -1016,7 +1125,8 @@
       "price": "",
       "shopee": "",
       "lazada": "",
-      "tiktok": ""
+      "tiktok": "",
+      "hex": ""
     },
     "contacts|Hazel": {
       "app_product": "Color Contacts (monthly) – Hazel",
@@ -1026,7 +1136,8 @@
       "price": "",
       "shopee": "",
       "lazada": "",
-      "tiktok": ""
+      "tiktok": "",
+      "hex": ""
     },
     "contacts|Gray": {
       "app_product": "Color Contacts (monthly) – Gray",
@@ -1036,7 +1147,8 @@
       "price": "",
       "shopee": "",
       "lazada": "",
-      "tiktok": ""
+      "tiktok": "",
+      "hex": ""
     },
     "contacts|Blue": {
       "app_product": "Color Contacts (monthly) – Blue",
@@ -1046,7 +1158,8 @@
       "price": "",
       "shopee": "",
       "lazada": "",
-      "tiktok": ""
+      "tiktok": "",
+      "hex": ""
     },
     "contacts|Green": {
       "app_product": "Color Contacts (monthly) – Green",
@@ -1056,7 +1169,8 @@
       "price": "",
       "shopee": "",
       "lazada": "",
-      "tiktok": ""
+      "tiktok": "",
+      "hex": ""
     },
     "contacts|Violet": {
       "app_product": "Color Contacts (monthly) – Violet",
@@ -1066,7 +1180,8 @@
       "price": "",
       "shopee": "",
       "lazada": "",
-      "tiktok": ""
+      "tiktok": "",
+      "hex": ""
     },
     "extra|freckles": {
       "app_product": "Faux Freckle Pen",

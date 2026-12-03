@@ -44,5 +44,15 @@ All store links live in [`products.json`](products.json). Each entry is one prod
 - `country` (`ph`, `my`, `sg`, `id`, `th`, `vn`) picks which Shopee/Lazada site searches use.
 - Edit the file on GitHub (pencil icon) and commit; the live app picks it up within a few minutes.
 
+### Matching the try-on to the real product
+
+Add the real product's color as a hex code and the try-on uses it instead of the app's built-in shade:
+
+- `"hex": "#b0303a"` for lipstick, lip liner, blush, eyeliner, brows, hair color and contacts (one lipstick shade is shared by all finishes);
+- `"hex"` (contour) and `"hex2"` (highlighter) for contour duos;
+- `"hexes": ["#d18f84", "#ef7fa6", ...]` for an eyeshadow palette (up to 5 colors, in the app's order).
+
+Invalid values are ignored.
+
 The app shows an affiliate disclosure on the product and shopping-list screens. Track clicks and sales in each store's affiliate dashboard.
 

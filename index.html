@@ -690,7 +690,25 @@ const SHOP_DOMAINS = {
 };
 const SHOPS = [['shopee', 'Shopee', '#ee4d2d'], ['lazada', 'Lazada', '#0f146d'], ['tiktok', 'TikTok Shop', '#25f4ee']];
 let AFF = { country: 'ph', products: {} };
-fetch('products.json', { cache: 'no-cache' }).then(r => r.ok ? r.json() : null).then(j => { if (j && typeof j === 'object') { AFF = { country: SHOP_DOMAINS[j.country] ? j.country : 'ph', products: j.products || {} }; const cur = typeof curScreen === 'function' && curScreen(); if (cur && onShow[cur] && ['products', 'cart', 'tool'].includes(cur)) onShow[cur](); } }).catch(() => {});
+fetch('products.json', { cache: 'no-cache' }).then(r => r.ok ? r.json() : null).then(j => { if (j && typeof j === 'object') { AFF = { country: SHOP_DOMAINS[j.country] ? j.country : 'ph', products: j.products || {} }; applyShadeOverrides(); const cur = typeof curScreen === 'function' && curScreen(); if (cur && onShow[cur] && ['products', 'cart', 'tool'].includes(cur)) onShow[cur](); } }).catch(() => {});
+/* real-product shade matching: a "hex" in products.json repaints that shade in the try-on */
+function applyShadeOverrides() {
+  const isHex = h => typeof h === 'string' && /^#[0-9a-f]{6}$/i.test(h.trim()), set = (list, name, hex) => { const e = list.find(x => x[0] === name); if (e && isHex(hex)) e[1] = hex.trim().toLowerCase(); };
+  let n = 0;
+  for (const [id, e] of Object.entries(AFF.products)) {
+    if (!e || typeof e !== 'object') continue;
+    const [k, a, b] = id.split('|'), before = n;
+    if (isHex(e.hex)) {
+      n++;
+      if (k === 'lip') set(LIP_SHADES, b, e.hex); else if (k === 'lipliner') set(LIPLINER, a, e.hex); else if (k === 'liner') set(LINER_COLORS, a, e.hex);
+      else if (k === 'brow') set(BROWS, a, e.hex); else if (k === 'hair') set(HAIR, a, e.hex); else if (k === 'contacts') set(CONTACTS, a, e.hex);
+      else if (k === 'blush') Object.values(BLUSH).forEach(l => set(l, a, e.hex)); else if (k === 'contour') set(CONTOUR, a, e.hex); else n--;
+    }
+    if (k === 'contour' && isHex(e.hex2)) { set(HIGHLIGHT, b, e.hex2); n++; }
+    if (k === 'shadow' && SHADOW[a] && Array.isArray(e.hexes)) e.hexes.slice(0, SHADOW[a].shades.length).forEach((h, i) => { if (isHex(h)) { SHADOW[a].shades[i][1] = h.trim().toLowerCase(); n++; } });
+  }
+  if (n) { suitCache = null; S.hairCache && (S.hairCache.key = null); draw(); }
+}
 const SEARCH_TERMS = { lashes: n => n.replace('Eyelash Extender – ', '') + ' false eyelashes', contour: () => 'contour highlight palette', contacts: n => n.replace(/Color Contacts \(monthly\) – /, '') + ' color contact lens', extras: n => /glitter/i.test(n) ? 'face glitter gel' : 'freckle pen' };
 function searchTerm(p) { return (SEARCH_TERMS[p.kind] ? SEARCH_TERMS[p.kind](p.name) : p.name.replace(' – ', ' ')).toLowerCase(); }
 const okUrl = u => typeof u === 'string' && /^https:\/\/[^\s"'<>]+$/.test(u);
