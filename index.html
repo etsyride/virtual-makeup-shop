@@ -56,9 +56,10 @@ button{cursor:pointer}
 .logo svg{width:52px;height:52px}
 .logo b{display:block;font-size:30px;line-height:1;font-weight:800;letter-spacing:-.01em}
 .logo span{display:block;font-size:20px;font-weight:600;color:var(--ink)}
-.mirror{width:min(62%,250px);aspect-ratio:3/4;border-radius:50% 50% 46% 46%/40% 40% 30% 30%;border:2px solid #ff7ab380;position:relative;
-  background:radial-gradient(circle at 50% 38%,#ffd1e4 0%,#ff7ab3 30%,#a0174f 70%,#3c0d2b 100%);box-shadow:0 0 60px -6px #ff3d8b99,inset 0 0 40px #0006;max-width:100%}
-.mirror svg{position:absolute;inset:8% 10%;width:80%;height:84%}
+.mirror{width:min(68%,280px);position:relative;max-width:100%}
+.mirror::before{content:"";position:absolute;left:-10%;right:-10%;top:6%;bottom:-2%;border-radius:50%;background:radial-gradient(closest-side,#ff9cc5cc,#ff3d8b55 55%,transparent);z-index:0;pointer-events:none}
+.mirror img{position:relative;z-index:1;display:block;width:100%;height:auto;-webkit-mask-image:linear-gradient(#000 80%,transparent);mask-image:linear-gradient(#000 80%,transparent);filter:drop-shadow(0 10px 24px #ff3d8b55)}
+.mirror .spark{z-index:2}
 .tagline{text-align:center;color:var(--ink);opacity:.9;font-size:15px;margin:0}
 .feat3{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;width:100%}
 .feat3 button{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:10px 4px;display:grid;justify-items:center;gap:4px;font-size:12px}
@@ -278,7 +279,6 @@ video.clip{width:100%;border-radius:14px;background:#000;max-height:60vh}
 #s-welcome .hero>*{animation:rise .6s cubic-bezier(.2,.8,.2,1) both}
 #s-welcome .hero>:nth-child(2){animation-delay:.08s}#s-welcome .hero>:nth-child(3){animation-delay:.16s}#s-welcome .hero>:nth-child(4){animation-delay:.22s}#s-welcome .hero>:nth-child(5){animation-delay:.28s}#s-welcome .hero>:nth-child(6){animation-delay:.34s}#s-welcome .hero>:nth-child(7){animation-delay:.4s}
 .mirror{animation:float 6s ease-in-out infinite}
-.mirror::after{content:"";position:absolute;inset:0;border-radius:inherit;background:linear-gradient(115deg,transparent 35%,#ffffff55 48%,transparent 62%);background-size:250% 100%;animation:shimmer 5.5s ease-in-out 3;pointer-events:none}
 .spark{position:absolute;width:16px;height:16px;background:#fff;clip-path:polygon(50% 0,62% 38%,100% 50%,62% 62%,50% 100%,38% 62%,0 50%,38% 38%);animation:twinkle 2.6s ease-in-out infinite;pointer-events:none;filter:drop-shadow(0 0 6px #ff9cc5)}
 .spark.s1{top:8%;left:-6%}.spark.s2{top:22%;right:-8%;animation-delay:.7s;width:12px;height:12px}.spark.s3{bottom:18%;left:-4%;animation-delay:1.3s;width:10px;height:10px}.spark.s4{bottom:6%;right:2%;animation-delay:1.9s}.spark.s5{top:-4%;right:24%;animation-delay:1s;width:9px;height:9px;background:#ffd27a}
 .cta-pulse{position:relative}
@@ -327,15 +327,7 @@ html.nofx .bigcheck svg path{stroke-dashoffset:0}
     </div>
     <div class="mirror" aria-hidden="true">
       <span class="spark s1"></span><span class="spark s2"></span><span class="spark s3"></span><span class="spark s4"></span><span class="spark s5"></span>
-      <svg viewBox="0 0 200 240"><g fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".92">
-        <path d="M60 70c0-34 80-34 80 0v46c0 34-20 58-40 58s-40-24-40-58z"/>
-        <path d="M74 98q10-6 20 0M106 98q10-6 20 0"/><path d="M78 108q6 4 12 0M110 108q6 4 12 0"/>
-        <path d="M100 112v22q-4 4 2 4"/></g>
-        <path d="M86 150q14-8 28 0q-14 12-28 0z" fill="#c2185b"/>
-        <circle cx="74" cy="128" r="11" fill="#ff7ab3" opacity=".55"/><circle cx="126" cy="128" r="11" fill="#ff7ab3" opacity=".55"/>
-        <path d="M56 70c-6 30-4 90-24 120M144 70c6 30 4 90 24 120M60 66c10-40 70-44 84 0" stroke="#5a1a1a" stroke-width="10" fill="none" stroke-linecap="round" opacity=".7"/>
-        <circle cx="58" cy="140" r="5" fill="#ffe08a"/><circle cx="58" cy="154" r="7" fill="#fff"/><circle cx="142" cy="140" r="5" fill="#ffe08a"/><circle cx="142" cy="154" r="7" fill="#fff"/>
-      </svg>
+      <img src="hero.webp" alt="" width="740" height="900" decoding="async" fetchpriority="high">
     </div>
     <p class="tagline">Try Makeup · Create Your Look · Shop the Products</p>
     <div class="lotd" id="w-lotd"></div>
