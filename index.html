@@ -97,7 +97,7 @@ button{cursor:pointer}
 .stage.mirror-x canvas{transform:scaleX(-1)}
 .stage .float{position:absolute;display:grid;gap:8px}
 .stage .tl{left:10px;top:10px} .stage .tr{right:10px;top:10px} .stage .br{right:10px;bottom:10px} .stage .bl{left:10px;bottom:10px}
-.fab{width:38px;height:38px;border-radius:50%;border:0;background:#1d0a17cc;color:#fff;display:grid;place-items:center;backdrop-filter:blur(6px)}
+.fab{width:38px;height:38px;border-radius:50%;border:0;background:#1d0a17e0;color:#fff;display:grid;place-items:center}
 .fab svg{width:20px;height:20px}
 .fab.on{background:var(--pink)}
 .badge{position:absolute;padding:4px 10px;border-radius:999px;font-size:12px;font-weight:700;background:#1d0a17cc;color:#fff}
@@ -231,7 +231,7 @@ input[type=range]{flex:1;accent-color:var(--pink);height:24px}
 .rec{position:absolute;left:50%;top:10px;transform:translateX(-50%);background:#e0243f;color:#fff;font-weight:700;font-size:12px;padding:4px 10px;border-radius:999px}
 .fab.recon{background:#e0243f}
 video.clip{width:100%;border-radius:14px;background:#000;max-height:60vh}
-.lotd{display:flex;align-items:center;gap:12px;width:100%;background:#2a1022cc;border:1px solid #ff7ab355;border-radius:18px;padding:12px;backdrop-filter:blur(6px)}
+.lotd{display:flex;align-items:center;gap:12px;width:100%;background:#2a1022cc;border:1px solid #ff7ab355;border-radius:18px;padding:12px}
 .lotd-sw{width:48px;height:48px;border-radius:50%;flex:none;display:block;box-shadow:0 0 18px #ff3d8b66}
 .eyebrow{font-size:10px;letter-spacing:.12em;color:var(--pink2);font-weight:700}
 .funrow{display:grid;grid-template-columns:1fr 1fr;gap:8px;width:100%}
@@ -264,15 +264,17 @@ video.clip{width:100%;border-radius:14px;background:#000;max-height:60vh}
 @keyframes fadeIn{from{opacity:0}}
 @keyframes spin{to{transform:rotate(360deg)}}
 @keyframes bounceIn{0%{transform:scale(.3);opacity:0}60%{transform:scale(1.12);opacity:1}100%{transform:scale(1)}}
-.app[data-nav=fwd] .screen:not([hidden]){animation:inFwd .34s cubic-bezier(.2,.8,.2,1) both}
-.app[data-nav=back] .screen:not([hidden]){animation:inBack .3s cubic-bezier(.2,.8,.2,1) both}
+.app[data-nav=fwd] .screen:not([hidden]){animation:inFwd .3s cubic-bezier(.2,.8,.2,1) backwards}
+.app[data-nav=back] .screen:not([hidden]){animation:inBack .26s cubic-bezier(.2,.8,.2,1) backwards}
 #s-welcome .hero>*{animation:rise .6s cubic-bezier(.2,.8,.2,1) both}
 #s-welcome .hero>:nth-child(2){animation-delay:.08s}#s-welcome .hero>:nth-child(3){animation-delay:.16s}#s-welcome .hero>:nth-child(4){animation-delay:.22s}#s-welcome .hero>:nth-child(5){animation-delay:.28s}#s-welcome .hero>:nth-child(6){animation-delay:.34s}#s-welcome .hero>:nth-child(7){animation-delay:.4s}
 .mirror{animation:float 6s ease-in-out infinite}
-.mirror::after{content:"";position:absolute;inset:0;border-radius:inherit;background:linear-gradient(115deg,transparent 35%,#ffffff55 48%,transparent 62%);background-size:250% 100%;animation:shimmer 5.5s ease-in-out infinite;pointer-events:none}
+.mirror::after{content:"";position:absolute;inset:0;border-radius:inherit;background:linear-gradient(115deg,transparent 35%,#ffffff55 48%,transparent 62%);background-size:250% 100%;animation:shimmer 5.5s ease-in-out 3;pointer-events:none}
 .spark{position:absolute;width:16px;height:16px;background:#fff;clip-path:polygon(50% 0,62% 38%,100% 50%,62% 62%,50% 100%,38% 62%,0 50%,38% 38%);animation:twinkle 2.6s ease-in-out infinite;pointer-events:none;filter:drop-shadow(0 0 6px #ff9cc5)}
 .spark.s1{top:8%;left:-6%}.spark.s2{top:22%;right:-8%;animation-delay:.7s;width:12px;height:12px}.spark.s3{bottom:18%;left:-4%;animation-delay:1.3s;width:10px;height:10px}.spark.s4{bottom:6%;right:2%;animation-delay:1.9s}.spark.s5{top:-4%;right:24%;animation-delay:1s;width:9px;height:9px;background:#ffd27a}
-.cta-pulse{animation:ctaPulse 2.6s ease-in-out infinite}
+.cta-pulse{position:relative}
+.cta-pulse::after{content:"";position:absolute;inset:0;border-radius:inherit;box-shadow:0 0 0 6px #ff3d8b26,0 10px 34px -4px var(--pink);opacity:0;animation:ctaGlow 2.6s ease-in-out infinite;pointer-events:none}
+@keyframes ctaGlow{50%{opacity:1}}
 .btn,.tool,.chip,.sw,.opt,.qopt,.method,.more button,.acts button,.surprise,.fab,.feat3 button,.lookchip,.iconbtn,.qty button,.bagbtn,.slot2{transition:transform .14s cubic-bezier(.2,.8,.2,1),box-shadow .2s,background-color .2s,border-color .2s}
 .btn:active,.tool:active,.chip:active,.sw:active,.opt:active,.qopt:active,.method:active,.more button:active,.acts button:active,.surprise:active,.fab:active,.feat3 button:active,.lookchip:active,.iconbtn:active,.qty button:active,.bagbtn:active,.slot2:active{transform:scale(.95)}
 @media (hover:hover){.tool:hover,.more button:hover,.acts button:hover,.feat3 button:hover,.method:hover,.qopt:hover{transform:translateY(-2px)}}
@@ -904,9 +906,19 @@ $('#u-file').onchange = e => { handleFile(e.target.files[0]); e.target.value = '
 $('#u-cam').onchange = e => { handleFile(e.target.files[0]); e.target.value = ''; };
 $('#u-continue').onclick = () => { show('studio'); if (S.aiAfter) { S.aiAfter = false; runAI(); } };
 
+/* editing happens on a lighter copy of the photo; downloads and videos are rendered from the full-size photo */
+const WORK_SIZE = 900;
 function setPhoto(canvas, face) {
   stopLive();
-  S.src = canvas; S.W = canvas.width; S.H = canvas.height; S.pts = face.pts; S.mesh = face.mesh || null; S.hairCache = null; S.colors = null; S.shape = null; S.outfit = null;
+  const k = Math.min(1, WORK_SIZE / Math.max(canvas.width, canvas.height));
+  S.full = { src: canvas, W: canvas.width, H: canvas.height, pts: face.pts, mesh: face.mesh || null }; S.fullHair = null;
+  let src = canvas, pts = face.pts, mesh = face.mesh || null;
+  if (k < 1) {
+    src = document.createElement('canvas'); src.width = Math.round(canvas.width * k); src.height = Math.round(canvas.height * k);
+    src.getContext('2d').drawImage(canvas, 0, 0, src.width, src.height);
+    const sc = p => ({ x: p.x * k, y: p.y * k }); pts = pts.map(sc); mesh = mesh && mesh.map(sc);
+  }
+  S.src = src; S.W = src.width; S.H = src.height; S.pts = pts; S.mesh = mesh; S.hairCache = null; S.colors = null; S.shape = null; S.outfit = null;
   S.before = canvas; S.earOff = { L: { x: 0, y: 0 }, R: { x: 0, y: 0 } };
 }
 
@@ -918,7 +930,7 @@ async function startLive() {
   if (!window.isSecureContext) return liveUnavailable('insecure');
   if (!navigator.mediaDevices?.getUserMedia) return liveUnavailable(inApp ? 'inapp' : framed ? 'framed' : 'nosupport');
   let stream, err;
-  for (const c of [{ video: { facingMode: 'user', width: { ideal: 960 }, height: { ideal: 720 } }, audio: false }, { video: { facingMode: 'user' }, audio: false }, { video: true, audio: false }]) {
+  for (const c of [{ video: { facingMode: 'user', width: { ideal: 640 }, height: { ideal: 480 } }, audio: false }, { video: { facingMode: 'user' }, audio: false }, { video: true, audio: false }]) {
     try { stream = await navigator.mediaDevices.getUserMedia(c); break; }
     catch (e) { err = e; if (e && (e.name === 'NotAllowedError' || e.name === 'SecurityError')) break; }
   }
@@ -986,8 +998,8 @@ function liveTick() {
       }).catch(() => {}).finally(() => busy = false);
     }
   }
-  S.frame++; if (S.frame % 6 === 0) S.hairCache = null;
-  draw(); if (S.rec) recFrame(); if (!S.pts) { $('#stage-msg').hidden = false; $('#stage-msg').textContent = 'Looking for your face…'; } else if ($('#stage-msg').textContent === 'Looking for your face…') $('#stage-msg').hidden = true;
+  S.frame++; if (S.frame % 10 === 0) S.hairCache = null;
+  drawNow(); if (S.rec) recFrame(); if (!S.pts) { $('#stage-msg').hidden = false; $('#stage-msg').textContent = 'Looking for your face…'; } else if ($('#stage-msg').textContent === 'Looking for your face…') $('#stage-msg').hidden = true;
   requestAnimationFrame(liveTick);
 }
 function stopLive() {
@@ -1017,11 +1029,23 @@ function curve(c, pts, closed) {
   const l = pts[pts.length - 1]; c.lineTo(l.x, l.y); if (closed) c.closePath();
 }
 const R = (a, b) => Array.from({ length: b - a + 1 }, (_, i) => a + i);
-function comp(main, drawFn, blend, alpha, blur) {
+/* RBOX: the area around the face where makeup can appear; layers are only cleared, drawn and blended there */
+let RBOX = null;
+function faceBox(P, G, W, H) {
+  let x0 = 1e9, y0 = 1e9, x1 = -1e9, y1 = -1e9; for (const p of P) { x0 = Math.min(x0, p.x); y0 = Math.min(y0, p.y); x1 = Math.max(x1, p.x); y1 = Math.max(y1, p.y); }
+  const mx2 = G.faceW * .5, up = G.faceH * .9, dn = G.faceH * .45;
+  const x = Math.max(0, Math.floor(x0 - mx2)), y = Math.max(0, Math.floor(y0 - up)), r = Math.min(W, Math.ceil(x1 + mx2)), b = Math.min(H, Math.ceil(y1 + dn));
+  return r > x && b > y ? { x, y, w: r - x, h: b - y } : null;
+}
+/* one layer: shapes are drawn sharp, then blurred once as the layer is blended in (blurring each shape separately was the main slowdown) */
+function comp(main, drawFn, blend, alpha, blur, full) {
   if (alpha <= 0) return;
-  lc.setTransform(1, 0, 0, 1, 0, 0); lc.globalCompositeOperation = 'source-over'; lc.globalAlpha = 1; lc.clearRect(0, 0, lay.width, lay.height);
-  lc.save(); lc.filter = blur ? `blur(${blur.toFixed(1)}px)` : 'none'; drawFn(lc); lc.restore();
-  main.save(); main.globalCompositeOperation = blend; main.globalAlpha = Math.min(1, alpha); main.drawImage(lay, 0, 0); main.restore();
+  const B = full && typeof full === 'object' ? full : !full && RBOX ? RBOX : { x: 0, y: 0, w: lay.width, h: lay.height };
+  lc.setTransform(1, 0, 0, 1, 0, 0); lc.globalCompositeOperation = 'source-over'; lc.globalAlpha = 1; lc.filter = 'none'; lc.clearRect(B.x, B.y, B.w, B.h);
+  lc.save(); lc.beginPath(); lc.rect(B.x, B.y, B.w, B.h); lc.clip(); drawFn(lc); lc.restore();
+  main.save(); main.globalCompositeOperation = blend; main.globalAlpha = Math.min(1, alpha);
+  if (blur >= .6) main.filter = `blur(${blur.toFixed(1)}px)`;
+  main.drawImage(lay, B.x, B.y, B.w, B.h, B.x, B.y, B.w, B.h); main.restore();
 }
 function ellipseGrad(c, center, rx, ry, rot, color, a0 = 1) {
   c.save(); c.translate(center.x, center.y); c.rotate(rot); c.scale(rx, ry);
@@ -1037,6 +1061,7 @@ function renderLook(c, src, W, H, P, look, opt = {}) {
   c.drawImage(src, 0, 0, W, H); c.filter = 'none'; c.restore();
   if (opt.before || !P) return;
   const G = geo(P), k = S.adj.strength / 100;
+  RBOX = faceBox(P, G, W, H);
   if (S.adj.smooth) drawSmooth(c, src, P, G, S.adj.smooth / 100);
   if (look.hair) drawHair(c, src, W, H, P, G, look.hair, k);
   if (look.contour) drawContour(c, P, G, look.contour, k);
@@ -1058,7 +1083,7 @@ function faceOutline(P, G, lift = .32) {
 }
 function drawSmooth(c, src, P, G, amt) {
   comp(c, x => {
-    x.filter = `blur(${(G.faceW * .012).toFixed(1)}px)`; x.drawImage(src, 0, 0, lay.width, lay.height);
+    { const B = RBOX || { x: 0, y: 0, w: lay.width, h: lay.height }; x.filter = `blur(${(G.faceW * .012).toFixed(1)}px)`; x.drawImage(src, B.x, B.y, B.w, B.h, B.x, B.y, B.w, B.h); }
     x.filter = `blur(${(G.faceW * .03).toFixed(1)}px)`; x.globalCompositeOperation = 'destination-in'; x.beginPath(); poly(x, faceOutline(P, G, .2)); x.fill();
     x.filter = `blur(${(G.faceW * .01).toFixed(1)}px)`; x.globalCompositeOperation = 'destination-out'; x.beginPath();
     eyeSets(P).forEach(e => poly(x, eyeRing(P, e))); poly(x, lipRings(P)[0]);
@@ -1174,10 +1199,16 @@ function segHair(w, h) {
 }
 /* hair: pixels that match the sampled hair color around the head (not skin, not background) get re-dyed, keeping their light and shadow */
 const hc = document.createElement('canvas'), hx = hc.getContext('2d', { willReadFrequently: true });
-const mc = document.createElement('canvas'), mx = mc.getContext('2d');
+function maskBox(o, w, h, s, W, H) {
+  let x0 = w, y0 = h, x1 = -1, y1 = -1;
+  for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) if (o[(y * w + x) * 4 + 3] > 8) { if (x < x0) x0 = x; if (x > x1) x1 = x; if (y < y0) y0 = y; if (y > y1) y1 = y; }
+  if (x1 < 0) return { x: 0, y: 0, w: 1, h: 1 };
+  const X = Math.max(0, Math.floor(x0 / s) - 2), Y = Math.max(0, Math.floor(y0 / s) - 2), R = Math.min(W, Math.ceil((x1 + 1) / s) + 2), B = Math.min(H, Math.ceil((y1 + 1) / s) + 2);
+  return { x: X, y: Y, w: R - X, h: B - Y };
+}
 function hairMask(src, W, H, P, G) {
   if (S.hairCache) return S.hairCache;
-  const s = Math.min(1, (S.live ? 320 : 900) / Math.max(W, H)), w = Math.round(W * s), h = Math.round(H * s);
+  const s = Math.min(1, (S.live ? 320 : 720) / Math.max(W, H)), w = Math.round(W * s), h = Math.round(H * s);
   hc.width = w; hc.height = h; hx.drawImage(src, 0, 0, w, h);
   const d = hx.getImageData(0, 0, w, h).data;
   const at = (p, r = 1) => { const a = [0, 0, 0]; let n = 0; const R0 = Math.max(1, Math.round(r * (w / 300))); for (let dy = -R0; dy <= R0; dy++) for (let dx = -R0; dx <= R0; dx++) { const X = Math.round(p.x * s) + dx, Y = Math.round(p.y * s) + dy; if (X < 0 || Y < 0 || X >= w || Y >= h) continue; const o = (Y * w + X) * 4; a[0] += d[o]; a[1] += d[o + 1]; a[2] += d[o + 2]; n++; } return n ? a.map(v => v / n) : null; };
@@ -1197,13 +1228,13 @@ function hairMask(src, W, H, P, G) {
   for (const [p0, dir] of [[P[0], G.left], [P[16], G.right]]) for (const k of [.75, 1.1]) for (const t of [-.2, .3]) bg.push(at(V.add(V.add(p0, V.mul(dir, G.faceW * k)), V.mul(G.up, G.faceH * t)), 2));
   for (const l of [-.8, 0, .8]) bg.push(at(V.add(V.add(G.midBrow, V.mul(G.up, G.faceH * 1.5)), V.mul(G.right, G.faceW * l)), 2));
   const bgs = bg.filter(c => c && dist(c, hr) > spread * .9);
-  mc.width = w; mc.height = h; const img = mx.createImageData(w, h), o = img.data;
+  const mc = document.createElement('canvas'), mx = mc.getContext('2d', { willReadFrequently: true }); mc.width = w; mc.height = h; const img = mx.createImageData(w, h), o = img.data;
   const seg = hairSeg ? segHair(w, h) : null;
   if (seg) {
     for (let j = 0, i = 0; j < seg.length; j++, i += 4) { const a = smooth(.25, .75, seg[j]); if (!a) continue; o[i] = d[i]; o[i + 1] = d[i + 1]; o[i + 2] = d[i + 2]; o[i + 3] = a * 255; }
     mx.putImageData(img, 0, 0);
     let ls = 0, ln = 0; for (let i = 0; i < o.length; i += 4) if (o[i + 3] > 200) { ls += o[i] * .3 + o[i + 1] * .59 + o[i + 2] * .11; ln++; }
-    S.hairCache = { m: mc, w, h, lref: ln ? Math.max(10, ls / ln) : lref, key: null, seg: true };
+    S.hairCache = { m: mc, w, h, lref: ln ? Math.max(10, ls / ln) : lref, key: null, seg: true, box: maskBox(o, w, h, s, W, H) };
     return S.hairCache;
   }
   const ctr = V.mul(V.add(G.midBrow, V.mul(G.down, G.faceH * .15)), s), rx = G.faceW * 1.1 * s, ry = G.faceH * 1.75 * s, ca = Math.cos(-G.ang), sa = Math.sin(-G.ang);
@@ -1224,24 +1255,23 @@ function hairMask(src, W, H, P, G) {
   }
   mx.putImageData(img, 0, 0);
   mx.save(); mx.globalCompositeOperation = 'destination-out'; mx.filter = `blur(${Math.max(1, G.faceW * s * .02).toFixed(1)}px)`; mx.beginPath(); poly(mx, faceOutline(P.map(p => V.mul(p, s)), { ...G, faceH: G.faceH * s }, .18)); mx.fill(); mx.restore();
-  S.hairCache = { m: mc, w, h, lref, key: null, dyed: null };
+  S.hairCache = { m: mc, w, h, lref, key: null, dyed: null, box: maskBox(mx.getImageData(0, 0, w, h).data, w, h, s, W, H) };
   return S.hairCache;
 }
-const dc = document.createElement('canvas'), dx2 = dc.getContext('2d', { willReadFrequently: true });
 function drawHair(c, src, W, H, P, G, Hc, k) {
   if (!hairSeg && !hairSegFailed) { loadHairSeg(); return; }
   const color = shadeHex(HAIR, Hc.shade), I = Hc.i / 100 * k, hm = hairMask(src, W, H, P, G);
   if (hm.key !== color) {
-    const md = mx.getImageData(0, 0, hm.w, hm.h); const o = md.data, t = hexRgb(color);
+    const md = hm.m.getContext('2d', { willReadFrequently: true }).getImageData(0, 0, hm.w, hm.h); const o = md.data, t = hexRgb(color);
     for (let i = 0; i < o.length; i += 4) {
       if (!o[i + 3]) continue;
       const L = o[i] * .3 + o[i + 1] * .59 + o[i + 2] * .11, r = Math.min(2.6, L / hm.lref), f = .5 + .5 * Math.pow(r, .9);
       o[i] = Math.min(255, t[0] * f); o[i + 1] = Math.min(255, t[1] * f); o[i + 2] = Math.min(255, t[2] * f);
     }
-    dc.width = hm.w; dc.height = hm.h; dx2.putImageData(md, 0, 0); hm.key = color;
+    hm.dc = hm.dc || document.createElement('canvas'); hm.dc.width = hm.w; hm.dc.height = hm.h; hm.dc.getContext('2d').putImageData(md, 0, 0); hm.key = color;
   }
-  comp(c, x => x.drawImage(dc, 0, 0, W, H), 'source-over', I * .72, G.faceW * .002);
-  comp(c, x => x.drawImage(dc, 0, 0, W, H), 'soft-light', I * .35, G.faceW * .002);
+  comp(c, x => x.drawImage(hm.dc, 0, 0, W, H), 'source-over', I * .72, 0, hm.box || true);
+  comp(c, x => x.drawImage(hm.dc, 0, 0, W, H), 'soft-light', I * .35, 0, hm.box || true);
 }
 
 /* accessories */
@@ -1465,7 +1495,11 @@ function applyLighting(c, W, H, mode) {
 }
 
 /* main draw */
-function draw() {
+/* draw() asks for a redraw on the next frame (many requests in one frame cost one redraw); drawNow() redraws at once */
+let drawQueued = 0;
+function draw() { if (!drawQueued) drawQueued = requestAnimationFrame(() => { drawQueued = 0; drawNow(); }); }
+function drawNow() {
+  if (drawQueued) { cancelAnimationFrame(drawQueued); drawQueued = 0; }
   if (!S.src) return;
   if (cv.width !== S.W || cv.height !== S.H) { cv.width = S.W; cv.height = S.H; }
   renderLook(ctx, S.src, S.W, S.H, S.pts, S.viewLook || S.look, { before: S.holdBefore });
@@ -1793,7 +1827,13 @@ function facecrop() {
 }
 
 /* ---------- final look ---------- */
-function finalCanvas() { const c = document.createElement('canvas'); c.width = S.W; c.height = S.H; renderLook(c.getContext('2d'), S.src, S.W, S.H, S.pts, S.look); return c; }
+function atFullRes(fn) {
+  const F = S.full; if (!F || F.src === S.src || S.live) return fn();
+  const keep = { src: S.src, W: S.W, H: S.H, pts: S.pts, mesh: S.mesh, hairCache: S.hairCache };
+  Object.assign(S, { src: F.src, W: F.W, H: F.H, pts: F.pts, mesh: F.mesh, hairCache: S.fullHair || null });
+  try { return fn(); } finally { S.fullHair = S.hairCache; Object.assign(S, keep); }
+}
+function finalCanvas() { return atFullRes(() => { const c = document.createElement('canvas'); c.width = S.W; c.height = S.H; renderLook(c.getContext('2d'), S.src, S.W, S.H, S.pts, S.look); return c; }); }
 onShow.final = () => {
   const b = $('#f-before'); const sc = Math.min(1, 400 / S.W); b.width = Math.round(S.W * sc); b.height = Math.round(S.H * sc); b.getContext('2d').drawImage(S.before || S.src, 0, 0, b.width, b.height);
   const items = productsOf(S.look);
@@ -2300,16 +2340,16 @@ $('#f-video').onclick = async () => {
   if (!Object.keys(sanitizeLook(S.look)).length) { toast('Add some makeup first'); return; }
   const W = 720, H = 1280, c = document.createElement('canvas'); c.width = W; c.height = H; const x = c.getContext('2d');
   const r = recorderFor(c); if (!r) { toast('Video creation isn’t supported in this browser. Try Chrome or Safari.'); return; }
-  const after = finalCanvas(), before = S.before || S.src, G = geo(S.pts);
-  let ch = Math.min(S.H, G.faceH * 3.4), cw = ch * W / H; if (cw > S.W) { cw = S.W; ch = Math.min(S.H, cw * H / W); }
-  const cx = Math.min(S.W - cw / 2, Math.max(cw / 2, G.midBrow.x)), cy = Math.min(S.H - ch / 2, Math.max(ch / 2, G.midBrow.y + G.faceH * .3));
+  const after = finalCanvas(), before = S.before || S.src, F = S.full || S, G = geo(F.pts);
+  let ch = Math.min(F.H, G.faceH * 3.4), cw = ch * W / H; if (cw > F.W) { cw = F.W; ch = Math.min(F.H, cw * H / W); }
+  const cx = Math.min(F.W - cw / 2, Math.max(cw / 2, G.midBrow.x)), cy = Math.min(F.H - ch / 2, Math.max(ch / 2, G.midBrow.y + G.faceH * .3));
   const crop = [cx - cw / 2, cy - ch / 2, cw, ch], k = Math.min(W / cw, H / ch), dw = cw * k, dh = ch * k, dx = (W - dw) / 2, dy = (H - dh) / 2;
   const items = productsOf(S.look), title = S.lookName ? `${S.lookName} Look` : 'My Makeover', D = 7.2;
   openSheet('<h2>Creating your video…</h2><div id="clipbox"></div><p class="tiny muted" id="cl-prog" style="margin:0">0%</p>');
   const prev = el('canvas', { style: 'width:100%;border-radius:12px' }); prev.width = 180; prev.height = 320; $('#clipbox').append(prev); const px2 = prev.getContext('2d');
   const pill = (t, X, bg) => { x.font = '700 30px Outfit, system-ui, sans-serif'; const w = x.measureText(t).width + 36; x.fillStyle = bg; x.beginPath(); x.roundRect(X, 40, w, 52, 26); x.fill(); x.fillStyle = '#fff'; x.textAlign = 'left'; x.textBaseline = 'middle'; x.fillText(t, X + 18, 67); };
   const frame = t => {
-    x.save(); x.fillStyle = '#1d0a17'; x.fillRect(0, 0, W, H); x.filter = 'blur(28px) brightness(.55)'; x.drawImage(after, 0, 0, S.W, S.H, -40, -40, W + 80, H + 80); x.restore();
+    x.save(); x.fillStyle = '#1d0a17'; x.fillRect(0, 0, W, H); x.filter = 'blur(28px) brightness(.55)'; x.drawImage(after, 0, 0, after.width, after.height, -40, -40, W + 80, H + 80); x.restore();
     const zoom = t > 2.8 ? 1 + Math.min(1, (t - 2.8) / 4) * .05 : 1, zw = dw * zoom, zh = dh * zoom, zx = (W - zw) / 2, zy = (H - zh) / 2;
     const wipe = t < 1.2 ? 0 : t < 2.8 ? (1 - Math.cos(Math.PI * (t - 1.2) / 1.6)) / 2 : 1;
     x.drawImage(before, ...crop, zx, zy, zw, zh);
@@ -2721,7 +2761,9 @@ hello();
 resetHistory();
 try { history.replaceState({ vms: 1 }, ''); } catch {}
 readSharedLook();
-loadModels().catch(() => {});
+const warmModels = () => loadModels().catch(() => {});
+document.addEventListener('click', e => { if (e.target.closest('[data-go="method"], [data-go="upload"], [data-fun], #m-live, #m-ai, #w-lotd')) warmModels(); }, true);
+setTimeout(() => (window.requestIdleCallback || (f => f()))(warmModels, { timeout: 3000 }), 2500);
 </script>
 
 </body></html>
