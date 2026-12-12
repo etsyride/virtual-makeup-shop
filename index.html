@@ -701,7 +701,8 @@ const SHOP_DOMAINS = {
   ph: { shopee: 'shopee.ph', lazada: 'www.lazada.com.ph' }, my: { shopee: 'shopee.com.my', lazada: 'www.lazada.com.my' }, sg: { shopee: 'shopee.sg', lazada: 'www.lazada.sg' },
   id: { shopee: 'shopee.co.id', lazada: 'www.lazada.co.id' }, th: { shopee: 'shopee.co.th', lazada: 'www.lazada.co.th' }, vn: { shopee: 'shopee.vn', lazada: 'www.lazada.vn' }
 };
-const SHOPS = [['shopee', 'Shopee', '#ee4d2d'], ['lazada', 'Lazada', '#0f146d'], ['tiktok', 'TikTok Shop', '#25f4ee']];
+/* TikTok Shop is switched off for now; add ['tiktok', 'TikTok Shop', '#25f4ee'] back to show its buttons again */
+const SHOPS = [['shopee', 'Shopee', '#ee4d2d'], ['lazada', 'Lazada', '#0f146d']];
 let AFF = { country: 'ph', products: {} };
 fetch('products.json', { cache: 'no-cache' }).then(r => r.ok ? r.json() : null).then(j => { if (j && typeof j === 'object') { AFF = { country: SHOP_DOMAINS[j.country] ? j.country : 'ph', products: j.products || {} }; applyShadeOverrides(); const cur = typeof curScreen === 'function' && curScreen(); if (cur && onShow[cur] && ['products', 'cart', 'tool'].includes(cur)) onShow[cur](); } }).catch(() => {});
 /* real-product shade matching: a "hex" in products.json repaints that shade in the try-on */

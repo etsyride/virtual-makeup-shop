@@ -16,7 +16,7 @@ Try on makeup on a photo or live with your camera, then buy every product used i
 - **My Makeup Bag**: mark what you own, build looks from it, skip it at checkout
 - Lively design: screen transitions, sparkle and confetti moments, animated welcome, tap feedback and vibration (with an on/off switch; follows the phone's Reduce Motion setting)
 - Lighting preview (daylight, office, golden hour, evening, flash)
-- **Shop this look**: every product has Buy buttons for Shopee, Lazada and TikTok Shop (affiliate links), plus a saved Shopping List
+- **Shop this look**: every product has Buy buttons for Shopee and Lazada (affiliate links; TikTok Shop is switched off for now), plus a saved Shopping List
 
 Open the app: https://etsyride.github.io/virtual-makeup-shop/
 
