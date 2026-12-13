@@ -56,3 +56,7 @@ Invalid values are ignored.
 
 The app shows an affiliate disclosure on the product and shopping-list screens. Track clicks and sales in each store's affiliate dashboard.
 
+
+## Future plans
+
+- [Virtual Outfit](docs/virtual-outfit-plan.md): full-body avatar with your made-up face and outfits (parked).
