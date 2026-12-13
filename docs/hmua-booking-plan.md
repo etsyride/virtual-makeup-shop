@@ -1,6 +1,6 @@
 # HMUA Booking Marketplace: business and product plan
 
-Status: **plan**, written 2026-12-13. Figures are planning assumptions to validate, not quotes.
+Status: **parked**, saved on 2026-12-13 to pick up later. Figures are planning assumptions to validate, not quotes.
 
 **Decisions:** makeup artists **and** hairstylists · **home service and salon** bookings · **Android and iPhone** app · **low-cost MVP**.
 

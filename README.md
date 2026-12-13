@@ -60,4 +60,4 @@ The app shows an affiliate disclosure on the product and shopping-list screens. 
 ## Future plans
 
 - [Virtual Outfit](docs/virtual-outfit-plan.md): full-body avatar with your made-up face and outfits (parked).
-- [HMUA Booking Marketplace](docs/hmua-booking-plan.md): book makeup artists and hairstylists, home service or salon (plan).
+- [HMUA Booking Marketplace](docs/hmua-booking-plan.md): book makeup artists and hairstylists, home service or salon (parked).
