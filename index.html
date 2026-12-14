@@ -751,6 +751,7 @@ function show(name, push = true) {
   const slot = document.querySelector(`#s-${name} .slot`);
   if (slot) { slot.append($("#stage")); $("#stage").hidden = false; $('#stage-undo').hidden = name !== 'studio'; $('#stage-zoom').hidden = !['studio', 'tool'].includes(name); if (!['studio', 'tool'].includes(name)) resetZoom(); draw(); }
   const b = document.querySelector(`#s-${name} .body`); if (b) b.scrollTop = 0;
+  if (window.scrollY) window.scrollTo(0, 0);
   onShow[name] && onShow[name]();
 }
 function back() {
@@ -1290,7 +1291,7 @@ function hairMask(src, W, H, P, G) {
   const mc = document.createElement('canvas'), mx = mc.getContext('2d', { willReadFrequently: true }); mc.width = w; mc.height = h; const img = mx.createImageData(w, h), o = img.data;
   const seg = hairSeg ? segHair(w, h) : null;
   if (seg) {
-    for (let j = 0, i = 0; j < seg.length; j++, i += 4) { const a = smooth(.25, .75, seg[j]); if (!a) continue; o[i] = d[i]; o[i + 1] = d[i + 1]; o[i + 2] = d[i + 2]; o[i + 3] = a * 255; }
+    for (let j = 0, i = 0; j < seg.length; j++, i += 4) { const a = smooth(.12, .85, seg[j]); if (!a) continue; o[i] = d[i]; o[i + 1] = d[i + 1]; o[i + 2] = d[i + 2]; o[i + 3] = a * 255; }
     mx.putImageData(img, 0, 0);
     let ls = 0, ln = 0; for (let i = 0; i < o.length; i += 4) if (o[i + 3] > 200) { ls += o[i] * .3 + o[i + 1] * .59 + o[i + 2] * .11; ln++; }
     S.hairCache = { m: mc, w, h, lref: ln ? Math.max(10, ls / ln) : lref, key: null, seg: true, box: maskBox(o, w, h, s, W, H) };
@@ -1317,20 +1318,66 @@ function hairMask(src, W, H, P, G) {
   S.hairCache = { m: mc, w, h, lref, key: null, dyed: null, box: maskBox(mx.getImageData(0, 0, w, h).data, w, h, s, W, H) };
   return S.hairCache;
 }
+/* ---- realistic hair dye ----
+   Works at full resolution on the hair's own lightness: strands, shine and shadows stay, only hue and depth change.
+   Lighter shades lift the hair's lightness; very dark shadows lose saturation and bright highlights stay bright, like real dyed hair. */
+const HAIR_STYLES = ['Full', 'Ombré', 'Balayage', 'Highlights'];
+const LIN = new Float32Array(256).map((_, i) => { const v = i / 255; return v <= .04045 ? v / 12.92 : Math.pow((v + .055) / 1.055, 2.4); });
+const ENC = new Uint8ClampedArray(4096).map((_, i) => { const v = i / 4095; return Math.round(255 * (v <= .0031308 ? v * 12.92 : 1.055 * Math.pow(v, 1 / 2.4) - .055)); });
+const enc = v => ENC[v <= 0 ? 0 : v >= 1 ? 4095 : (v * 4095) | 0];
+/* smooth 1-D value noise, so streaks have uneven widths and spacing like real highlights */
+const hash1 = n => { const x = Math.sin(n * 127.1 + 311.7) * 43758.5453; return x - Math.floor(x); };
+const vnoise = x => { const i = Math.floor(x), f = x - i, u = f * f * (3 - 2 * f); return hash1(i) * (1 - u) + hash1(i + 1) * u; };
+function dyeHair(hm, src, W, H, color, style, G) {
+  const B = hm.box || { x: 0, y: 0, w: W, h: H };
+  const sc = document.createElement('canvas'); sc.width = B.w; sc.height = B.h;
+  const sx = sc.getContext('2d', { willReadFrequently: true }); sx.drawImage(src, B.x, B.y, B.w, B.h, 0, 0, B.w, B.h);
+  const p = sx.getImageData(0, 0, B.w, B.h).data;
+  const mcv = document.createElement('canvas'); mcv.width = B.w; mcv.height = B.h;
+  const mx = mcv.getContext('2d', { willReadFrequently: true }); mx.imageSmoothingQuality = 'high';
+  mx.drawImage(hm.m, B.x * hm.w / W, B.y * hm.h / H, B.w * hm.w / W, B.h * hm.h / H, 0, 0, B.w, B.h);
+  const md = mx.getImageData(0, 0, B.w, B.h).data, n = B.w * B.h, Ls = new Float32Array(n);
+  let sum = 0, sum2 = 0, cnt = 0;
+  for (let j = 0, i = 0; j < n; j++, i += 4) {
+    if (!md[i + 3]) continue;
+    const l = Math.pow(.2126 * LIN[p[i]] + .7152 * LIN[p[i + 1]] + .0722 * LIN[p[i + 2]], 1 / 2.2); Ls[j] = l;
+    if (md[i + 3] > 150) { sum += l; sum2 += l * l; cnt++; }
+  }
+  const mean = cnt ? sum / cnt : .3, sdev = cnt ? Math.sqrt(Math.max(1e-4, sum2 / cnt - mean * mean)) : .1;
+  const t = hexRgb(color), tr = LIN[t[0]], tg = LIN[t[1]], tb = LIN[t[2]], tY = Math.max(1e-4, .2126 * tr + .7152 * tg + .0722 * tb), tl = Math.pow(tY, 1 / 2.2);
+  const gain = 1.05 + Math.max(0, tl - mean) * .9, fw = G.faceW;
+  const out = new ImageData(B.w, B.h), o = out.data;
+  for (let y = 0, j = 0; y < B.h; y++) {
+    const tv = y / B.h;
+    for (let x = 0; x < B.w; x++, j++) {
+      const i = j * 4, a = md[i + 3]; if (!a) continue;
+      let w = 1;
+      const l0 = Ls[j], d = l0 - mean;
+      if (style !== 'Full') {
+        /* streaks fall straight down like hair does, wander a little, and favor the hair's naturally lighter strands */
+        const u = (B.x + x) / fw + .05 * Math.sin(tv * 6.3 + (B.x + x) / fw * 2.1), strand = Math.min(1, Math.max(0, .5 + d / (2.5 * sdev)));
+        if (style === 'Ombré') w = smooth(.3, .82, tv);
+        else if (style === 'Balayage') w = smooth(.1, .65, tv) * (.35 + .65 * smooth(.32, .7, .7 * vnoise(u * 2.4 + 17) + .3 * strand));
+        else w = smooth(.02, .22, tv) * (.05 + .8 * smooth(.6, .84, .55 * vnoise(u * 13 + 3) + .2 * vnoise(u * 31 + 9) + .25 * strand));
+        if (w < .01) continue;
+      }
+      const ln = Math.min(1, Math.max(0, tl + d * gain)), Y = Math.pow(ln, 2.2);
+      let sat = Math.min(1, Math.max(.7, 1 - Math.abs(d) / (3 * sdev + .05) * .4)); if (ln < .08) sat *= ln / .08;
+      let r = Y + (tr / tY * Y - Y) * sat, g = Y + (tg / tY * Y - Y) * sat, bl = Y + (tb / tY * Y - Y) * sat;
+      const sh = d - 1.6 * sdev; if (sh > 0) { const k2 = Math.min(.3, sh * 1.2) * .5; r += (1 - r) * k2; g += (1 - g) * k2; bl += (1 - bl) * k2; }
+      o[i] = enc(r); o[i + 1] = enc(g); o[i + 2] = enc(bl); o[i + 3] = a * w;
+    }
+  }
+  const dc = document.createElement('canvas'); dc.width = B.w; dc.height = B.h; dc.getContext('2d').putImageData(out, 0, 0);
+  return { dc, B };
+}
 function drawHair(c, src, W, H, P, G, Hc, k) {
   if (!hairSeg && !hairSegFailed) { loadHairSeg(); return; }
-  const color = shadeHex(HAIR, Hc.shade), I = Hc.i / 100 * k, hm = hairMask(src, W, H, P, G);
-  if (hm.key !== color) {
-    const md = hm.m.getContext('2d', { willReadFrequently: true }).getImageData(0, 0, hm.w, hm.h); const o = md.data, t = hexRgb(color);
-    for (let i = 0; i < o.length; i += 4) {
-      if (!o[i + 3]) continue;
-      const L = o[i] * .3 + o[i + 1] * .59 + o[i + 2] * .11, r = Math.min(2.6, L / hm.lref), f = .5 + .5 * Math.pow(r, .9);
-      o[i] = Math.min(255, t[0] * f); o[i + 1] = Math.min(255, t[1] * f); o[i + 2] = Math.min(255, t[2] * f);
-    }
-    hm.dc = hm.dc || document.createElement('canvas'); hm.dc.width = hm.w; hm.dc.height = hm.h; hm.dc.getContext('2d').putImageData(md, 0, 0); hm.key = color;
-  }
-  comp(c, x => x.drawImage(hm.dc, 0, 0, W, H), 'source-over', I * .72, 0, hm.box || true);
-  comp(c, x => x.drawImage(hm.dc, 0, 0, W, H), 'soft-light', I * .35, 0, hm.box || true);
+  const color = shadeHex(HAIR, Hc.shade), style = HAIR_STYLES.includes(Hc.style) ? Hc.style : 'Full', I = Hc.i / 100 * k, hm = hairMask(src, W, H, P, G);
+  const key = color + '|' + style;
+  if (hm.key !== key || !hm.dyed) { hm.dyed = dyeHair(hm, src, W, H, color, style, G); hm.key = key; }
+  const { dc, B } = hm.dyed;
+  comp(c, x => x.drawImage(dc, B.x, B.y), 'source-over', Math.min(1, I * 1.05), 0, B);
 }
 
 /* accessories */
@@ -1774,6 +1821,7 @@ function renderPanel() {
   }
   if (id === 'hair') {
     const v = L.hair || (L.hair = DEF.hair());
+    P.append(tabs(HAIR_STYLES, HAIR_STYLES.includes(v.style) ? v.style : 'Full', n => { v.style = n; rerender(); }, true));
     const g = el('div', { class: 'swatches' }); HAIR.slice(0, 5).forEach(([n, c]) => g.append(swCell('hair', n, c, v.shade === n, () => { v.shade = n; rerender(); }, true, hairBall(c))));
     const g2 = el('div', { class: 'swatches' }); HAIR.slice(5).forEach(([n, c]) => g2.append(swCell('hair', n, c, v.shade === n, () => { v.shade = n; rerender(); }, true, hairBall(c))));
     P.append(g, el('p', { class: 'label' }, 'More Hair Colors'), g2, slider('Intensity', v.i, 10, 100, x => { v.i = x; draw(); }));
@@ -2151,7 +2199,7 @@ function sanitizeLook(l) {
   if (l.shadow && has(l.shadow.style, Object.keys(SHADOW)) && has(l.shadow.shade, names(SHADOW[l.shadow.style].shades))) o.shadow = { style: l.shadow.style, shade: l.shadow.shade, i: num(l.shadow.i, 10, 100, 70) };
   if (l.liner && has(l.liner.style, names(LINER_STYLES)) && has(l.liner.color, names(LINER_COLORS))) o.liner = { style: l.liner.style, color: l.liner.color, t: num(l.liner.t, 0, 100, 55) };
   if (l.lashes && has(l.lashes.style, names(LASHES))) o.lashes = { style: l.lashes.style };
-  if (l.hair && has(l.hair.shade, names(HAIR))) o.hair = { shade: l.hair.shade, i: num(l.hair.i, 10, 100, 85) };
+  if (l.hair && has(l.hair.shade, names(HAIR))) o.hair = { shade: l.hair.shade, i: num(l.hair.i, 10, 100, 85), ...(has(l.hair.style, HAIR_STYLES) && l.hair.style !== 'Full' ? { style: l.hair.style } : {}) };
   if (l.brows && has(l.brows.shade, names(BROWS))) o.brows = { shade: l.brows.shade, style: has(l.brows.style, BROW_STYLES) ? l.brows.style : 'Natural', i: num(l.brows.i, 10, 100, 60), full: num(l.brows.full, 0, 100, 30) };
   if (l.contour && has(l.contour.shade, names(CONTOUR)) && has(l.contour.hl, names(HIGHLIGHT))) o.contour = { shade: l.contour.shade, hl: l.contour.hl, style: has(l.contour.style, CONTOUR_STYLES) ? l.contour.style : 'Soft Sculpt', i: num(l.contour.i, 10, 100, 60), forShape: has(l.contour.forShape, Object.keys(SHAPE_TIPS)) ? l.contour.forShape : null };
   if (l.contacts && has(l.contacts.shade, names(CONTACTS))) o.contacts = { shade: l.contacts.shade, i: num(l.contacts.i, 20, 100, 80) };
@@ -2320,7 +2368,7 @@ function buildSteps(look) {
   const C = S.colors, steps = [], partial = {};
   steps.push({ key: 'prep', title: 'Prep your skin', products: [], text: `Start with clean, moisturized skin. Apply primer, then a foundation and concealer${C ? ` for ${C.depth.toLowerCase()} skin with a ${C.undertone.toLowerCase()} undertone` : ' that match your skin'}. Blend outward from the center of your face.`, tips: ['Test foundation on your jawline in daylight.', 'Use concealer only where you need it: under the eyes and around the nose.'], partial: {} });
   const T = {
-    hair: l => ({ title: 'Hair color', text: `Color your hair ${l.hair.shade} a day or two before your look, at a salon or with a box dye.`, tips: ['Always do the strand test and allergy patch test on the box first.'] }),
+    hair: l => ({ title: 'Hair color', text: `Color your hair ${l.hair.shade}${l.hair.style && l.hair.style !== 'Full' ? ` as ${l.hair.style === 'Highlights' ? 'highlights' : 'a ' + l.hair.style.toLowerCase()}` : ''} a day or two before your look${l.hair.style && l.hair.style !== 'Full' ? ', ideally at a salon' : ', at a salon or with a box dye'}.`, tips: ['Always do the strand test and allergy patch test on the box first.'] }),
     contacts: l => ({ title: 'Color contacts', text: `Put in your ${l.contacts.shade} lenses before any eye makeup, with clean, dry hands.`, tips: ['Only wear colored contacts that come with a prescription and advice from an eye-care professional.', 'Never share lenses.'] }),
     brows: l => ({ title: 'Brows', text: `Fill in your brows with the ${l.brows.shade} pencil using short, hair-like strokes from the front toward the tail${l.brows.style === 'Soft Arch' ? ', lifting slightly at the arch' : l.brows.style === 'Straight' ? ', keeping the line straight and flat' : l.brows.style === 'Bold' ? ', building a fuller, bolder shape' : ''}.`, tips: ['Start lighter at the front of the brow and build intensity toward the tail.', 'Brush through with a spoolie to soften.'] }),
     shadow: l => ({ title: 'Eyeshadow', text: { Natural: `Sweep ${l.shadow.shade} across the whole lid up to the crease with a fluffy brush.`, Soft: `Blend ${l.shadow.shade} over the lid and softly above the crease in small circles.`, Glam: `Pack ${l.shadow.shade} onto the center of the lid with a flat brush, then blend the edges toward the crease.`, Smokey: `Apply ${l.shadow.shade} close to the lash line and smudge it upward and outward. Run a little along the lower lash line too.` }[l.shadow.style], tips: ['Tap off extra powder before it touches your lid.', 'Blend the edges until there are no harsh lines.'] }),
