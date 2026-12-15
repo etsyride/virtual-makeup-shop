@@ -57,6 +57,10 @@ Invalid values are ignored.
 The app shows an affiliate disclosure on the product and shopping-list screens. Track clicks and sales in each store's affiliate dashboard.
 
 
+## Usage stats
+
+Anonymous usage is counted with [GoatCounter](https://vmakeup.goatcounter.com) (no cookies, no personal data, photos never leave the phone). It runs on the public site only. Besides visits it counts actions such as `photo-ready`, `tool-lips`, `applied-lips`, `quiz-done`, `see-final-look`, `shop-this-look` and `buy-shopee-link` / `buy-shopee-search`. Add `?ref=name` to a shared link (for example `?ref=hmua-group1`) to see which post brought visitors.
+
 ## Future plans
 
 - [Virtual Outfit](docs/virtual-outfit-plan.md): full-body avatar with your made-up face and outfits (parked).
