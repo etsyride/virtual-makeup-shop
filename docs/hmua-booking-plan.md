@@ -1,14 +1,21 @@
 # HMUA Booking Marketplace: business and product plan
 
-Status: **parked**, saved on 2026-12-13 to pick up later. Figures are planning assumptions to validate, not quotes.
+Status: **parked**, saved on 2026-12-13, updated 2026-12-17. Figures are planning assumptions to validate, not quotes.
 
-**Decisions:** makeup artists **and** hairstylists · **home service and salon** bookings · **Android and iPhone** app · **low-cost MVP**.
+**Decisions:** a **separate app**, focused only on booking between HMUAs and clients · makeup artists **and** hairstylists · **home service and salon** bookings · **Android and iPhone** app · **low-cost MVP**.
+
+### Separate app (decided 2026-12-17)
+The booking marketplace is its own app with its own name, separate from Virtual Makeup & Shop.
+- **Why:** each app stays simple and does one job well; the booking app can speak to artists as a business tool; an issue in one app (payments, reviews) does not affect the other; each can be marketed to its own audience.
+- **What it means:** its own repository, store listings, branding and accounts. It does not include makeup try-on.
+- **The two apps stay connected:** Virtual Makeup & Shop gets a "Book an artist for this look" button that opens the booking app (or its website) with the saved look attached as a link, and artists can share their profile link in the try-on app later. This is a cross-promotion, not shared code.
+- **Shared later, if useful:** the same login provider and the look-link format, so a client's saved look opens in both apps.
 
 ## 1. The concept
-"Try the look, then book the artist who can do it." Clients try makeup in the app, save the look, and book a verified hair and makeup artist (HMUA) at home or at a salon, sending the virtual look as the reference.
+"Find, compare and book a trusted hair and makeup artist (HMUA), at home or at a salon." A dedicated booking app for clients and artists. Clients who used Virtual Makeup & Shop can attach their virtual look as the reference.
 
 **Our edge over Facebook groups and Instagram DMs:**
-- The virtual look is the brief: no more "I want something natural" misunderstandings.
+- An optional virtual look (from Virtual Makeup & Shop) or reference photos as the brief: no more "I want something natural" misunderstandings.
 - Verified artists, real reviews from real bookings, clear prices.
 - Deposits protected by the app, with cancellation and no-show rules.
 - One place to compare, chat, pay and rebook.
@@ -60,14 +67,14 @@ Marketplaces lose money when clients and artists move to cash and DMs. Reduce it
 ## 4. App structure
 
 ### Client side
-1. **Home:** search bar (service, date, area), categories (Makeup, Hair, HMUA package, Bridal), "Book an artist for this look" from the try-on.
+1. **Home:** search bar (service, date, area), categories (Makeup, Hair, HMUA package, Bridal), featured artists near you.
 2. **Search results:** filters for service, date and time, home or salon, area, price range, rating, specialties (bridal, Korean look, mature skin, etc.).
 3. **Artist profile:** photos and portfolio, services with prices, travel fee by area, availability calendar, reviews, response time, verified badge.
-4. **Booking flow:** choose service and add-ons → date and time → home address or salon → attach a saved virtual look and notes → pay deposit → booking request.
+4. **Booking flow:** choose service and add-ons → date and time → home address or salon → add reference photos or a Virtual Makeup & Shop look link, and notes → pay deposit → booking request.
 5. **My bookings:** upcoming, past, status, reschedule or cancel by policy.
 6. **Chat:** with the artist, per booking.
 7. **Review:** stars, photos and text after a completed booking.
-8. Existing features stay: makeup try-on, My Colors, looks, shopping.
+8. **Profile:** saved artists, payment methods, addresses.
 
 ### Artist side (same app, "Pro mode")
 1. **Onboarding and verification:** ID, selfie check, portfolio (at least 6 photos), services, areas served, payout account (GCash or bank).
@@ -96,7 +103,7 @@ Users · Artist profiles · Services · Availability · Bookings · Payments · 
 ## 6. Low-cost tech plan
 | Part | MVP choice | Why |
 |---|---|---|
-| Apps | Reuse the current web app, wrapped as Android and iPhone apps with **Capacitor** | One codebase, reuses everything built so far |
+| Apps | A new web app wrapped as Android and iPhone apps with **Capacitor** (same approach and design style as Virtual Makeup & Shop) | One codebase for both phones; low cost; reuses our know-how, not the makeup code |
 | Backend | **Supabase** (database, phone-number login, file storage for portfolios, realtime chat) | Free tier to start, then about $25 / month |
 | Payments | **PayMongo** or **Xendit** (GCash, Maya, cards) | Licensed Philippine payment providers; we never touch card data |
 | Payouts | Weekly manual payouts to GCash/bank at first | No complex automation until volume needs it |
@@ -111,7 +118,8 @@ Users · Artist profiles · Services · Availability · Bookings · Payments · 
 ### Phase 0: validate (weeks 1–4, almost free)
 - Interview 15 artists and 20 clients: prices, how they book now, biggest problems.
 - Recruit 20–30 artists in **one city** (e.g. Quezon City or your home city).
-- **Concierge test:** a "Book an artist" button that opens a form; you match clients with artists by hand through Messenger/Viber. Count requests and completed bookings.
+- **Concierge test:** a simple booking-request page (or a "Book an artist for this look" button in Virtual Makeup & Shop that opens it); you match clients with artists by hand through Messenger/Viber. Count requests and completed bookings.
+- Choose the booking app's name and check that it is free as a trademark (IPOPHL) and as app-store and social handles.
 - Register the business (DTI or SEC), BIR, and prepare a privacy notice (Data Privacy Act).
 
 ### Phase 1: MVP (weeks 5–12)
@@ -121,7 +129,7 @@ Users · Artist profiles · Services · Availability · Bookings · Payments · 
 - **Request to book** (artist accepts) with deposit payment.
 - Booking chat, reminders, my bookings, cancellations.
 - Admin: verify artists, bookings, refunds, payouts.
-- "Book an artist for this look" from the try-on.
+- Link from Virtual Makeup & Shop: "Book an artist for this look" opens the booking app with the look attached.
 - **Android first**, then iPhone (App Store review takes longer).
 
 ### Phase 2: launch one city (months 3–4)
@@ -158,6 +166,6 @@ Users · Artist profiles · Services · Availability · Bookings · Payments · 
 
 ## 10. Next steps
 1. Interview artists and clients (Phase 0).
-2. Add a "Book an artist" interest button to the current app to measure demand.
+2. Pick a name for the booking app; add a "Book an artist for this look" interest button to Virtual Makeup & Shop that opens a simple request form, to measure demand.
 3. Recruit the first 20–30 artists in one city.
 4. Then build the Phase 1 MVP.
