@@ -65,3 +65,4 @@ Anonymous usage is counted with [GoatCounter](https://vmakeup.goatcounter.com) (
 
 - [Virtual Outfit](docs/virtual-outfit-plan.md): full-body avatar with your made-up face and outfits (parked).
 - [HMUA Booking Marketplace](docs/hmua-booking-plan.md): a separate app for booking makeup artists and hairstylists, home service or salon, linked from this app (parked).
+- [HMUA launch playbook](docs/hmua-launch-playbook.md): step-by-step plan to build and launch the booking app in the Philippines.
